@@ -11,8 +11,8 @@ This document is an engineering assessment, not evidence that the features have 
 | Feature | Feasibility | Main condition |
 |---|---|---|
 | SETH-OS visual identity and welcome screen | High | Design and desktop integration |
-| XFCE Lite edition | High | Package selection and hardware testing |
-| KDE Standard edition | High | Separate image and regression tests |
+| KDE Plasma first edition | High | Package selection and hardware testing |
+| Expanded Plasma edition | High | Separate image and regression tests |
 | Software center | High | Prefer an existing maintained package frontend initially |
 | Online AI | High | Network, provider credentials and privacy controls |
 | Local AI | Conditional | Compatible model, RAM, CPU, storage and acceptable latency |
@@ -44,14 +44,14 @@ This document is an engineering assessment, not evidence that the features have 
 
 ## Recommended delivery order
 
-1. Lite bootable and installable prototype.
+1. Plasma bootable and installable prototype.
 2. Performance and hardware validation.
 3. Welcome screen, software selection and basic diagnostics.
 4. Offline documentation and local-network sharing.
 5. Online AI integration with explicit consent.
 6. Local AI runtime on compatible hardware.
 7. Backup and recovery validation.
-8. Standard KDE edition.
+8. Expanded KDE Plasma edition.
 9. Public beta and release process.
 
 ## Definition of done
