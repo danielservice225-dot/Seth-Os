@@ -38,6 +38,14 @@ llama-server \
 
 Le serveur est local à la machine. Ne remplacez pas l'adresse d'écoute par `0.0.0.0`.
 
+Dans un deuxième terminal, lancez le client de conversation SETHIA (Python standard, sans dépendance supplémentaire) :
+
+```bash
+python3 ai/sethia-chat.py
+```
+
+Le client garde l'historique uniquement en mémoire pendant la session. Il n'exécute aucune commande et ne lit aucun fichier local. Pour quitter, utilisez `/quit` ou Ctrl+C.
+
 Vérifier le serveur :
 
 ```bash
