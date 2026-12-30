@@ -1,55 +1,45 @@
 # SETH-OS Roadmap
 
-Milestones are complete only when their acceptance checks pass.
+Milestones are complete only when their acceptance checks have actually passed.
 
-## M0 — Repository foundation
-- [x] Create the project repository
-- [x] Establish directory layout and architecture notes
-- [ ] Add the initial CI workflow
-- [ ] Review the scaffold
+## D0 — Project direction
+- [x] Choose a customized Linux distribution instead of a from-scratch kernel
+- [x] Define the target audience as general users
+- [x] Select Ubuntu LTS as the intended base family
+- [x] Select KDE Plasma as the intended desktop
+- [ ] Confirm the exact Ubuntu/Kubuntu LTS ISO and Cubic compatibility
 
-## M1 — Ubuntu toolchain
-- [ ] Install Ubuntu in VirtualBox
-- [ ] Install Git, build tools, cross-compiler and emulator/debug tools
-- [ ] Pin and document toolchain versions
-- [ ] Build a reproducible hello-kernel artifact
+## D1 — Build environment
+- [ ] Install the selected Ubuntu/Kubuntu LTS in VirtualBox
+- [ ] Verify networking and available disk space
+- [ ] Install Git and Cubic using documented, supported instructions
+- [ ] Record base ISO filename, version and checksum
 
-## M2 — Bootable kernel
-- [ ] Choose and document the boot protocol and bootloader
-- [ ] Add the x86_64 entry path
-- [ ] Print diagnostic output to a virtual console
-- [ ] Boot successfully in VirtualBox
+## D2 — Distribution identity
+- [ ] Finalize SETH-OS logo and visual identity
+- [ ] Prepare wallpapers, icons and desktop theme
+- [ ] Configure French-first defaults and accessibility
+- [ ] Add boot artwork where supported
 
-## M3 — CPU and exceptions
-- [ ] Set up descriptor tables
-- [ ] Configure interrupt handling
-- [ ] Add exception diagnostics
-- [ ] Test expected faults in the VM
+## D3 — Applications and defaults
+- [ ] Define a modest default application set
+- [ ] Configure browser, office, archive and media tools
+- [ ] Keep package sources and security updates maintainable
+- [ ] Review installed package size and remove unnecessary duplication
 
-## M4 — Memory management
-- [ ] Parse the boot memory map
-- [ ] Implement a physical page allocator
-- [ ] Establish kernel virtual-memory mappings
-- [ ] Add allocator tests
+## D4 — First ISO
+- [ ] Build a customized live ISO with Cubic
+- [ ] Verify ISO integrity and boot it in VirtualBox
+- [ ] Check live desktop, keyboard, display and networking
+- [ ] Install to a virtual disk and reboot the installed system
 
-## M5 — Processes and system calls
-- [ ] Define task and thread structures
-- [ ] Implement a basic scheduler
-- [ ] Define a minimal system-call ABI
-- [ ] Add isolation tests
-
-## M6 — Drivers and filesystem
-- [ ] Add a driver framework
-- [ ] Implement initial virtual-device support
-- [ ] Define a VFS interface
-- [ ] Add a simple filesystem
-
-## M7 — User space and graphical interface
-- [ ] Load a first user-space program
-- [ ] Define user/kernel boundaries
-- [ ] Establish graphics foundations
-- [ ] Build the first graphical shell
+## D5 — Quality and release
+- [ ] Test updates and package manager
+- [ ] Test audio, graphics and common virtual hardware
+- [ ] Document known limitations and minimum requirements
+- [ ] Publish checksum, release notes and installation guide
+- [ ] Request testing on selected physical PCs before broad release
 
 ## Quality gate
 
-For every milestone, record the exact command, environment, expected result and actual result. A milestone is not complete until the result is observed and documented.
+For each test, record the date, base ISO, VM settings, command or action, expected result and observed result. Never mark a milestone complete based only on an intended plan.
