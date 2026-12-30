@@ -1,7 +1,7 @@
-# SETH-OS Lite — release candidate checklist
+# SETH-OS Plasma — release candidate checklist
 
 ## Build identity
-- [ ] Source ISO is the official Xubuntu 26.04 LTS amd64 image.
+- [ ] Source ISO is the official Kubuntu 26.04 LTS amd64 image.
 - [ ] Source ISO SHA-256 is recorded and verified against the official checksum.
 - [ ] Cubic version and build date are recorded.
 - [ ] Git branch and commit used for customization are recorded.
@@ -9,7 +9,7 @@
 
 ## VirtualBox live-session test
 - [ ] Boots in a fresh UEFI/BIOS VirtualBox VM.
-- [ ] XFCE desktop loads without a critical error.
+- [ ] KDE Plasma desktop loads without a critical error.
 - [ ] SETH-OS wallpaper and welcome page are present.
 - [ ] Keyboard, display, pointer and network work.
 - [ ] Browser launches and HTTPS websites load.
