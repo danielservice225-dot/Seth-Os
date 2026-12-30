@@ -1,0 +1,45 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold:
+    name: Validate project scaffold
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify required project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_files=(
+            README.md
+            docs/ARCHITECTURE.md
+            docs/ROADMAP.md
+            docs/DEVELOPMENT.md
+            boot/README.md
+            kernel/README.md
+            arch/x86_64/README.md
+            drivers/README.md
+            memory/README.md
+            process/README.md
+            filesystem/README.md
+            gui/README.md
+          )
+          for file in "${required_files[@]}"; do
+            test -s "$file" || {
+              echo "::error file=$file::Missing or empty required file"
+              exit 1
+            }
+            echo "OK: $file"
+          done
