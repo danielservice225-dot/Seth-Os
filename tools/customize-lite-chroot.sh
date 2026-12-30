@@ -6,9 +6,9 @@ fail(){ printf 'ERROR: %s\n' "$1" >&2; exit 1; }
 [[ -r /etc/os-release ]] || fail "Missing /etc/os-release."
 # shellcheck disable=SC1091
 . /etc/os-release
-[[ "${ID:-}" == ubuntu ]] || fail "Expected an Ubuntu-family filesystem."
-[[ "${VERSION_ID:-}" == 26.04 ]] || fail "Expected Ubuntu 26.04 base; detected ${VERSION_ID:-unknown}."
-[[ "$(dpkg --print-architecture)" == amd64 ]] || fail "Only amd64 is supported in this prototype."
+[[ "${ID:-}" == ubuntu && "${VERSION_ID:-}" == 26.04 ]] || fail "Expected Kubuntu/Ubuntu 26.04 base."
+[[ "$(dpkg --print-architecture)" == amd64 ]] || fail "Only amd64 is supported."
+dpkg-query -W -f='${Status}' plasma-desktop 2>/dev/null | grep -q "install ok installed" || fail "This source image does not contain KDE Plasma. Use the official Kubuntu Desktop ISO."
 
 ROOT_DIR="${SETHOS_SOURCE_DIR:-/tmp/seth-os}"
 MANIFEST="$ROOT_DIR/packages/lite-26.04.txt"
@@ -23,26 +23,26 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends "${packages[@]}"
 
-install -d -m 0755 /usr/share/backgrounds/seth-os /usr/share/seth-os /usr/share/applications
-install -m 0644 "$WALLPAPER" /usr/share/backgrounds/seth-os/wallpaper.svg
-install -d -m 0755 /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
-cat > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml <<'XFCE'
-<?xml version="1.0" encoding="UTF-8"?>
-<channel name="xfce4-desktop" version="1.0">
-  <property name="desktop" type="empty">
-    <property name="backdrop" type="empty">
-      <property name="screen0" type="empty">
-        <property name="monitorVirtual-1" type="empty">
-          <property name="workspace0" type="empty">
-            <property name="last-image" type="string" value="/usr/share/backgrounds/seth-os/wallpaper.svg"/>
-            <property name="image-style" type="int" value="5"/>
-          </property>
-        </property>
-      </property>
-    </property>
-  </property>
-</channel>
-XFCE
+install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications
+install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/1920x1080.svg
+cat > /usr/share/wallpapers/SETH-OS/metadata.desktop <<'WALLPAPER'
+[Desktop Entry]
+Name=SETH-OS
+X-KDE-PluginInfo-Name=SETH-OS
+X-KDE-PluginInfo-Author=SETH-OS Project
+X-KDE-PluginInfo-License=CC0-1.0
+WALLPAPER
+cat > /usr/share/wallpapers/SETH-OS/metadata.json <<'WALLPAPERJSON'
+{
+  "KPlugin": {
+    "Id": "SETH-OS",
+    "Name": "SETH-OS",
+    "Description": "Original SETH-OS desktop wallpaper",
+    "Version": "1.0",
+    "License": "CC0-1.0"
+  }
+}
+WALLPAPERJSON
 install -m 0644 "$WELCOME" /usr/share/seth-os/welcome.html
 cat > /usr/share/applications/seth-os-welcome.desktop <<'DESKTOP'
 [Desktop Entry]
@@ -57,16 +57,16 @@ Terminal=false
 Categories=System;Documentation;
 DESKTOP
 chmod 0644 /usr/share/applications/seth-os-welcome.desktop
-
 install -d -m 0755 /etc/skel/Desktop
 cp /usr/share/applications/seth-os-welcome.desktop /etc/skel/Desktop/
-chmod 0755 /etc/skel/Desktop/seth-os-welcome.desktop
+chmod 0644 /etc/skel/Desktop/seth-os-welcome.desktop
 
 cat > /etc/skel/README-SETH-OS.txt <<'INFO'
-SETH-OS Lite — édition de test
+SETH-OS Plasma — édition de test
 Bienvenue. Connectez-vous à Internet pour les mises à jour de sécurité.
 Cette image est un prototype : sauvegardez vos données et signalez les problèmes.
 L'assistant IA, lorsqu'il sera disponible, restera facultatif et soumis à votre accord.
+Le fond d'écran SETH-OS est disponible dans les paramètres de fond d'écran Plasma.
 INFO
 
-printf '\nSETH-OS Lite customization complete. No base desktop packages were removed.\n'
+printf '\nSETH-OS Plasma customization complete. KDE Plasma and base packages were preserved.\n'
