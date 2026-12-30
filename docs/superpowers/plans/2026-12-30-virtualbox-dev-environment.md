@@ -4,7 +4,7 @@
 
 **Goal:** Add a safe, repeatable bootstrap for the Kubuntu development VM without modifying Windows or building an ISO.
 
-**Architecture:** A guarded Bash bootstrap installs standard development and image-inspection packages inside a supported Ubuntu-family amd64 guest. Static validation and GitHub Actions verify script safety and syntax; ISO-builder selection remains deferred.
+**Architecture:** A guarded Bash bootstrap installs standard development and image-inspection packages inside a supported Ubuntu-family amd64 guest. Static validation and GitHub Actions verify script safety and syntax; Cubic is installed by a separate guarded setup script; the first image is built from Kubuntu 26.04 amd64 and tested in a disposable VM.
 
 **Tech Stack:** Bash, Python 3 standard library for static checks if needed, GitHub Actions.
 
@@ -13,9 +13,9 @@
 ## Global Constraints
 
 - Never modify the Windows host.
-- Never build an ISO in this phase.
+- Keep the Kubuntu development VM separate from the SETH-OS ISO and its disposable test VM.
 - Do not install XFCE alongside Kubuntu's KDE desktop in the development VM.
-- Do not install an ISO builder until its compatibility with the exact base release is verified.
+- Install Cubic only through the guarded Kubuntu 26.04 amd64 setup script; validate actual build compatibility manually.
 - Fail closed on unsupported OS or architecture.
 - Do not perform destructive disk operations.
 
@@ -41,6 +41,7 @@
 **Interfaces:**
 - Bootstrap CLI: bash tools/bootstrap-dev.sh [--dry-run]
 - Validation CLI: bash tools/check-bootstrap.sh
+- bash tools/check-plasma-config.sh
 - The bootstrap exits non-zero for unsupported OS, architecture, invalid arguments, missing apt/dpkg, or unavailable sudo.
 
 - [ ] **Step 1: Add static validation checks** for executable script presence, shell syntax, Ubuntu guard, amd64 guard, dry-run handling, and absence of destructive disk commands.
