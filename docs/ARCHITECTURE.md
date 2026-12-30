@@ -1,48 +1,50 @@
-# SETH-OS — Initial Architecture
+# SETH-OS — Distribution Architecture
 
-## 1. Project goal
+## 1. Product goal
 
-Build an experimental 64-bit operating system in incremental, verifiable stages. The initial implementation will target x86_64 under VirtualBox.
+Build a French-first, easy-to-use Linux distribution designed in Côte d’Ivoire for students, families, professionals and developers. The first target is ordinary x86_64 (64-bit) personal computers.
 
-## 2. Architectural direction
+## 2. Technical strategy
 
-The first kernel will use a **modular monolithic** design: core services execute in kernel space, while subsystem boundaries keep code organized and replaceable. This is an initial engineering choice, not a permanent constraint.
+SETH-OS will be a **customized Ubuntu LTS-based distribution**. It will reuse the upstream Linux kernel, Ubuntu package repositories and established system components. The project will focus its own engineering effort on integration, defaults, visual identity, application selection, documentation, testing and release engineering.
 
-Planned kernel responsibilities:
+This is deliberately not a from-scratch kernel project. Reusing maintained components reduces complexity and makes security updates and long-term maintenance more realistic.
 
-- CPU and platform initialization
-- Interrupt and exception handling
-- Physical and virtual memory management
-- Task and thread scheduling
-- System-call interface
-- Device-driver framework
-- Virtual filesystem interface
+## 3. Initial platform
 
-## 3. Layer model
-
-1. **Boot layer** — loads the kernel and transfers control using a documented boot protocol.
-2. **Architecture layer** — x86_64 CPU setup, descriptor tables, interrupts and low-level context handling.
-3. **Kernel core** — logging, panic handling, synchronization and initialization.
-4. **Subsystems** — memory, processes, drivers and filesystem.
-5. **User space (future)** — programs isolated from kernel space through a system-call ABI.
-6. **Graphical environment (future)** — display server and user interface, after core stability.
-
-## 4. Safety boundaries
-
-- Kernel code must not assume that a successful compilation proves correct runtime behavior.
-- Privileged instructions and memory-management changes must be tested in a virtual machine before broader use.
-- Do not run experimental kernel images on the host machine.
-- Keep bootloader, compiler and linker versions documented for reproducibility.
-
-## 5. Initial technical decisions
-
-| Area | Initial direction |
+| Area | Direction |
 |---|---|
-| CPU target | x86_64 |
-| Kernel language | C, with small architecture-specific Assembly sections |
-| Build host | Ubuntu in VirtualBox |
-| Emulator | VirtualBox initially |
+| Base system | Ubuntu LTS; exact point release to be pinned before image build |
+| Desktop | KDE Plasma |
+| CPU architecture | x86_64 / AMD64 |
+| Main language | French |
+| Other languages | Keep upstream language support available |
+| Image creation | Cubic, after compatibility validation |
+| Virtual testing | VirtualBox |
 | Source control | GitHub |
-| CI | GitHub Actions |
 
-Exact compiler, linker, boot protocol and bootloader versions will be selected in the toolchain milestone before writing the boot path.
+Prefer a Kubuntu base image if it is the most reliable way to obtain the required KDE Plasma desktop and Cubic compatibility. Do not mix repositories or upgrade paths casually.
+
+## 4. Product layers
+
+1. **Ubuntu base** — kernel, init system, drivers, package management and security updates.
+2. **Desktop layer** — KDE Plasma configuration, accessibility, default settings and appearance.
+3. **SETH-OS identity** — name, logo, wallpapers, icons, boot artwork and installer presentation where supported.
+4. **Application set** — a small, useful selection for web, documents, media, settings and development.
+5. **Image and installer** — reproducible ISO creation and installation testing.
+6. **Maintenance** — update policy, release notes, known issues and supported hardware documentation.
+
+## 5. Design and maintenance rules
+
+- Keep Ubuntu security updates available; do not disable security repositories.
+- Avoid replacing core system components without a documented reason.
+- Do not add third-party repositories unless their maintenance and trust are assessed.
+- Prefer upstream packages and configuration over custom patches.
+- Keep the default application set modest so the ISO remains practical.
+- Test boot, live session, installation, networking, audio, display and updates in a VM.
+- Do not claim compatibility with physical hardware that has not been tested.
+- Respect Ubuntu, KDE and other upstream licenses and trademark policies.
+
+## 6. Release definition
+
+A release is not complete merely because an ISO file exists. It must boot in VirtualBox, reach the desktop, install successfully to a virtual disk, reboot from the installed disk, connect to a network and complete a package update. Record the exact base release, package list, build steps, checksum and test results.
