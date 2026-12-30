@@ -2,88 +2,57 @@
 
 ## Working model
 
-Use GitHub for source, documentation and reproducible configuration. Use the Kubuntu Linux virtual machine for development. Keep the Windows host unchanged.
+GitHub is the source of truth for scripts, manifests, branding, documentation and automated checks. The Kubuntu virtual machine is the development/build workstation. Windows remains unchanged.
 
 ## Development VM
 
-The first VM is a development workstation, not the final SETH-OS image. The current setup uses the user's Kubuntu ISO inside VirtualBox. Before installing development tools, verify the guest boots correctly, has Internet access, and has sufficient free disk space.
-
-Suggested initial VM profile on a 16 GB host:
+The first build environment targets Kubuntu 26.04 LTS amd64. Suggested profile on a 16 GB host:
 
 - RAM: 6 GB (reduce to 4 GB if Windows becomes slow)
 - CPU: 2 virtual CPUs
-- Disk: 60 GB dynamically allocated
+- Disk: 60 GB dynamically allocated; more free space is useful for ISO work
 - Network: NAT
-- Display: VMSVGA, 128 MB video memory; start with 3D acceleration disabled
-- Take a VirtualBox snapshot after the clean Kubuntu installation and before running the bootstrap script
+- Display: VMSVGA, 128 MB video memory; 3D acceleration initially disabled
+- Snapshot: take one after a clean Kubuntu install and another after the development tools are verified
 
-Do not install XFCE into the development VM merely to create the Lite edition. The VM may keep KDE Plasma; XFCE will be selected in the separate SETH-OS Lite image configuration.
+Kubuntu is not the SETH-OS Lite image. Keep KDE in this VM. The Lite ISO is built separately from the official Xubuntu 26.04 LTS amd64 image, which already includes XFCE.
 
-## Bootstrap
+## Prepare the guest
 
-After Kubuntu is installed and the desktop, network and storage have been verified:
+Clone the repository and use the dedicated scripts:
 
-1. Clone the SETH-OS repository inside the Linux guest.
-2. Review tools/bootstrap-dev.sh before running it.
-3. Run the static checks: bash tools/check-bootstrap.sh
-4. Run the bootstrap only inside the Kubuntu guest: bash tools/bootstrap-dev.sh
-5. The script accepts --dry-run to display commands without installing packages.
-6. Record the output and installed tool versions.
+```bash
+git clone https://github.com/danielservice225-dot/Seth-Os.git
+cd Seth-Os
+git switch work/virtualbox-dev-environment
+bash tools/check-bootstrap.sh
+bash tools/check-lite-config.sh
+bash tools/bootstrap-dev.sh
+bash tools/install-cubic-builder.sh
+```
 
-The bootstrap installs common development, scripting, ISO-inspection and QEMU utilities from the guest's configured Ubuntu repositories. It does not install an ISO builder, change package repositories, install XFCE, repartition disks, or build an ISO.
+The bootstrap installs common development and ISO inspection tools. The Cubic setup script separately checks Kubuntu 26.04, amd64 and free space before adding the Cubic release PPA. Run these scripts only inside the Linux guest.
 
-## ISO builder decision
+## Build the Lite image
 
-Select an ISO customization/build tool only after confirming:
-- the exact Kubuntu/Ubuntu release and point version;
-- its official support lifecycle;
-- the builder's documented compatibility with that release;
-- the builder's installation source and maintenance status.
+Follow [the first ISO build guide](BUILD-ISO.md). The build workspace and generated ISO must remain outside the Git repository. Use the Xubuntu 26.04 LTS amd64 ISO as the source, and use Cubic's customization terminal to run the version-controlled `tools/customize-lite-chroot.sh` script.
 
-Do not assume Cubic supports a release until that compatibility is verified.
+## Validation
 
-## Development sequence
+- Run all repository scripts and GitHub Actions checks.
+- Verify the source ISO checksum before customization.
+- Record the exact SETH-OS branch and commit used.
+- Verify the generated ISO checksum.
+- Boot and install only in a separate disposable VirtualBox VM.
+- Record actual results in `iso/RELEASE-CHECKLIST.md`.
 
-1. Confirm the guest release, architecture, checksum of the original ISO and available disk space.
-2. Verify boot, networking, display and VirtualBox snapshots.
-3. Run the reviewed development bootstrap.
-4. Choose and document a compatible ISO builder.
-5. Keep package manifests, branding and scripts under version control.
-6. Build in a separate workspace, never over the source repository.
-7. Test a future Lite image in a separate disposable VM.
-8. Record exact steps and outcomes before changing the build.
+Never mark a milestone complete based only on a script existing or a workflow passing. Physical hardware, low-memory performance, AI, offline library and recovery features remain unvalidated until tested.
 
 ## Safety
 
 - Do not repartition or install SETH-OS on the Windows host during early development.
-- Keep the original base ISO unchanged and verify its checksum.
+- Keep the original source ISO unchanged.
 - Do not remove essential packages or security repositories to reduce image size.
-- Do not run unreviewed scripts as root.
-- Take VM snapshots before significant changes.
+- Do not run unreviewed scripts as root. The Cubic customization script is specifically intended for Cubic's root chroot terminal.
 - Keep passwords, API keys, personal documents and private model data out of the ISO and Git repository.
-- Treat remote AI endpoints and downloaded models as external dependencies requiring review.
-
-## Repository and build separation
-
-Keep reproducible source files in Git. Keep generated ISO files, temporary build trees and VM disks outside the source tree unless there is a specific release-artifact workflow. A suggested source layout is:
-
-```text
-SETH-OS/
-├── branding/
-├── packages/
-├── system/
-├── apps/
-├── ai/
-├── offline/
-├── languages/
-├── tests/
-├── tools/
-├── docs/
-└── iso/
-```
-
-The ISO builder's project directory must remain separate from the Git source repository.
-
-## Evidence
-
-Record the guest OS release, architecture, original ISO filename and checksum, VirtualBox profile, bootstrap output, tool versions, builder version, package manifest, build date, output ISO checksum and test outcomes. An ISO is not validated until its live session and installation both pass.
+- Keep the AI engine optional and disabled unless a user explicitly configures it.
