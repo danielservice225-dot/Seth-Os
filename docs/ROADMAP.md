@@ -1,45 +1,79 @@
 # SETH-OS Roadmap
 
-Milestones are complete only when their acceptance checks have actually passed.
+Milestones are complete only when their acceptance checks have actually passed. Planned features are not implemented features.
 
-## D0 — Project direction
-- [x] Choose a customized Linux distribution instead of a from-scratch kernel
-- [x] Define the target audience as general users
-- [x] Select Ubuntu LTS as the intended base family
-- [x] Select KDE Plasma as the intended desktop
-- [ ] Confirm the exact Ubuntu/Kubuntu LTS ISO and Cubic compatibility
+## D0 — Product direction
 
-## D1 — Build environment
-- [ ] Install the selected Ubuntu/Kubuntu LTS in VirtualBox
-- [ ] Verify networking and available disk space
-- [ ] Install Git and Cubic using documented, supported instructions
-- [ ] Record base ISO filename, version and checksum
+- [x] Choose a customized distribution instead of a from-scratch kernel
+- [x] Define worldwide general users as the audience, with African needs considered
+- [x] Choose a maintained Ubuntu LTS family as the intended base
+- [x] Prioritize a lightweight Lite edition and defer the Standard edition
+- [x] Define hybrid AI as a future optional feature
+- [ ] Pin exact base release after support and tool compatibility checks
 
-## D2 — Distribution identity
-- [ ] Finalize SETH-OS logo and visual identity
-- [ ] Prepare wallpapers, icons and desktop theme
-- [ ] Configure French-first defaults and accessibility
-- [ ] Add boot artwork where supported
+## D1 — Development environment
 
-## D3 — Applications and defaults
-- [ ] Define a modest default application set
-- [ ] Configure browser, office, archive and media tools
-- [ ] Keep package sources and security updates maintainable
-- [ ] Review installed package size and remove unnecessary duplication
+- [ ] Confirm the exact supported 64-bit base ISO and checksum
+- [ ] Install the development system in VirtualBox without modifying Windows
+- [ ] Verify networking, storage, display and snapshots
+- [ ] Install Git and the selected ISO builder using supported instructions
+- [ ] Record builder version, base ISO filename and checksum
 
-## D4 — First ISO
-- [ ] Build a customized live ISO with Cubic
-- [ ] Verify ISO integrity and boot it in VirtualBox
-- [ ] Check live desktop, keyboard, display and networking
-- [ ] Install to a virtual disk and reboot the installed system
+## D2 — First Lite prototype
 
-## D5 — Quality and release
-- [ ] Test updates and package manager
-- [ ] Test audio, graphics and common virtual hardware
-- [ ] Document known limitations and minimum requirements
-- [ ] Publish checksum, release notes and installation guide
-- [ ] Request testing on selected physical PCs before broad release
+- [ ] Configure XFCE using supported packages
+- [ ] Apply SETH-OS branding and French-first defaults
+- [ ] Define a modest package manifest
+- [ ] Keep security updates and recovery access intact
+- [ ] Build a first live ISO
+- [ ] Boot, install and update the ISO in a clean VM
+
+## D3 — Hardware and usability validation
+
+- [ ] Test 2 GB and 4 GB VM profiles and record actual results
+- [ ] Test on real older x86_64 PCs before making hardware claims
+- [ ] Check Wi-Fi, Ethernet, audio, graphics, suspend and storage
+- [ ] Measure idle RAM, boot time and disk footprint consistently
+- [ ] Document unsupported hardware and performance limitations
+
+## D4 — Core SETH-OS tools
+
+- [ ] Create a welcome and first-run experience
+- [ ] Curate software installation using APT and, where useful, Flatpak
+- [ ] Add a simple diagnostics interface with safe, explainable recommendations
+- [ ] Add offline documentation and properly licensed learning resources
+- [ ] Prototype local-network sharing with explicit consent
+
+## D5 — SETH AI
+
+- [ ] Define provider interface and permission model
+- [ ] Integrate an online provider with explicit configuration and consent
+- [ ] Integrate a local runtime and test a small compatible model
+- [ ] Show local/online status clearly
+- [ ] Test offline behavior, errors, resource use and data privacy
+- [ ] Do not enable local inference by default on low-memory hardware
+
+## D6 — Recovery and language expansion
+
+- [ ] Select maintained backup/recovery components
+- [ ] Test backup and restore on disposable virtual disks
+- [ ] Add reviewed translations beyond French
+- [ ] Establish translation contribution and review process
+
+## D7 — Standard edition
+
+- [ ] Build KDE Plasma edition from the same supported base family
+- [ ] Reuse common SETH-OS assets and tools
+- [ ] Compare package size, RAM use and usability
+- [ ] Run the same release acceptance suite
+
+## D8 — Public release
+
+- [ ] Publish installation instructions, checksums and release notes
+- [ ] Publish known issues and support policy
+- [ ] Run external beta tests on representative hardware
+- [ ] Release only after all required acceptance tests pass
 
 ## Quality gate
 
-For each test, record the date, base ISO, VM settings, command or action, expected result and observed result. Never mark a milestone complete based only on an intended plan.
+For every test, record the date, exact base ISO, hardware or VM profile, steps, expected result and observed result. Never mark a milestone complete based only on intention or a successful repository check.
