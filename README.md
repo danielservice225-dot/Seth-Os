@@ -27,7 +27,7 @@ SETH-OS reuses a maintained Ubuntu LTS base and upstream Linux components, then 
 
 - Original SETH-OS identity, welcome experience and Plasma configuration.
 - Curated software installation and system settings.
-- Optional SETH AI with user-controlled local/online providers.
+- SETHIA assistant with optional local/online providers; the first model setup and safety specification are in progress.
 - Offline resources, local-network sharing, diagnostics and recovery.
 - French-first documentation and gradual language expansion.
 
@@ -39,4 +39,4 @@ Development foundation and first KDE Plasma ISO workflow are being prepared. **N
 
 ## First release scope
 
-The first milestone is a bootable and installable Kubuntu-based KDE Plasma prototype with SETH-OS branding, a French welcome page and a curated additive package set. AI and advanced services follow after the base image passes testing.
+The first milestone is a bootable and installable Kubuntu-based KDE Plasma prototype with SETH-OS branding, a French welcome page and a curated additive package set. SETHIA remains optional and is not bundled with model weights; its first model/runtime setup is being prepared separately after the base image work.
