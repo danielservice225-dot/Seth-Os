@@ -4,11 +4,11 @@ fail(){ printf 'ERROR: %s\n' "$1" >&2; exit 1; }
 [[ "$EUID" -eq 0 ]] || fail "Run as root inside Cubic's customization terminal."
 [[ -r /etc/os-release ]] || fail "Missing /etc/os-release."
 . /etc/os-release
-[[ "\${ID:-}" == ubuntu && "\${VERSION_ID:-}" == 26.04 ]] || fail "Expected Kubuntu/Ubuntu 26.04 base."
+[[ "${ID:-}" == ubuntu && "${VERSION_ID:-}" == 26.04 ]] || fail "Expected Kubuntu/Ubuntu 26.04 base."
 [[ "$(dpkg --print-architecture)" == amd64 ]] || fail "Only amd64 is supported."
-dpkg-query -W -f='\${Status}' plasma-desktop 2>/dev/null | grep -q "install ok installed" || fail "Use the official Kubuntu Desktop ISO."
+dpkg-query -W -f='${Status}' plasma-desktop 2>/dev/null | grep -q "install ok installed" || fail "Use the official Kubuntu Desktop ISO."
 
-ROOT_DIR="\${SETHOS_SOURCE_DIR:-/tmp/seth-os}"
+ROOT_DIR="${SETHOS_SOURCE_DIR:-/tmp/seth-os}"
 MANIFEST="$ROOT_DIR/packages/plasma-26.04.txt"
 WALLPAPER="$ROOT_DIR/branding/seth-os-wallpaper.svg"
 WELCOME="$ROOT_DIR/branding/welcome.html"
@@ -16,11 +16,11 @@ GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 [[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$ROOT_DIR/docs/SETHIA.md" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
-(("\${#packages[@]}" > 0)) || fail "Package manifest is empty."
+(("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y --no-install-recommends "\${packages[@]}"
+apt-get install -y --no-install-recommends "${packages[@]}"
 install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os
 install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/1920x1080.svg
 cat > /usr/share/wallpapers/SETH-OS/metadata.desktop <<'WALLPAPER'
