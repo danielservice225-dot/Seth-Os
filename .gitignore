@@ -1,0 +1,43 @@
+# Build output
+/build/
+/out/
+/dist/
+
+# Compiled objects and binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.elf
+*.bin
+*.iso
+*.img
+*.map
+*.dSYM/
+
+# Debugging and profiling output
+*.core
+*.dump
+*.trace
+*.prof
+*.gcda
+*.gcno
+
+# IDE and editor files
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
