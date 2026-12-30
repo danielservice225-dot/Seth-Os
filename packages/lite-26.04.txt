@@ -1,0 +1,12 @@
+# SETH-OS Lite — Ubuntu 26.04 LTS / Xubuntu 26.04 base
+# One package per line. This is an additive list; it does not remove base packages.
+# Xubuntu supplies the XFCE desktop and core desktop applications.
+# SETH-OS adds a modest set of administration, accessibility and recovery tools.
+ca-certificates
+curl
+firefox
+gparted
+p7zip-full
+timeshift
+thunar-archive-plugin
+xfce4-goodies
