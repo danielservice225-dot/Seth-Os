@@ -25,6 +25,24 @@ apt-get install -y --no-install-recommends "${packages[@]}"
 
 install -d -m 0755 /usr/share/backgrounds/seth-os /usr/share/seth-os /usr/share/applications
 install -m 0644 "$WALLPAPER" /usr/share/backgrounds/seth-os/wallpaper.svg
+install -d -m 0755 /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+cat > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml <<'XFCE'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="desktop" type="empty">
+    <property name="backdrop" type="empty">
+      <property name="screen0" type="empty">
+        <property name="monitorVirtual-1" type="empty">
+          <property name="workspace0" type="empty">
+            <property name="last-image" type="string" value="/usr/share/backgrounds/seth-os/wallpaper.svg"/>
+            <property name="image-style" type="int" value="5"/>
+          </property>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>
+XFCE
 install -m 0644 "$WELCOME" /usr/share/seth-os/welcome.html
 cat > /usr/share/applications/seth-os-welcome.desktop <<'DESKTOP'
 [Desktop Entry]
