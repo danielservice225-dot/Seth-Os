@@ -1,38 +1,48 @@
 # SETH-OS
 
-SETH-OS is an experimental operating-system project developed from the ground up as a learning and engineering project.
+**SETH-OS** is a user-friendly Linux distribution project designed in Côte d’Ivoire. Its goal is to provide an accessible desktop system for students, families, professionals and developers.
 
-## Initial target
+## Project direction
 
-- **Architecture:** x86_64 (64-bit)
-- **Development host:** Windows 11
-- **Build and test environment:** Ubuntu in VirtualBox
-- **Source control and CI:** GitHub
+SETH-OS is a customized Linux distribution, not a kernel written from scratch. It will reuse a maintained Ubuntu LTS base and Linux kernel, then add its own identity, desktop configuration, applications, documentation and installation image.
 
-The first milestone is a reproducible development environment and a minimal bootable kernel. Hardware support, process management, memory management, filesystems and a graphical interface will be added incrementally.
+- **Base:** Ubuntu LTS (the exact release will be pinned before the first ISO build)
+- **Desktop:** KDE Plasma
+- **Architecture:** x86_64 (64-bit) for the first release
+- **Primary language:** French, with multilingual support where practical
+- **ISO tooling:** Cubic, subject to compatibility checks with the selected base
+- **Testing:** VirtualBox first; physical hardware only after VM validation
 
-## Project structure
+## What makes SETH-OS its own distribution?
 
-- `boot/` — boot protocol and bootloader configuration
-- `kernel/` — kernel entry point and core subsystems
-- `arch/x86_64/` — architecture-specific code
-- `drivers/` — device drivers
-- `memory/` — physical and virtual memory management
-- `process/` — tasks, threads and scheduling
-- `filesystem/` — filesystem interfaces and implementations
-- `gui/` — future graphical subsystem
-- `docs/` — architecture and development documentation
-- `.github/workflows/` — automated checks
+- SETH-OS name, logo, wallpapers, boot artwork and visual identity
+- A carefully selected set of applications for everyday use and learning
+- French-first defaults and accessible documentation
+- A reproducible build process and a tested installable ISO
+- A clear update and maintenance policy
+
+The project will reuse Ubuntu and upstream Linux components responsibly. It will not claim to have created the Linux kernel.
+
+## Repository structure
+
+- `docs/` — architecture, roadmap, build and release documentation
+- `branding/` — visual identity and desktop customization assets
+- `packages/` — package selection and default application list
+- `iso/` — ISO build notes, validation and release checklists
+- `.github/workflows/` — automated repository checks
+
+Legacy kernel-development folders are retained temporarily for history and will not define the distribution's release plan.
 
 ## Status
 
-**Milestone 0 — repository scaffold.** This repository currently contains the project plan and directory structure. No bootable kernel is claimed yet.
+**Foundation stage.** The repository has been redirected toward a custom Ubuntu-based distribution. No SETH-OS ISO has been built or tested yet.
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for the planned milestones and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for initial design decisions.
+See [the roadmap](docs/ROADMAP.md), [architecture](docs/ARCHITECTURE.md), and [ISO build guide](docs/BUILD-ISO.md).
 
-## Development principles
+## Project principles
 
-1. Keep each subsystem small and documented.
-2. Prefer testable changes and reproducible builds.
-3. Never claim hardware or emulator support until it has been tested.
-4. Keep experimental features separate from stable milestones.
+1. Prefer stable, maintained upstream components over reinventing them.
+2. Keep the system accessible and usable on ordinary 64-bit PCs.
+3. Build and test in a virtual machine before recommending installation.
+4. Respect upstream licenses, trademarks and security updates.
+5. Report only tests that have actually been run.
