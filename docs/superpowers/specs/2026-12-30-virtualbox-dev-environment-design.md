@@ -2,7 +2,7 @@
 
 ## Intent
 
-Prepare a repeatable, safe development environment inside the user's Kubuntu VirtualBox guest for work on SETH-OS Plasma. The Windows host must remain unchanged. The VM bootstrap must install development and ISO-inspection utilities only; it must not build an ISO, repartition disks, install a desktop environment, or add an unverified ISO builder.
+Prepare a repeatable, safe development environment inside the user's Kubuntu VirtualBox guest for work on SETH-OS Plasma. The Windows host must remain unchanged. The VM bootstrap installs development and ISO-inspection utilities. A separate, guarded setup script installs Cubic only after checking the Kubuntu 26.04 amd64 guest and available disk space. The actual ISO build is performed from the official Kubuntu desktop image in Cubic; the generated image is tested in a separate disposable VM.
 
 ## Goals
 
@@ -11,15 +11,15 @@ Prepare a repeatable, safe development environment inside the user's Kubuntu Vir
 - Install a minimal set of standard development, image-inspection and test utilities from the configured Ubuntu repositories.
 - Support a dry-run mode and clear failure messages.
 - Keep the source repository and generated build output separate.
-- Record that the ISO builder is a later decision, after the exact base release and its support are verified.
+- Pin the first ISO source to Kubuntu 26.04 LTS amd64 and document the Cubic workflow and its remaining manual validation.
 
 ## Non-goals
 
 - No changes to Windows or the host machine.
-- No SETH-OS ISO construction in this phase.
+- The VM bootstrap does not build an ISO automatically.
 - No installation of XFCE alongside Kubuntu's KDE desktop.
 - No custom kernel, bootloader or repository changes.
-- No automatic installation of Cubic or third-party packages.
+- Cubic is installed only by the separate, explicitly invoked builder setup script.
 
 ## Approaches considered
 
@@ -29,7 +29,7 @@ Prepare a repeatable, safe development environment inside the user's Kubuntu Vir
 
 ## Design
 
-The script checks /etc/os-release for Ubuntu-family identity and dpkg architecture for amd64. It requires sudo access, supports --dry-run, runs apt-get update, and installs only common tools: Git, curl, wget, certificates, build tools, Python tooling, ISO/filesystem inspection utilities, rsync, and QEMU/OVMF for later virtual-machine testing. It does not choose an ISO customization tool. A separate static validation script and GitHub Actions job check shell syntax, dry-run behavior where feasible, and required safety guards.
+The script checks /etc/os-release for Ubuntu-family identity and dpkg architecture for amd64. It requires sudo access, supports --dry-run, runs apt-get update, and installs only common tools: Git, curl, wget, certificates, build tools, Python tooling, ISO/filesystem inspection utilities, rsync, and QEMU/OVMF for later virtual-machine testing. A separate Cubic setup script checks the exact guest release, architecture and free space before installing the selected builder. Static validation scripts and GitHub Actions check shell syntax, dry-run behavior, required project files and safety guards. These checks do not prove that Cubic can build a bootable image.
 
 ## Constraints and safety
 
