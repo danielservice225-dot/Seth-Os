@@ -2,34 +2,56 @@
 
 ## Working model
 
-Use GitHub for source, documentation and reproducible configuration. Use a Linux virtual machine for building and testing images. Keep the Windows host unchanged during early development.
+Use GitHub for source, documentation and reproducible configuration. Use the Kubuntu Linux virtual machine for development. Keep the Windows host unchanged.
 
-## First environment
+## Development VM
 
-The first VM is a development workstation, not the final SETH-OS image. Choose a supported 64-bit Ubuntu-family environment only after checking the exact release and ISO-builder compatibility. Do not download or install an unverified release based on an assumed version number.
+The first VM is a development workstation, not the final SETH-OS image. The current setup uses the user's Kubuntu ISO inside VirtualBox. Before installing development tools, verify the guest boots correctly, has Internet access, and has sufficient free disk space.
 
 Suggested initial VM profile on a 16 GB host:
 
-- RAM: 4–6 GB
+- RAM: 6 GB (reduce to 4 GB if Windows becomes slow)
 - CPU: 2 virtual CPUs
 - Disk: 60 GB dynamically allocated
 - Network: NAT
-- Display: VMSVGA; start with 3D acceleration disabled
-- Take a snapshot before installing build tools or making major changes
+- Display: VMSVGA, 128 MB video memory; start with 3D acceleration disabled
+- Take a VirtualBox snapshot after the clean Kubuntu installation and before running the bootstrap script
 
-Adjust these values if the host has different resources. Avoid running multiple VMs simultaneously.
+Do not install XFCE into the development VM merely to create the Lite edition. The VM may keep KDE Plasma; XFCE will be selected in the separate SETH-OS Lite image configuration.
+
+## Bootstrap
+
+After Kubuntu is installed and the desktop, network and storage have been verified:
+
+1. Clone the SETH-OS repository inside the Linux guest.
+2. Review tools/bootstrap-dev.sh before running it.
+3. Run the static checks: bash tools/check-bootstrap.sh
+4. Run the bootstrap only inside the Kubuntu guest: bash tools/bootstrap-dev.sh
+5. The script accepts --dry-run to display commands without installing packages.
+6. Record the output and installed tool versions.
+
+The bootstrap installs common development, scripting, ISO-inspection and QEMU utilities from the guest's configured Ubuntu repositories. It does not install an ISO builder, change package repositories, install XFCE, repartition disks, or build an ISO.
+
+## ISO builder decision
+
+Select an ISO customization/build tool only after confirming:
+- the exact Kubuntu/Ubuntu release and point version;
+- its official support lifecycle;
+- the builder's documented compatibility with that release;
+- the builder's installation source and maintenance status.
+
+Do not assume Cubic supports a release until that compatibility is verified.
 
 ## Development sequence
 
-1. Confirm the selected base release, support lifecycle and official checksum.
-2. Install the development VM and verify boot, network and free disk space.
-3. Record the VM configuration and base ISO details.
-4. Install Git and the selected ISO builder using its current official instructions.
-5. Check that the builder explicitly supports the selected base release.
-6. Keep package manifests, branding and scripts under version control.
-7. Build the first Lite ISO in a separate build workspace.
-8. Test the live image and installation in a separate disposable VM.
-9. Record results before changing the build.
+1. Confirm the guest release, architecture, checksum of the original ISO and available disk space.
+2. Verify boot, networking, display and VirtualBox snapshots.
+3. Run the reviewed development bootstrap.
+4. Choose and document a compatible ISO builder.
+5. Keep package manifests, branding and scripts under version control.
+6. Build in a separate workspace, never over the source repository.
+7. Test a future Lite image in a separate disposable VM.
+8. Record exact steps and outcomes before changing the build.
 
 ## Safety
 
@@ -55,12 +77,13 @@ SETH-OS/
 ├── offline/
 ├── languages/
 ├── tests/
+├── tools/
 ├── docs/
 └── iso/
 ```
 
-The Cubic project directory (or equivalent builder workspace) should remain separate from the Git source repository.
+The ISO builder's project directory must remain separate from the Git source repository.
 
 ## Evidence
 
-Record the base ISO filename and checksum, builder version, package manifest, build date, output ISO checksum, VM configuration and test outcomes. An ISO is not validated until its live session and installation both pass.
+Record the guest OS release, architecture, original ISO filename and checksum, VirtualBox profile, bootstrap output, tool versions, builder version, package manifest, build date, output ISO checksum and test outcomes. An ISO is not validated until its live session and installation both pass.
