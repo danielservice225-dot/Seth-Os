@@ -4,7 +4,6 @@
 # SETH-OS adds a modest set of administration, accessibility and recovery tools.
 ca-certificates
 curl
-firefox
 gparted
 p7zip-full
 timeshift
