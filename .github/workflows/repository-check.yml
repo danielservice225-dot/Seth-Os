@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   scaffold:
-    name: Validate project scaffold
+    name: Validate distribution project scaffold
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -27,14 +27,10 @@ jobs:
             docs/ARCHITECTURE.md
             docs/ROADMAP.md
             docs/DEVELOPMENT.md
-            boot/README.md
-            kernel/README.md
-            arch/x86_64/README.md
-            drivers/README.md
-            memory/README.md
-            process/README.md
-            filesystem/README.md
-            gui/README.md
+            docs/BUILD-ISO.md
+            branding/README.md
+            packages/README.md
+            iso/README.md
           )
           for file in "${required_files[@]}"; do
             test -s "$file" || {
