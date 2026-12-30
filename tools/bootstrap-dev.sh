@@ -8,7 +8,7 @@ usage() {
   cat <<USAGE
 Usage: bash ${SCRIPT_NAME} [--dry-run]
 
-Prepare a Kubuntu/Ubuntu amd64 development VM for SETH-OS Lite.
+Prepare a Kubuntu/Ubuntu amd64 development VM for SETH-OS Plasma.
 Run this script inside the Linux guest, not on the Windows host.
 
 Options:
