@@ -23,6 +23,11 @@ jobs:
           set -euo pipefail
           required_files=(
             README.md
+            docs/SETHIA.md
+            ai/README.md
+            ai/models.json
+            tools/download-sethia-model.sh
+            tools/check-sethia-config.sh
             docs/ARCHITECTURE.md
             docs/FEASIBILITY.md
             docs/ROADMAP.md
@@ -58,8 +63,10 @@ jobs:
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
           bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/check-plasma-config.sh tools/verify-iso.sh
+          bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh
           bash tools/check-bootstrap.sh
           bash tools/check-plasma-config.sh
+          bash tools/check-sethia-config.sh
 
       - name: Verify bootstrap dry-run on Ubuntu runner
         shell: bash
