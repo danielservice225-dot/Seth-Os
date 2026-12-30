@@ -13,15 +13,16 @@ Milestones are complete only when their acceptance checks have actually passed. 
 
 ## D1 — Development environment
 
-- [ ] Confirm the exact supported 64-bit base ISO and checksum
-- [ ] Install the development system in VirtualBox without modifying Windows
-- [ ] Verify networking, storage, display and snapshots
-- [ ] Install Git and the selected ISO builder using supported instructions
-- [ ] Record builder version, base ISO filename and checksum
+- [x] Add a reviewed, guarded development-VM bootstrap script and static safety checks
+- [ ] Install Kubuntu in VirtualBox without modifying Windows
+- [ ] Verify guest networking, storage, display and snapshots
+- [ ] Run the bootstrap inside the Kubuntu guest and record installed tool versions
+- [ ] Select an ISO builder only after verifying compatibility with the exact base release
+- [ ] Record guest release, architecture, original ISO filename and checksum
 
 ## D2 — First Lite prototype
 
-- [ ] Configure XFCE using supported packages
+- [ ] Configure XFCE using supported packages in the separate Lite image
 - [ ] Apply SETH-OS branding and French-first defaults
 - [ ] Define a modest package manifest
 - [ ] Keep security updates and recovery access intact
