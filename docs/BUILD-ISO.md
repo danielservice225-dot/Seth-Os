@@ -1,51 +1,72 @@
-# Building the first SETH-OS ISO
+# Building the first SETH-OS Lite ISO
 
-## Purpose
+## Selected first-build path
 
-This guide describes the intended process for the first Lite prototype. It is not a claim that an ISO has already been built.
+The first prototype targets **Xubuntu 26.04 LTS amd64** as its source image. Xubuntu already provides XFCE, which avoids installing and removing two desktop environments in the same image.
 
-## Before starting
+The Kubuntu 26.04 installation in VirtualBox is the **development workstation only**. Do not use its installed filesystem as the SETH-OS image, and do not remove KDE from that VM.
 
-- Select a supported Ubuntu LTS base and verify its official 64-bit ISO checksum.
-- Confirm that the chosen ISO builder supports that exact base release.
-- Install and test the development VM.
-- Prepare a reviewed package manifest and original SETH-OS branding assets.
-- Keep a clean copy of the base ISO.
+Cubic is the selected graphical ISO customizer. Its upstream project publishes a 26.04 package through its release PPA. Compatibility must still be verified by completing the actual build and boot tests; repository checks do not prove that an ISO works.
 
-## First image scope
+## Required inputs
 
-The first image should remain deliberately small:
+- Kubuntu 26.04 LTS amd64 installed in the development VM.
+- At least 45 GB free in the VM home filesystem; 60 GB or more is preferred.
+- Official Xubuntu 26.04 LTS amd64 desktop ISO.
+- Verified SHA-256 checksum for that source ISO.
+- SETH-OS source branch: `work/virtualbox-dev-environment`.
 
-- XFCE desktop and essential system utilities.
-- French-first defaults and accessibility basics.
-- A restrained set of browser, document, archive and media applications.
-- SETH-OS branding and welcome information.
-- Official security updates retained.
+Do not substitute Xubuntu 26.10 or an unverified daily image for this pinned first prototype.
 
-Do not add the AI runtime, large language models, optional KDE desktop, or every planned feature to the first ISO. Those should be installed or tested as later, optional components.
+## Prepare the Kubuntu development VM
 
-## Build outline
+From the repository root, run:
 
-1. Install the selected builder according to its current official instructions.
-2. Create a project using the verified base ISO.
-3. Apply the package manifest and reviewed branding.
-4. Make documented configuration changes only.
-5. Generate the ISO and record its checksum.
-6. Boot it in a clean VirtualBox VM.
-7. Test the live session and install onto a disposable virtual disk.
-8. Reboot the installed system and test networking and updates.
+```bash
+bash tools/check-bootstrap.sh
+bash tools/check-lite-config.sh
+bash tools/install-cubic-builder.sh
+```
 
-## Required acceptance tests
+The builder setup script checks the guest release, architecture and available disk space before adding the Cubic release PPA and installing Cubic. It changes packages only inside the Kubuntu guest. It does not touch Windows or create partitions.
 
-- ISO checksum and file integrity verified.
-- Live session boots without critical errors.
-- Keyboard, display and network work in the VM.
-- Installer completes on a disposable virtual disk.
-- Installed system reboots successfully.
-- Package manager and security updates work.
-- No secrets or personal data are included.
-- Known limitations are recorded.
+## Create the Cubic project
 
-## Important
+1. Download the official **Xubuntu 26.04 LTS amd64** desktop ISO and verify its published SHA-256 checksum.
+2. Launch Cubic from the Kubuntu application menu.
+3. Create a new project in a directory with at least 45 GB free, outside the Git repository.
+4. Select the Xubuntu ISO as the original image.
+5. Let Cubic extract the original image.
+6. In Cubic's customization terminal, run:
 
-Builder interfaces and supported Ubuntu releases change. Verify compatibility before choosing a release or following installation commands. Do not copy commands intended for a different base version.
+```bash
+apt-get update
+apt-get install -y git ca-certificates
+git clone --depth 1 --branch work/virtualbox-dev-environment https://github.com/danielservice225-dot/Seth-Os.git /tmp/seth-os
+bash /tmp/seth-os/tools/customize-lite-chroot.sh
+```
+
+The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, and adds the SETH-OS wallpaper and French welcome page. It deliberately does not remove base desktop packages, replace the kernel, change bootloader configuration, or disable security repositories.
+
+7. Finish Cubic's remaining pages using the default boot settings unless a documented test requires a change.
+8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Xubuntu ISO.
+
+## Test in VirtualBox
+
+Create a **separate disposable VM** for the generated SETH-OS ISO. Do not replace the Kubuntu development VM.
+
+Suggested initial test profile:
+- 4 GB RAM, 2 vCPUs, 30 GB dynamically allocated disk.
+- Network: NAT.
+- Display: VMSVGA, 128 MB video memory.
+- Test both a live boot and installation to the disposable virtual disk.
+
+Use `iso/RELEASE-CHECKLIST.md` to record actual results. Verify the output ISO checksum and retain the build log and source ISO checksum.
+
+## Important limitations
+
+- A successful GitHub Actions configuration check is not an ISO build.
+- A generated ISO is not a validated release until live boot, installation, reboot and update tests pass.
+- The first prototype is amd64 only. No claim is made yet for ARM, 2 GB hardware, or physical-device compatibility.
+- Do not include API keys, personal documents, test accounts or private AI models in the image.
+- Keep the first image offline-capable and usable without SETH AI. AI remains a later optional component.
