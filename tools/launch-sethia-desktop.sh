@@ -17,15 +17,17 @@ if [[ ! -s "$MODEL" ]]; then
   exit 1
 fi
 if ! curl --silent --fail http://127.0.0.1:9931/health >/dev/null 2>&1; then
+  CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"
+  mkdir -p "$CACHE_DIR"
   "$SERVER" --model "$MODEL" --host 127.0.0.1 --port 9931 --ctx-size 2048 \
-    >"${XDG_CACHE_HOME:-$HOME/.cache}/sethia-server.log" 2>&1 &
+    >"$CACHE_DIR/sethia-server.log" 2>&1 &
   for _ in $(seq 1 60); do
     curl --silent --fail http://127.0.0.1:9931/health >/dev/null 2>&1 && break
     sleep 1
   done
 fi
 curl --silent --fail http://127.0.0.1:9931/health >/dev/null 2>&1 || {
-  zenity --error --title="SETHIA" --text="Le moteur local n'a pas démarré. Consultez ~/.cache/sethia-server.log." 2>/dev/null || true
+  zenity --error --title="SETHIA" --text="Le moteur local n'a pas démarré. Consultez le journal dans votre dossier de cache, sethia-server.log." 2>/dev/null || true
   exit 1
 }
 exec /usr/bin/python3 "$APP"
