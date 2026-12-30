@@ -9,7 +9,7 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [x] Choose a maintained Ubuntu LTS family as the intended base
 - [x] Prioritize a lightweight Lite edition and defer the Standard edition
 - [x] Define hybrid AI as a future optional feature
-- [ ] Pin exact base release after support and tool compatibility checks
+- [x] Pin the first prototype to Xubuntu 26.04 LTS amd64 and select a Cubic build path
 
 ## D1 — Development environment
 
@@ -27,11 +27,9 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [x] Prepare the SETH-OS wallpaper and French welcome page
 - [x] Add a guarded Cubic chroot customization script
 - [ ] Build and inspect the first ISO
-- [ ] Configure and verify the installed XFCE desktop in the separate Lite image
-- [ ] Verify branding and French-first defaults in the live session and installed system
-- [ ] Keep security updates and recovery access intact
-- [ ] Build a first live ISO
-- [ ] Boot, install and update the ISO in a clean VM
+- [ ] Verify the installed XFCE desktop and SETH-OS branding in the live session and installed system
+- [ ] Confirm security updates and recovery access remain intact
+- [ ] Boot, install and update the ISO in a clean disposable VM
 
 ## D3 — Hardware and usability validation
 
