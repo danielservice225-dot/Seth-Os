@@ -15,7 +15,7 @@ The first build environment targets Kubuntu 26.04 LTS amd64. Suggested profile o
 - Display: VMSVGA, 128 MB video memory; 3D acceleration initially disabled
 - Snapshot: take one after a clean Kubuntu install and another after the development tools are verified
 
-Kubuntu is not the SETH-OS Lite image. Keep KDE in this VM. The Lite ISO is built separately from the official Xubuntu 26.04 LTS amd64 image, which already includes XFCE.
+Kubuntu is not the SETH-OS Plasma image. Keep KDE in this VM. The Lite ISO is built separately from the official Kubuntu 26.04 LTS amd64 image, which already includes KDE Plasma.
 
 ## Prepare the guest
 
@@ -33,9 +33,9 @@ bash tools/install-cubic-builder.sh
 
 The bootstrap installs common development and ISO inspection tools. The Cubic setup script separately checks Kubuntu 26.04, amd64 and free space before adding the Cubic release PPA. Run these scripts only inside the Linux guest.
 
-## Build the Lite image
+## Build the Plasma image
 
-Follow [the first ISO build guide](BUILD-ISO.md). The build workspace and generated ISO must remain outside the Git repository. Use the Xubuntu 26.04 LTS amd64 ISO as the source, and use Cubic's customization terminal to run the version-controlled `tools/customize-lite-chroot.sh` script.
+Follow [the first ISO build guide](BUILD-ISO.md). The build workspace and generated ISO must remain outside the Git repository. Use the Kubuntu 26.04 LTS amd64 ISO as the source, and use Cubic's customization terminal to run the version-controlled `tools/customize-lite-chroot.sh` script.
 
 ## Validation
 
