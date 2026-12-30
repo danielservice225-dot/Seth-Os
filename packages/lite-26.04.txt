@@ -1,8 +1,0 @@
-# SETH-OS Plasma — Kubuntu 26.04 LTS amd64 base
-# Kubuntu already supplies KDE Plasma; these packages are additive only.
-# Keep the first prototype curated and do not install a second desktop.
-ca-certificates
-curl
-gparted
-p7zip-full
-timeshift
