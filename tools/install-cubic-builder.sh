@@ -20,4 +20,4 @@ sudo add-apt-repository -y ppa:cubic-wizard/release
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends cubic
 cubic --version 2>/dev/null || dpkg-query -W -f='${Version}\n' cubic
-printf '\nCubic is installed. Use an official Xubuntu 26.04 LTS amd64 ISO as the source for SETH-OS Lite.\n'
+printf '\nCubic is installed. Use the official Kubuntu 26.04 LTS amd64 ISO as the source for SETH-OS Plasma.\n'
