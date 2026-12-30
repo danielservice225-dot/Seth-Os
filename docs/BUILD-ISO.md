@@ -1,8 +1,8 @@
-# Building the first SETH-OS Lite ISO
+# Building the first SETH-OS Plasma ISO
 
 ## Selected first-build path
 
-The first prototype targets **Xubuntu 26.04 LTS amd64** as its source image. Xubuntu already provides XFCE, which avoids installing and removing two desktop environments in the same image.
+The first prototype targets **Kubuntu 26.04 LTS amd64** as its source image. Kubuntu already provides KDE Plasma, which avoids installing and removing two desktop environments in the same image.
 
 The Kubuntu 26.04 installation in VirtualBox is the **development workstation only**. Do not use its installed filesystem as the SETH-OS image, and do not remove KDE from that VM.
 
@@ -12,11 +12,11 @@ Cubic is the selected graphical ISO customizer. Its upstream project publishes a
 
 - Kubuntu 26.04 LTS amd64 installed in the development VM.
 - At least 45 GB free in the VM home filesystem; 60 GB or more is preferred.
-- Official Xubuntu 26.04 LTS amd64 desktop ISO.
+- Official Kubuntu 26.04 LTS amd64 desktop ISO.
 - Verified SHA-256 checksum for that source ISO.
 - SETH-OS source branch: `work/virtualbox-dev-environment`.
 
-Do not substitute Xubuntu 26.10 or an unverified daily image for this pinned first prototype.
+Do not substitute Kubuntu 26.10 or an unverified daily image for this pinned first prototype.
 
 ## Prepare the Kubuntu development VM
 
@@ -32,10 +32,10 @@ The builder setup script checks the guest release, architecture and available di
 
 ## Create the Cubic project
 
-1. Download the official **Xubuntu 26.04 LTS amd64** desktop ISO and verify its published SHA-256 checksum.
+1. Download the official **Kubuntu 26.04 LTS amd64** desktop ISO and verify its published SHA-256 checksum.
 2. Launch Cubic from the Kubuntu application menu.
 3. Create a new project in a directory with at least 45 GB free, outside the Git repository.
-4. Select the Xubuntu ISO as the original image.
+4. Select the Kubuntu ISO as the original image.
 5. Let Cubic extract the original image.
 6. In Cubic's customization terminal, run:
 
@@ -49,7 +49,7 @@ bash /tmp/seth-os/tools/customize-lite-chroot.sh
 The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, and adds the SETH-OS wallpaper and French welcome page. It deliberately does not remove base desktop packages, replace the kernel, change bootloader configuration, or disable security repositories.
 
 7. Finish Cubic's remaining pages using the default boot settings unless a documented test requires a change.
-8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Xubuntu ISO.
+8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Kubuntu ISO.
 
 ## Test in VirtualBox
 
