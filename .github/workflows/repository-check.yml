@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   scaffold:
-    name: Validate distribution project scaffold
+    name: Validate SETH-OS source and Lite build configuration
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -31,10 +31,17 @@ jobs:
             docs/superpowers/specs/2026-12-30-virtualbox-dev-environment-design.md
             docs/superpowers/plans/2026-12-30-virtualbox-dev-environment.md
             branding/README.md
+            branding/seth-os-wallpaper.svg
+            branding/welcome.html
             packages/README.md
+            packages/lite-26.04.txt
             iso/README.md
+            iso/RELEASE-CHECKLIST.md
             tools/bootstrap-dev.sh
             tools/check-bootstrap.sh
+            tools/install-cubic-builder.sh
+            tools/customize-lite-chroot.sh
+            tools/check-lite-config.sh
           )
           for file in "${required_files[@]}"; do
             test -s "$file" || {
@@ -44,15 +51,33 @@ jobs:
             echo "OK: $file"
           done
 
-      - name: Check shell syntax and bootstrap safety
+      - name: Check shell syntax and project safety
         shell: bash
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
+          bash -n tools/install-cubic-builder.sh tools/customize-lite-chroot.sh tools/check-lite-config.sh
           bash tools/check-bootstrap.sh
+          bash tools/check-lite-config.sh
 
       - name: Verify bootstrap dry-run on Ubuntu runner
         shell: bash
         run: |
           set -euo pipefail
           bash tools/bootstrap-dev.sh --dry-run
+
+      - name: Validate wallpaper SVG
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("branding/seth-os-wallpaper.svg")
+          print("Wallpaper SVG is valid XML.")
+          PY
+
+      - name: Check package manifest for duplicates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(grep -vE '^[[:space:]]*(#|$)' packages/lite-26.04.txt | sort | uniq -d)"
+          echo "Package manifest contains no duplicate entries."
