@@ -26,7 +26,7 @@ This document is an engineering assessment, not evidence that the features have 
 ## Hardware reality
 
 - x86_64 is the first target; 32-bit PCs are not included in the initial scope.
-- 2 GB RAM is an experimental minimum target for the Lite desktop, not a promise of comfortable general use.
+- 2 GB RAM is an experimental minimum target for the KDE Plasma desktop, not a promise of comfortable general use.
 - 4 GB RAM or more is the initial practical target, subject to testing.
 - Local generative AI should be optional and disabled by default on low-memory machines.
 - A 2 GB PC should rely on ordinary OS features and, when Internet is available, an optional remote AI service.
@@ -34,7 +34,7 @@ This document is an engineering assessment, not evidence that the features have 
 
 ## Main risks and mitigations
 
-1. **Too many features too early:** ship a small Lite prototype first.
+1. **Too many features too early:** ship a small KDE Plasma prototype first.
 2. **Old hardware fragmentation:** test representative real PCs and publish a compatibility list.
 3. **AI privacy and cost:** make online AI opt-in; never upload user files without an explicit action; explain that remote providers may charge.
 4. **Local AI resource pressure:** require a compatibility check and let users install models voluntarily.
