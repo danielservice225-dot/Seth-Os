@@ -26,7 +26,7 @@ git clone https://github.com/danielservice225-dot/Seth-Os.git
 cd Seth-Os
 git switch work/virtualbox-dev-environment
 bash tools/check-bootstrap.sh
-bash tools/check-lite-config.sh
+bash tools/check-plasma-config.sh
 bash tools/bootstrap-dev.sh
 bash tools/install-cubic-builder.sh
 ```
@@ -35,7 +35,7 @@ The bootstrap installs common development and ISO inspection tools. The Cubic se
 
 ## Build the Plasma image
 
-Follow [the first ISO build guide](BUILD-ISO.md). The build workspace and generated ISO must remain outside the Git repository. Use the Kubuntu 26.04 LTS amd64 ISO as the source, and use Cubic's customization terminal to run the version-controlled `tools/customize-lite-chroot.sh` script.
+Follow [the first ISO build guide](BUILD-ISO.md). The build workspace and generated ISO must remain outside the Git repository. Use the Kubuntu 26.04 LTS amd64 ISO as the source, and use Cubic's customization terminal to run the version-controlled `tools/customize-plasma-chroot.sh` script.
 
 ## Validation
 
