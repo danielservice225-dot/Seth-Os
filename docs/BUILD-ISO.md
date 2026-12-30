@@ -24,7 +24,7 @@ From the repository root, run:
 
 ```bash
 bash tools/check-bootstrap.sh
-bash tools/check-lite-config.sh
+bash tools/check-plasma-config.sh
 bash tools/install-cubic-builder.sh
 ```
 
@@ -43,7 +43,7 @@ The builder setup script checks the guest release, architecture and available di
 apt-get update
 apt-get install -y git ca-certificates
 git clone --depth 1 --branch work/virtualbox-dev-environment https://github.com/danielservice225-dot/Seth-Os.git /tmp/seth-os
-bash /tmp/seth-os/tools/customize-lite-chroot.sh
+bash /tmp/seth-os/tools/customize-plasma-chroot.sh
 ```
 
 The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, and adds the SETH-OS wallpaper and French welcome page. It deliberately does not remove base desktop packages, replace the kernel, change bootloader configuration, or disable security repositories.
