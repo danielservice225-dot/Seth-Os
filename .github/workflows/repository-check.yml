@@ -25,6 +25,7 @@ jobs:
           required_files=(
             README.md
             docs/ARCHITECTURE.md
+            docs/FEASIBILITY.md
             docs/ROADMAP.md
             docs/DEVELOPMENT.md
             docs/BUILD-ISO.md
