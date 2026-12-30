@@ -1,61 +1,54 @@
 # SETHIA — Assistant IA de SETH-OS
 
-## Objectif
+## Objectif et identité
 
-SETHIA est l'assistant utilisateur de SETH-OS. SETHIA est le produit (interface, réglages, permissions et intégration au bureau) ; Qwen est un modèle tiers utilisé comme moteur local. Le nom, l'identité visuelle et les fonctions SETHIA ne changent ni le nom ni la licence du modèle sous-jacent.
+SETHIA est l'assistant utilisateur de SETH-OS : interface, réglages, permissions et intégration au bureau. Qwen est un modèle tiers utilisé comme moteur local ; SETHIA ne renomme pas le modèle et respecte sa licence et son attribution.
 
-## Décisions de la première version
+## Première version
 
-- Première cible : x86_64 / AMD64, KDE Plasma.
-- Architecture hybride : moteur local facultatif et fournisseur distant facultatif, sélectionnés explicitement.
-- Modèle local standard proposé : Qwen3-1.7B-Instruct au format GGUF Q4_K_M.
-- Fichier de référence : `ggml-org/Qwen3-1.7B-GGUF`, `Qwen3-1.7B-Q4_K_M.gguf`.
-- Taille publiée du fichier : environ 1,28 Go ; téléchargement à la demande, jamais incorporé dans l'ISO.
-- Runtime local : llama.cpp / llama-server, interface HTTP compatible OpenAI sur loopback.
-- SETHIA reste désactivable et le système doit rester pleinement utilisable sans modèle ni connexion réseau.
+- Cible : AMD64/x86_64 et KDE Plasma.
+- Interface de bureau : application Qt/PySide6, accessible depuis le menu des applications.
+- Moteur local : llama.cpp / llama-server, API compatible OpenAI, écoute uniquement sur 127.0.0.1:9931.
+- Modèle standard proposé : Qwen3-1.7B GGUF Q4_K_M, téléchargé à la demande (environ 1,28 Go).
+- Le modèle et le runtime ne sont pas intégrés à l'ISO.
+- L'interface n'exécute pas de commandes et ne lit pas les fichiers de l'utilisateur.
+- SETHIA est facultative ; SETH-OS reste utilisable sans IA et sans Internet.
+
+## Installation du moteur dans Kubuntu
+
+Installez les outils de compilation avec le gestionnaire de paquets : `sudo apt install git cmake build-essential`.
+
+Depuis la racine du dépôt, exécutez :
+
+```bash
+bash tools/install-sethia-runtime.sh
+bash tools/download-sethia-model.sh
+```
+
+Le runtime est construit dans `~/.local/src/llama.cpp` et le binaire est placé dans `~/.local/bin/`. Le modèle est stocké dans `~/.local/share/sethia/models/`. La compilation utilise deux tâches CPU par défaut pour limiter la charge.
+
+Après intégration dans l'image SETH-OS, ouvrez SETHIA depuis le menu KDE. Pour tester l'interface depuis le dépôt Kubuntu, installez `python3-pyside6.qtwidgets` puis lancez `python3 gui/sethia-desktop.py`.
 
 ## Profils matériels indicatifs
 
-Ces profils sont des recommandations initiales, pas des garanties de performances. Ils devront être mesurés sur de vrais PC et sur plusieurs profils de VM.
+Ces profils ne sont pas des garanties ; les performances doivent être mesurées sur de vrais PC et plusieurs profils de VM.
 
-| Mémoire vive | Profil proposé | Politique |
+| RAM | Profil proposé | Politique |
 |---|---|---|
-| 4 Go | Modèle très compact 0.6B, si son paquet GGUF validé est disponible | Mode expérimental, contexte réduit ; sinon IA distante |
-| 8 Go | Qwen3-1.7B Q4_K_M | Modèle local standard, contexte limité |
-| 16 Go | Qwen3-1.7B par défaut ; 4B en option après benchmark | Ne pas lancer plusieurs modèles en même temps |
-| 32 Go et plus | Modèles supérieurs après tests | Téléchargement volontaire |
+| 4 Go | 0.6B compact si un fichier et son checksum sont validés | Expérimental ; sinon IA distante |
+| 8 Go | Qwen3-1.7B Q4_K_M | Profil local standard, contexte limité |
+| 16 Go | 1.7B par défaut ; 4B en option après benchmark | Un seul modèle à la fois |
+| 32 Go et plus | Modèles supérieurs après validation | Téléchargement volontaire |
 
-Le bureau KDE Plasma, le navigateur et les autres applications utilisent également de la mémoire. SETHIA ne doit pas supposer que toute la RAM est disponible. Une détection automatique ne doit jamais lancer un gros modèle sans consentement.
+## Confidentialité et sécurité
 
-## Installation et stockage
-
-- Aucun poids de modèle dans le dépôt Git ni dans l'image ISO.
-- Le runtime et le modèle sont des composants optionnels.
-- Le modèle est stocké dans `$HOME/.local/share/sethia/models/`.
-- Vérifier l'espace libre avant téléchargement.
-- Télécharger depuis le dépôt amont indiqué, vérifier le SHA-256 publié et conserver la licence/fiche du modèle.
-- Ne pas télécharger ou exécuter automatiquement un modèle au premier démarrage.
-- L'utilisateur peut supprimer le modèle depuis les paramètres SETHIA sans affecter SETH-OS.
-
-## Sécurité et confidentialité
-
-- Le serveur local doit écouter uniquement sur `127.0.0.1`, jamais sur toutes les interfaces.
-- Aucun document, fichier, presse-papiers ou diagnostic n'est transmis sans action explicite.
-- Aucun secret d'API dans le dépôt, les scripts, les journaux ou l'ISO.
-- Les actions système sont limitées à des opérations explicitement autorisées et expliquées.
+- Serveur local sur loopback uniquement.
+- Aucun document, fichier, presse-papiers ou diagnostic transmis automatiquement.
+- Aucun secret d'API dans le dépôt, les scripts ou l'ISO.
 - Pas d'exécution libre de commandes shell générées par le modèle.
-- Toute action sensible/destructive nécessite une prévisualisation et une confirmation.
-- Pas de `sudo` libre depuis une réponse de modèle.
+- Les actions système futures devront être limitées, expliquées et confirmées explicitement.
+- Pas de privilège sudo accordé au modèle.
 
-## Étapes de réalisation
+## État actuel
 
-1. Définition des profils, sources, licences et règles de sécurité (présent document).
-2. Téléchargement volontaire et vérifié du modèle Q4_K_M ; contrôle des prérequis.
-3. Intégration du runtime llama.cpp et test local de santé / réponse.
-4. Application KDE/Qt SETHIA avec statut local/distant et historique local contrôlé.
-5. Fournisseur distant optionnel et gestion sécurisée des clés.
-6. Benchmarks sur 4, 8 et 16 Go ; ajustement des profils avant toute promesse matérielle.
-
-## État
-
-Cette étape ajoute la spécification et les outils de préparation. Elle ne constitue pas encore une application graphique terminée, un modèle installé, ni une validation de performances. Le test du runtime et du modèle doit être réalisé dans la VM Kubuntu et sur des PC représentatifs.
+Le dépôt contient une première interface graphique Qt, un lanceur de bureau et un script de construction du runtime llama.cpp. Les contrôles GitHub vérifient la présence des fichiers et leur syntaxe, mais ne prouvent pas que PySide6 fonctionne dans Kubuntu, que le modèle répond correctement, ni que les performances sont acceptables. Ces validations restent à faire dans la VM.
