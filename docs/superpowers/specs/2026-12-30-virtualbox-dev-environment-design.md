@@ -1,8 +1,8 @@
-# SETH-OS Lite — Development VM Bootstrap Design
+# SETH-OS Plasma — Development VM Bootstrap Design
 
 ## Intent
 
-Prepare a repeatable, safe development environment inside the user's Kubuntu VirtualBox guest for work on SETH-OS Lite. The Windows host must remain unchanged. The VM bootstrap must install development and ISO-inspection utilities only; it must not build an ISO, repartition disks, install a desktop environment, or add an unverified ISO builder.
+Prepare a repeatable, safe development environment inside the user's Kubuntu VirtualBox guest for work on SETH-OS Plasma. The Windows host must remain unchanged. The VM bootstrap must install development and ISO-inspection utilities only; it must not build an ISO, repartition disks, install a desktop environment, or add an unverified ISO builder.
 
 ## Goals
 
