@@ -11,7 +11,7 @@ fail(){ printf 'ERROR: %s\n' "$1" >&2; exit 1; }
 dpkg-query -W -f='${Status}' plasma-desktop 2>/dev/null | grep -q "install ok installed" || fail "This source image does not contain KDE Plasma. Use the official Kubuntu Desktop ISO."
 
 ROOT_DIR="${SETHOS_SOURCE_DIR:-/tmp/seth-os}"
-MANIFEST="$ROOT_DIR/packages/lite-26.04.txt"
+MANIFEST="$ROOT_DIR/packages/plasma-26.04.txt"
 WALLPAPER="$ROOT_DIR/branding/seth-os-wallpaper.svg"
 WELCOME="$ROOT_DIR/branding/welcome.html"
 [[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
