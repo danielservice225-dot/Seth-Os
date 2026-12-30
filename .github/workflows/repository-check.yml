@@ -25,9 +25,11 @@ jobs:
             README.md
             docs/SETHIA.md
             ai/README.md
+            ai/sethia-chat.py
             ai/models.json
             tools/download-sethia-model.sh
             tools/check-sethia-config.sh
+            tools/run-sethia-local.sh
             docs/ARCHITECTURE.md
             docs/FEASIBILITY.md
             docs/ROADMAP.md
@@ -63,7 +65,8 @@ jobs:
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
           bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/check-plasma-config.sh tools/verify-iso.sh
-          bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh
+          bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
+          python3 -m py_compile ai/sethia-chat.py
           bash tools/check-bootstrap.sh
           bash tools/check-plasma-config.sh
           bash tools/check-sethia-config.sh
