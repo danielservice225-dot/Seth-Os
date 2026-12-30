@@ -15,7 +15,7 @@ The first build environment targets Kubuntu 26.04 LTS amd64. Suggested profile o
 - Display: VMSVGA, 128 MB video memory; 3D acceleration initially disabled
 - Snapshot: take one after a clean Kubuntu install and another after the development tools are verified
 
-Kubuntu is not the SETH-OS Plasma image. Keep KDE in this VM. The Lite ISO is built separately from the official Kubuntu 26.04 LTS amd64 image, which already includes KDE Plasma.
+Kubuntu is not the SETH-OS Plasma image. Keep KDE in this VM. The SETH-OS ISO is built separately from the official Kubuntu 26.04 LTS amd64 image, which already includes KDE Plasma.
 
 ## Prepare the guest
 
