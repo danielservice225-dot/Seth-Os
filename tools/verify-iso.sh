@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-usage(){ echo "Usage: bash tools/verify-iso.sh /path/to/seth-os-lite.iso"; }
+usage(){ echo "Usage: bash tools/verify-iso.sh /path/to/seth-os-plasma.iso"; }
 [[ $# -eq 1 ]] || { usage >&2; exit 2; }
 iso="$1"
 [[ -f "$iso" && -s "$iso" ]] || { echo "ISO file not found or empty: $iso" >&2; exit 1; }
 command -v file >/dev/null 2>&1 || { echo "Install the 'file' package first." >&2; exit 1; }
 command -v xorriso >/dev/null 2>&1 || { echo "Install xorriso first (included in the development bootstrap)." >&2; exit 1; }
-printf '%s\n' "SETH-OS ISO file:"
+printf '%s\n' "SETH-OS Plasma ISO file:"
 file "$iso"
 printf '\nSHA-256:\n'
 sha256sum "$iso"
