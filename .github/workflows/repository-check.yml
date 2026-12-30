@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   scaffold:
-    name: Validate SETH-OS source and Lite build configuration
+    name: Validate SETH-OS source and Plasma build configuration
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -34,7 +34,7 @@ jobs:
             branding/seth-os-wallpaper.svg
             branding/welcome.html
             packages/README.md
-            packages/lite-26.04.txt
+            packages/plasma-26.04.txt
             iso/README.md
             iso/RELEASE-CHECKLIST.md
             tools/bootstrap-dev.sh
@@ -80,5 +80,5 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -z "$(grep -vE '^[[:space:]]*(#|$)' packages/lite-26.04.txt | sort | uniq -d)"
+          test -z "$(grep -vE '^[[:space:]]*(#|$)' packages/plasma-26.04.txt | sort | uniq -d)"
           echo "Package manifest contains no duplicate entries."
