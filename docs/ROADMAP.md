@@ -17,14 +17,18 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [ ] Install Kubuntu in VirtualBox without modifying Windows
 - [ ] Verify guest networking, storage, display and snapshots
 - [ ] Run the bootstrap inside the Kubuntu guest and record installed tool versions
-- [ ] Select an ISO builder only after verifying compatibility with the exact base release
+- [x] Select Cubic as the first builder and pin its setup to Kubuntu 26.04 amd64
+- [ ] Install Cubic and verify the guest environment in the user's VirtualBox VM
 - [ ] Record guest release, architecture, original ISO filename and checksum
 
 ## D2 — First Lite prototype
 
-- [ ] Configure XFCE using supported packages in the separate Lite image
-- [ ] Apply SETH-OS branding and French-first defaults
-- [ ] Define a modest package manifest
+- [x] Define an initial additive package manifest for Xubuntu 26.04 LTS amd64
+- [x] Prepare the SETH-OS wallpaper and French welcome page
+- [x] Add a guarded Cubic chroot customization script
+- [ ] Build and inspect the first ISO
+- [ ] Configure and verify the installed XFCE desktop in the separate Lite image
+- [ ] Verify branding and French-first defaults in the live session and installed system
 - [ ] Keep security updates and recovery access intact
 - [ ] Build a first live ISO
 - [ ] Boot, install and update the ISO in a clean VM
