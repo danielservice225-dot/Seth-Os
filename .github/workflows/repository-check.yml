@@ -42,6 +42,7 @@ jobs:
             tools/install-cubic-builder.sh
             tools/customize-lite-chroot.sh
             tools/check-lite-config.sh
+            tools/verify-iso.sh
           )
           for file in "${required_files[@]}"; do
             test -s "$file" || {
@@ -56,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
-          bash -n tools/install-cubic-builder.sh tools/customize-lite-chroot.sh tools/check-lite-config.sh
+          bash -n tools/install-cubic-builder.sh tools/customize-lite-chroot.sh tools/check-lite-config.sh tools/verify-iso.sh
           bash tools/check-bootstrap.sh
           bash tools/check-lite-config.sh
 
