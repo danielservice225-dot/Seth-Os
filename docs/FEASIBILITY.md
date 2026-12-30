@@ -26,7 +26,7 @@ This document is an engineering assessment, not evidence that the features have 
 ## Hardware reality
 
 - x86_64 is the first target; 32-bit PCs are not included in the initial scope.
-- 2 GB RAM is an experimental minimum target for the KDE Plasma desktop, not a promise of comfortable general use.
+- 2 GB RAM is not a supported comfort target for the first KDE Plasma edition; it may be evaluated experimentally, with no performance promise.
 - 4 GB RAM or more is the initial practical target, subject to testing.
 - Local generative AI should be optional and disabled by default on low-memory machines.
 - A 2 GB PC should rely on ordinary OS features and, when Internet is available, an optional remote AI service.
