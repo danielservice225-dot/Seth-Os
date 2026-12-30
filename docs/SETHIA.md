@@ -10,7 +10,7 @@ SETHIA est l'assistant utilisateur de SETH-OS : interface, réglages, permission
 - Interface de bureau : application Qt/PySide6, accessible depuis le menu des applications.
 - Moteur local : llama.cpp / llama-server, API compatible OpenAI, écoute uniquement sur 127.0.0.1:9931.
 - Modèle standard proposé : Qwen3-1.7B GGUF Q4_K_M, téléchargé à la demande (environ 1,28 Go).
-- Le modèle et le runtime ne sont pas intégrés à l'ISO.
+- Aucun poids de modèle ni runtime n'est inclus dans l'ISO : ils restent facultatifs et sont installés à la demande.
 - L'interface n'exécute pas de commandes et ne lit pas les fichiers de l'utilisateur.
 - SETHIA est facultative ; SETH-OS reste utilisable sans IA et sans Internet.
 
