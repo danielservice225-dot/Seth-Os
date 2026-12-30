@@ -40,8 +40,8 @@ jobs:
             tools/bootstrap-dev.sh
             tools/check-bootstrap.sh
             tools/install-cubic-builder.sh
-            tools/customize-lite-chroot.sh
-            tools/check-lite-config.sh
+            tools/customize-plasma-chroot.sh
+            tools/check-plasma-config.sh
             tools/verify-iso.sh
           )
           for file in "${required_files[@]}"; do
@@ -57,9 +57,9 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
-          bash -n tools/install-cubic-builder.sh tools/customize-lite-chroot.sh tools/check-lite-config.sh tools/verify-iso.sh
+          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/check-plasma-config.sh tools/verify-iso.sh
           bash tools/check-bootstrap.sh
-          bash tools/check-lite-config.sh
+          bash tools/check-plasma-config.sh
 
       - name: Verify bootstrap dry-run on Ubuntu runner
         shell: bash
