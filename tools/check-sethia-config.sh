@@ -18,7 +18,7 @@ grep -q '"host": "127.0.0.1"' "$CONFIG" || fail "local server must bind to loopb
 grep -q 'EXPECTED_SHA256=' "$DOWNLOADER" || fail "downloader checksum missing"
 grep -q 'sha256sum' "$DOWNLOADER" || fail "downloader does not verify SHA-256"
 grep -q 'not-yet-validated' "$CONFIG" || fail "unverified optional models must remain marked"
-grep -q 'aucun poids de modèle' "$DOC" || grep -qi 'poids de modèle' "$DOC" || fail "model distribution policy missing"
+grep -qi 'poids de modèle' "$DOC" || fail "model distribution policy missing"
 bash -n "$DOWNLOADER"
 pass "download script syntax and safety markers verified"
 pass "SETHIA configuration checks completed"
