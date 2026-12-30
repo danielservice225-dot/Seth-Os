@@ -7,9 +7,9 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [x] Choose a customized distribution instead of a from-scratch kernel
 - [x] Define worldwide general users as the audience, with African needs considered
 - [x] Choose a maintained Ubuntu LTS family as the intended base
-- [x] Prioritize a lightweight Lite edition and defer the Standard edition
+- [x] Choose KDE Plasma as the first desktop environment
 - [x] Define hybrid AI as a future optional feature
-- [x] Pin the first prototype to Xubuntu 26.04 LTS amd64 and select a Cubic build path
+- [x] Pin the first prototype to Kubuntu 26.04 LTS amd64 and select a Cubic build path
 
 ## D1 — Development environment
 
@@ -21,13 +21,13 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [ ] Install Cubic and verify the guest environment in the user's VirtualBox VM
 - [ ] Record guest release, architecture, original ISO filename and checksum
 
-## D2 — First Lite prototype
+## D2 — First Plasma prototype
 
-- [x] Define an initial additive package manifest for Xubuntu 26.04 LTS amd64
+- [x] Define an initial additive package manifest for Kubuntu 26.04 LTS amd64
 - [x] Prepare the SETH-OS wallpaper and French welcome page
 - [x] Add a guarded Cubic chroot customization script
 - [ ] Build and inspect the first ISO
-- [ ] Verify the installed XFCE desktop and SETH-OS branding in the live session and installed system
+- [ ] Verify the installed KDE Plasma desktop and SETH-OS branding in the live session and installed system
 - [ ] Confirm security updates and recovery access remain intact
 - [ ] Boot, install and update the ISO in a clean disposable VM
 
@@ -63,9 +63,9 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [ ] Add reviewed translations beyond French
 - [ ] Establish translation contribution and review process
 
-## D7 — Standard edition
+## D7 — Extended Plasma edition
 
-- [ ] Build KDE Plasma edition from the same supported base family
+- [ ] Add optional productivity, education and developer application bundles
 - [ ] Reuse common SETH-OS assets and tools
 - [ ] Compare package size, RAM use and usability
 - [ ] Run the same release acceptance suite
