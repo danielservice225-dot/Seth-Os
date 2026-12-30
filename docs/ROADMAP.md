@@ -47,14 +47,19 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [ ] Add offline documentation and properly licensed learning resources
 - [ ] Prototype local-network sharing with explicit consent
 
-## D5 — SETH AI
+## D5 — SETHIA
 
-- [ ] Define provider interface and permission model
+- [x] Define initial model profiles, source attribution and permission principles
+- [x] Add on-demand Qwen3-1.7B Q4_K_M downloader with SHA-256 verification
+- [x] Add static configuration checks to repository CI
+- [ ] Install and verify llama.cpp runtime in the Kubuntu development VM
+- [ ] Download the model and verify local inference in the VM
+- [ ] Build the KDE/Qt SETHIA user interface and provider abstraction
 - [ ] Integrate an online provider with explicit configuration and consent
-- [ ] Integrate a local runtime and test a small compatible model
-- [ ] Show local/online status clearly
+- [ ] Validate 0.6B and 4B alternatives before advertising them as supported
+- [ ] Benchmark memory, speed and thermals on 4/8/16 GB devices
 - [ ] Test offline behavior, errors, resource use and data privacy
-- [ ] Do not enable local inference by default on low-memory hardware
+- [ ] Keep local inference opt-in on low-memory hardware
 
 ## D6 — Recovery and language expansion
 
