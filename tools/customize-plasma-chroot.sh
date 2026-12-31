@@ -15,7 +15,7 @@ WELCOME="$ROOT_DIR/branding/welcome.html"
 GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
-[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
@@ -33,6 +33,7 @@ install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" /usr/share/kon
 install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS.profile" /usr/share/konsole/SETH-OS.profile
 install -m 0755 "$ROOT_DIR/tools/apply-konsole-branding.sh" /usr/libexec/seth-os-apply-konsole-branding
 install -m 0755 "$ROOT_DIR/tools/apply-panel-layout.sh" /usr/libexec/seth-os-apply-panel-layout
+install -m 0755 "$ROOT_DIR/tools/brand-session-and-system-identity.sh" /usr/libexec/seth-os-brand-session
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/metadata.json" /usr/share/plasma/desktoptheme/SETH-OS/metadata.json
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/plasmarc" /usr/share/plasma/desktoptheme/SETH-OS/plasmarc
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" /usr/share/plasma/desktoptheme/SETH-OS/widgets/panel-background.svg
@@ -123,6 +124,8 @@ fi
 printf 'SETH-OS 1.0\\n\\l\\n' > /etc/issue
 printf 'SETH-OS 1.0\\n' > /etc/issue.net
 
-printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved.\\n'
+/usr/libexec/seth-os-brand-session
+
+printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved. Visible desktop-session labels use SETH-OS.\\n'
 printf 'SETH-OS wallpaper collection installed, including two Côte d’Ivoire elephant editions. The Plasma panel layout is not forced until validated on the target Plasma build.\\n'
 printf 'Automatic wallpaper setup runs at first KDE login. SETHIA remains optional.\\n'
