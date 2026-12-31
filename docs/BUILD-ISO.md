@@ -46,9 +46,9 @@ git clone --depth 1 --branch work/virtualbox-dev-environment https://github.com/
 bash /tmp/seth-os/tools/customize-plasma-chroot.sh
 ```
 
-The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, installs three original SETH-OS wallpapers and a translucent Plasma panel theme, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
+The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, installs three original SETH-OS wallpapers, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
 
-At the first KDE Plasma login, a one-time autostart applies the default SETH-OS wallpaper and selects the SETH-OS desktop theme. Existing Plasma panel layouts are not destructively rewritten.
+At the first KDE Plasma login, a one-time autostart applies the default SETH-OS wallpaper. If the wallpaper command fails, the setup retries at the next login. Existing Plasma panel layouts are left unchanged.
 
 7. Finish Cubic's remaining pages using the default boot settings unless a documented test requires a change.
 8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Kubuntu ISO.
@@ -70,7 +70,7 @@ Use `iso/RELEASE-CHECKLIST.md` to record actual results. Verify the output ISO c
 - A successful GitHub Actions configuration check is not an ISO build.
 - A generated ISO is not a validated release until live boot, installation, reboot and update tests pass.
 - The first prototype is amd64 only. No claim is made yet for ARM, 2 GB hardware, or physical-device compatibility.
-- The translucent panel theme is installed, but centering/rebuilding the applet layout is deliberately deferred until it can be validated on the exact Plasma 6 build; no unsupported panel configuration is forced.
+- The centered translucent panel is not implemented yet. It remains a separate development task because the exact Plasma 6 panel configuration must be validated before being enabled by default.
 - The SDDM login screen, Plymouth splash, GRUB artwork and installer branding still need separate visual integration and VM validation.
 - Do not include API keys, personal documents, test accounts or private AI models in the image.
 - Keep the first image offline-capable and usable without SETH AI. AI remains a later optional component.
