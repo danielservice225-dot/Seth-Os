@@ -8,12 +8,38 @@ for helper in seth-os-apply-window-appearance seth-os-apply-panel-layout seth-os
   [[ -x "/usr/libexec/$helper" ]] && "/usr/libexec/$helper" || true
 done
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
-marker="$config_home/seth-os/appearance-v3"
+marker="$config_home/seth-os/live-wallpaper-v1"
 [[ "${1:-}" == "--force" ]] && rm -f "$marker"
 [[ -e "$marker" ]] && exit 0
 qdbus_bin="$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || true)"
 [[ -n "$qdbus_bin" ]] || exit 0
 wallpaper="/usr/share/wallpapers/SETH-OS/contents/images/3840x2160.jpg"
+video="/usr/share/wallpapers/SETH-OS/videos/seth-os-savanna.mp4"
+plugin_id="luisbocanegra.smart.video.wallpaper.reborn"
+
+if [[ -s "$video" && -s "/usr/share/plasma/wallpapers/$plugin_id/metadata.json" ]]; then
+  if "$qdbus_bin" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
+    var ds = desktops();
+    var pluginId = \"$plugin_id\";
+    var videoPath = \"$video\";
+    for (var i = 0; i < ds.length; ++i) {
+      var d = ds[i];
+      d.wallpaperPlugin = pluginId;
+      d.currentConfigGroup = Array(\"Wallpaper\", pluginId, \"General\");
+      d.writeConfig(\"VideoUrls\", JSON.stringify([{filename: videoPath, enabled: true, loop: true}]));
+      d.writeConfig(\"MuteMode\", \"5\");
+      d.writeConfig(\"PauseMode\", \"0\");
+      d.writeConfig(\"ResumeLastVideo\", \"true\");
+    }
+  " >/dev/null 2>&1; then
+    mkdir -p "$(dirname "$marker")"
+    touch "$marker"
+    printf 'SETH-OS: animated savanna video wallpaper configured.\\n'
+    exit 0
+  fi
+  printf 'SETH-OS: video wallpaper setup failed; falling back to the 4K still image.\\n' >&2
+fi
+
 if [[ -s "$wallpaper" ]]; then
   if "$qdbus_bin" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
     var ds = desktops();
@@ -27,24 +53,9 @@ if [[ -s "$wallpaper" ]]; then
     mkdir -p "$(dirname "$marker")"
     touch "$marker"
   else
-    printf 'SETH-OS: 4K wallpaper application failed; it will be retried next login.\n' >&2
+    printf 'SETH-OS: 4K wallpaper application failed; it will be retried next login.\\n' >&2
     exit 1
   fi
 else
-  # Safe fallback only if the 4K image was not downloaded.
-  if "$qdbus_bin" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
-    var ds = desktops();
-    for (var i = 0; i < ds.length; ++i) {
-      var d = ds[i];
-      d.wallpaperPlugin = "org.kde.color";
-      d.currentConfigGroup = Array("Wallpaper", "org.kde.color", "General");
-      d.writeConfig("Color", "8,21,41");
-    }
-  ' >/dev/null 2>&1; then
-    mkdir -p "$(dirname "$marker")"
-    touch "$marker"
-  else
-    printf 'SETH-OS: background setup failed; it will be retried next login.\n' >&2
-    exit 1
-  fi
+  printf 'SETH-OS: no local wallpaper asset was found.\\n' >&2
 fi
