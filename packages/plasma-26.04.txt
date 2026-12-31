@@ -11,6 +11,7 @@ git
 gparted
 libkf6i18n-dev
 libplasma-dev
+knighttime-dev
 p7zip-full
 papirus-icon-theme
 qml6-module-qt5compat-graphicaleffects
