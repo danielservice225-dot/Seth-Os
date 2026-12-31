@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#020817"/><stop offset=".55" stop-color="#071e42"/><stop offset="1" stop-color="#020817"/></linearGradient><linearGradient id="a"><stop stop-color="#0c57c6" stop-opacity="0"/><stop offset=".5" stop-color="#19b9ff" stop-opacity=".9"/><stop offset="1" stop-color="#6a7bff" stop-opacity="0"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="28"/></filter></defs>
+<rect width="2560" height="1440" fill="url(#b)"/>
+<path d="M-200 850 C350 250 900 300 1260 760 S2050 1250 2780 350" fill="none" stroke="#087cff" stroke-width="170" opacity=".15" filter="url(#g)"/>
+<path d="M-200 850 C350 250 900 300 1260 760 S2050 1250 2780 350" fill="none" stroke="url(#a)" stroke-width="5"/>
+<path d="M-150 1080 C450 500 950 480 1320 900 S2110 1340 2750 610" fill="none" stroke="#147bff" stroke-width="72" opacity=".12"/>
+<path d="M-150 1080 C450 500 950 480 1320 900 S2110 1340 2750 610" fill="none" stroke="#39c6ff" stroke-width="3" opacity=".65"/>
+<g transform="translate(700 430)" font-family="Inter, Noto Sans, sans-serif"><text x="0" y="0" font-size="120" font-weight="700" fill="#fff">SETH-<tspan fill="#26adff">OS</tspan></text><text x="8" y="70" font-size="30" letter-spacing="9" fill="#b9d9f5">INNOVER · CRÉER · PARTAGER</text><text x="8" y="135" font-size="28" fill="#d9e9ff">Une distribution Linux pensée pour vous</text></g>
+<text x="2320" y="1320" text-anchor="end" font-family="Inter, sans-serif" font-size="30" fill="#fff">SETH-OS 1.0 · LA PUISSANCE DU LIBRE</text>
+</svg>
