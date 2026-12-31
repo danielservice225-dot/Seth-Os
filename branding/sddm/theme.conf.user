@@ -1,3 +1,5 @@
 [General]
-# Keep upstream Breeze login components and use the maintained Papirus Dark icon theme.
+background=seth-os-background.jpg
+type=image
+# Breeze controls remain native; Papirus Dark supplies the maintained icon set.
 iconTheme=Papirus-Dark
