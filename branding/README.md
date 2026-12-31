@@ -25,3 +25,7 @@ The glass style is a visual skin only. It does not yet change the panel's geomet
 ## Konsole glass terminal
 
 SETH-OS installs a dedicated Konsole profile with a dark navy translucent background, blur where supported by the compositor, readable light text and a coordinated color palette. The profile is selected for new users and applied once at first Plasma login for existing users; users can still customize it afterward. Transparency depends on Plasma/KWin compositing being enabled and may be unavailable in some virtual machines or remote sessions.
+
+## Centered Windows 11-style dock
+
+On first Plasma login, SETH-OS creates a compact, floating, translucent bottom panel aligned to the center, with the launcher, pinned applications, task manager, system tray, clock and show-desktop widget when available. The helper backs up the existing Plasma panel configuration and removes the old panel only after the new template has loaded and created a replacement. The layout remains native KDE Plasma and adapts to screen size; transparency depends on KWin compositing.
