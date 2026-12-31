@@ -22,3 +22,6 @@ Its panel background uses Plasma's documented nine-slice SVG frame, with a dark 
 
 The glass style is a visual skin only. It does not yet change the panel's geometry or create the centered dock layout; that must be validated separately against the exact Plasma 6 build before being enabled by default.
 \nThe live welcome screen, Calamares installer branding and Plymouth boot splash are separate from desktop wallpaper/theme assets. Their exact Kubuntu 26.04 components must be identified and tested before replacing their artwork. `tools/inspect-live-branding.sh` is a read-only inventory helper for the live environment.\n
+## Konsole glass terminal
+
+SETH-OS installs a dedicated Konsole profile with a dark navy translucent background, blur where supported by the compositor, readable light text and a coordinated color palette. The profile is selected for new users and applied once at first Plasma login for existing users; users can still customize it afterward. Transparency depends on Plasma/KWin compositing being enabled and may be unavailable in some virtual machines or remote sessions.
