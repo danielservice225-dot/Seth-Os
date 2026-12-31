@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "SETH-OS",
+    "Name": "SETH-OS",
+    "Description": "Dark blue translucent desktop theme for SETH-OS",
+    "Version": "1.0",
+    "License": "CC0-1.0",
+    "Authors": [
+      { "Name": "SETH-OS Project" }
+    ]
+  }
+}
