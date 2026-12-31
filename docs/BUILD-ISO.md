@@ -46,7 +46,7 @@ git clone --depth 1 --branch work/virtualbox-dev-environment https://github.com/
 bash /tmp/seth-os/tools/customize-plasma-chroot.sh
 ```
 
-The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, removes the earlier illustrated wallpaper collection, applies a plain navy desktop background, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
+The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, downloads and validates the SETH-OS photorealistic 4K wallpaper, adds it to Plasma, SDDM and Calamares, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
 
 At the first KDE Plasma login, a one-time autostart applies the SETH-OS color scheme, Papirus Dark icons, native Breeze controls, KWin blur and a plain navy background. If applying the background fails, the setup retries at the next login. Existing panel geometry and widget layouts are left unchanged; the centered dock is a separate step pending a real Plasma 6 VM test. The optional **SETH-OS Glass Dock** template is also installed; it can be added from the desktop context menu under **Add Panel** without deleting the existing panel.
 
@@ -82,7 +82,7 @@ Use `iso/RELEASE-CHECKLIST.md` to record actual results. Verify the output ISO c
 - The first prototype is amd64 only. No claim is made yet for ARM, 2 GB hardware, or physical-device compatibility.
 - The panel uses the native Plasma layout and Breeze styling; any additional translucency must be validated on the exact Plasma 6 build before being enabled by default.
 - The SDDM login screen, static Plymouth screen, GRUB artwork and installer branding still need separate visual integration and VM validation.
-- The final photographic HD/4K wallpaper is not integrated yet; the temporary desktop background is a solid navy color.
+- The 4K wallpaper is downloaded during the Cubic build; the build requires an internet connection and stops if the image is missing or below 3840×2160.
 - Do not include API keys, personal documents, test accounts or private AI models in the image.
 - Keep the first image offline-capable and usable without SETH AI. AI remains a later optional component.
 
