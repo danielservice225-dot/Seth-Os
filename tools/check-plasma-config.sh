@@ -13,6 +13,9 @@ grep -q 'plasma-apply-wallpaperimage' "$root/tools/apply-branding-first-login.sh
 ! grep -q 'desktoptheme/SETH-OS' "$root/tools/customize-plasma-chroot.sh"
 grep -q 'wallpaper-v1' "$root/tools/apply-branding-first-login.sh"
 grep -q 'will be retried next login' "$root/tools/apply-branding-first-login.sh"
+grep -q 'plasma-apply-desktoptheme SETH-OS' "$root/tools/apply-branding-first-login.sh"
+grep -q 'plasma/desktoptheme/SETH-OS' "$root/tools/customize-plasma-chroot.sh"
+grep -q 'plasmarc' "$root/tools/customize-plasma-chroot.sh"
 grep -q 'Kubuntu 26.04 LTS amd64 ISO' "$root/tools/install-cubic-builder.sh"
 if grep -Eiq '(^|[[:space:]])(rm[[:space:]]+-rf[[:space:]]+/( |$)|mkfs\.|dd[[:space:]].*of=/dev/|parted[[:space:]])' "$root/tools/"*.sh; then
   echo "Potential destructive disk command found." >&2
