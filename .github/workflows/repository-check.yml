@@ -27,7 +27,7 @@ jobs:
             tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
             docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
             branding/README.md branding/seth-os-wallpaper.svg branding/seth-os-wallpaper-aurora.svg
-            branding/seth-os-wallpaper-lagoon.svg branding/plasma-theme/metadata.json branding/plasma-theme/plasmarc
+            branding/seth-os-wallpaper-lagoon.svg branding/seth-os-wallpaper-elephant.svg\n            branding/seth-os-wallpaper-elephant-night.svg tools/inspect-live-branding.sh branding/plasma-theme/metadata.json branding/plasma-theme/plasmarc
             branding/plasma-theme/widgets/panel-background.svg branding/plasma-theme/widgets/panel-background-top.svg
             branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
             branding/welcome.html packages/README.md packages/plasma-26.04.txt
@@ -46,7 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
-          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh
+          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh
           bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/verify-iso.sh
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
@@ -68,7 +68,7 @@ jobs:
           import xml.etree.ElementTree as ET
           ET.parse("branding/seth-os-wallpaper.svg")
           ET.parse("branding/seth-os-wallpaper-aurora.svg")
-          ET.parse("branding/seth-os-wallpaper-lagoon.svg")
+          ET.parse("branding/seth-os-wallpaper-lagoon.svg")\n          ET.parse("branding/seth-os-wallpaper-elephant.svg")\n          ET.parse("branding/seth-os-wallpaper-elephant-night.svg")
           ET.parse("branding/plasma-theme/widgets/panel-background.svg")
           ET.parse("branding/plasma-theme/widgets/panel-background-top.svg")
           theme = json.load(open("branding/plasma-theme/metadata.json", encoding="utf-8"))
