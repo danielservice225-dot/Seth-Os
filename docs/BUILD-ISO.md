@@ -46,9 +46,9 @@ git clone --depth 1 --branch work/virtualbox-dev-environment https://github.com/
 bash /tmp/seth-os/tools/customize-plasma-chroot.sh
 ```
 
-The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, installs the original SETH-OS wallpaper collection, including two Côte d’Ivoire elephant editions, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
+The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, removes the earlier illustrated wallpaper collection, applies a plain navy desktop background, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
 
-At the first KDE Plasma login, a one-time autostart selects the SETH-OS Plasma style and applies the default SETH-OS wallpaper. If wallpaper application fails, the setup retries at the next login. Existing panel geometry and widget layouts are left unchanged; the centered dock is a separate step pending a real Plasma 6 VM test. The optional **SETH-OS Glass Dock** template is also installed; it can be added from the desktop context menu under **Add Panel** without deleting the existing panel.
+At the first KDE Plasma login, a one-time autostart selects the SETH-OS Plasma style, Papirus Dark icons and a plain navy background. If applying the background fails, the setup retries at the next login. Existing panel geometry and widget layouts are left unchanged; the centered dock is a separate step pending a real Plasma 6 VM test. The optional **SETH-OS Glass Dock** template is also installed; it can be added from the desktop context menu under **Add Panel** without deleting the existing panel.
 
 7. Finish Cubic's remaining pages using the default boot settings unless a documented test requires a change.
 8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Kubuntu ISO.
@@ -61,7 +61,7 @@ The graphical welcome screen shown before the live desktop is a separate compone
 sudo bash /tmp/seth-os/tools/inspect-live-branding.sh
 ```
 
-Use that report to target only the actual components present in this Kubuntu build. The build helper now switches Calamares to the SETH-OS branding component and replaces the Kubuntu slideshow selection. The Plymouth helper now selects a SETH-OS-named dark spinner theme using the upstream Plymouth spinner engine and refreshes initramfs. Its appearance and early-boot behavior still require a live-boot test. Run the read-only inventory helper on the live image to verify which theme is actually selected.
+Use that report to target only the actual components present in this Kubuntu build. The build helper now switches Calamares to the SETH-OS branding component, removes the slideshow and renames the live installer launcher. Plymouth uses a static text/details theme without the added spinner. Both still require a live-boot test. Run the read-only inventory helper on the live image to verify which theme is actually selected.
 
 ## Test in VirtualBox
 
@@ -81,7 +81,8 @@ Use `iso/RELEASE-CHECKLIST.md` to record actual results. Verify the output ISO c
 - A generated ISO is not a validated release until live boot, installation, reboot and update tests pass.
 - The first prototype is amd64 only. No claim is made yet for ARM, 2 GB hardware, or physical-device compatibility.
 - The centered translucent panel is not implemented yet. It remains a separate development task because the exact Plasma 6 panel configuration must be validated before being enabled by default.
-- The SDDM login screen, Plymouth splash, GRUB artwork and installer branding still need separate visual integration and VM validation.
+- The SDDM login screen, static Plymouth screen, GRUB artwork and installer branding still need separate visual integration and VM validation.
+- The final photographic HD/4K wallpaper is not integrated yet; the temporary desktop background is a solid navy color.
 - Do not include API keys, personal documents, test accounts or private AI models in the image.
 - Keep the first image offline-capable and usable without SETH AI. AI remains a later optional component.
 
