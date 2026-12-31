@@ -14,7 +14,7 @@ WELCOME="$ROOT_DIR/branding/welcome.html"
 GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
-[[ -s "$MANIFEST" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/PHOTO-CREDITS.md" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/branding/plymouth/seth-os.plymouth" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+[[ -s "$MANIFEST" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/PHOTO-CREDITS.md" && -s "$ROOT_DIR/tools/validate-wallpaper.py" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/branding/plymouth/seth-os.plymouth" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
@@ -30,45 +30,7 @@ rm -f /usr/share/sddm/themes/breeze/seth-os-background.svg /usr/share/sddm/theme
 rm -rf /usr/share/wallpapers/SETH-OS
 install -d -m 0755 "$WALLPAPER_DIR"
 curl -fL --retry 3 --connect-timeout 20 "$WALLPAPER_URL" -o "$WALLPAPER"
-python3 - "$WALLPAPER" <<'PY'
-import os, sys
-path = sys.argv[1]
-if os.path.getsize(path) < 500_000:
-    raise SystemExit("SETH-OS wallpaper download is unexpectedly small.")
-with open(path, "rb") as f:
-    data = f.read()
-if len(data) < 2 or data[0] != 255 or data[1] != 216:
-    raise SystemExit("SETH-OS wallpaper is not a JPEG.")
-sof = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
-i = 2
-dimensions = None
-while i < len(data) - 9:
-    if data[i] != 0xFF:
-        i += 1
-        continue
-    while i < len(data) and data[i] == 0xFF:
-        i += 1
-    if i >= len(data):
-        break
-    marker = data[i]
-    i += 1
-    if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
-        continue
-    if i + 2 > len(data):
-        break
-    length = int.from_bytes(data[i:i+2], "big")
-    if length < 2 or i + length > len(data):
-        break
-    if marker in sof:
-        height = int.from_bytes(data[i+3:i+5], "big")
-        width = int.from_bytes(data[i+5:i+7], "big")
-        dimensions = (width, height)
-        break
-    i += length
-if not dimensions or dimensions[0] < 3840 or dimensions[1] < 2160:
-    raise SystemExit(f"SETH-OS wallpaper must be at least 3840x2160; got {dimensions}.")
-print(f"SETH-OS 4K wallpaper validated: {dimensions[0]}x{dimensions[1]}")
-PY
+python3 "$ROOT_DIR/tools/validate-wallpaper.py" "$WALLPAPER" 3840 2160
 
 bash "$ROOT_DIR/tools/apply-calamares-branding.sh"
 bash "$ROOT_DIR/tools/apply-plymouth-branding.sh"
