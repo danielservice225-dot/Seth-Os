@@ -29,6 +29,7 @@ jobs:
             branding/README.md branding/seth-os-wallpaper.svg branding/seth-os-wallpaper-aurora.svg
             branding/seth-os-wallpaper-lagoon.svg branding/plasma-theme/metadata.json branding/plasma-theme/plasmarc
             branding/plasma-theme/widgets/panel-background.svg branding/plasma-theme/widgets/panel-background-top.svg
+            branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
             branding/welcome.html packages/README.md packages/plasma-26.04.txt
             iso/README.md iso/RELEASE-CHECKLIST.md
             tools/bootstrap-dev.sh tools/check-bootstrap.sh tools/install-cubic-builder.sh
@@ -50,6 +51,7 @@ jobs:
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
           python3 -m py_compile ai/sethia-chat.py gui/sethia-desktop.py
+          node --check branding/plasma-layout-template/seth-os-dock/contents/layout.js
           bash tools/check-bootstrap.sh
           bash tools/check-plasma-config.sh
           bash tools/check-sethia-config.sh
@@ -70,6 +72,9 @@ jobs:
           ET.parse("branding/plasma-theme/widgets/panel-background.svg")
           ET.parse("branding/plasma-theme/widgets/panel-background-top.svg")
           theme = json.load(open("branding/plasma-theme/metadata.json", encoding="utf-8"))
+          layout = json.load(open("branding/plasma-layout-template/seth-os-dock/metadata.json", encoding="utf-8"))
+          assert layout["KPackageStructure"] == "Plasma/LayoutTemplate"
+          assert layout["X-Plasma-ContainmentCategories"] == "panel"
           assert theme["KPlugin"]["Id"] == "SETH-OS"
           assert theme["KPlugin"]["Name"] == "SETH-OS"
           svg = ET.parse("branding/plasma-theme/widgets/panel-background.svg")
