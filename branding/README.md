@@ -37,3 +37,7 @@ The desktop session chooser labels the supported Plasma session as SETH-OS. Upst
 ## SETH-OS global visual theme
 
 SETH-OS adds a dedicated navy/cyan color scheme and an Aurorae window decoration. The titlebar controls are ordered on the left like macOS: red close, yellow minimize and green maximize/restore. The theme uses translucent navy titlebars and KWin blur where the graphics compositor supports it. New user accounts receive the window-manager defaults from `/etc/skel`; existing accounts receive them at first Plasma login. The window decoration is a native KWin/Aurorae theme, not a mockup. Some third-party applications may retain their own client-side titlebars and may not follow KWin decoration settings.
+
+## SETH-OS application launcher
+
+The Plasma Kickoff application menu uses the dedicated `seth-os-launcher` emblem instead of the default KDE/Kubuntu launcher icon. The icon is installed as a scalable SVG in `/usr/share/pixmaps`, so it remains sharp at different panel sizes and display densities. The launcher remains the native Plasma application menu: search, categories, favorites, session actions and installed applications keep their normal behavior. Its hover/click feedback and menu transitions are provided by Plasma's native animation system; no fake animation overlay is used.
