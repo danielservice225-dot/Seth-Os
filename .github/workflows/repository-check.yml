@@ -28,7 +28,7 @@ jobs:
             docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
             branding/README.md branding/seth-os-wallpaper.svg branding/seth-os-wallpaper-aurora.svg
             branding/seth-os-wallpaper-lagoon.svg branding/seth-os-wallpaper-elephant.svg
-            branding/seth-os-wallpaper-elephant-night.svg tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh branding/plasma-theme/metadata.json branding/plasma-theme/plasmarc
+            branding/seth-os-wallpaper-elephant-night.svg tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/plasma-theme/metadata.json branding/plasma-theme/plasmarc
             branding/plasma-theme/widgets/panel-background.svg branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh branding/plasma-theme/widgets/panel-background-top.svg
             branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
             branding/welcome.html packages/README.md packages/plasma-26.04.txt
