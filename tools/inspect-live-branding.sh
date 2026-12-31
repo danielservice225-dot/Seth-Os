@@ -28,6 +28,9 @@ for f in /etc/alternatives/default.plymouth /usr/share/plymouth/themes/default.p
 done
 echo "--- installed Plymouth theme descriptors ---"
 find /usr/share/plymouth/themes -maxdepth 3 -type f -name '*.plymouth' -print 2>/dev/null | sort || true
+echo "--- SETH-OS wallpaper and SDDM background ---"
+ls -lh /usr/share/wallpapers/SETH-OS/contents/images/3840x2160.jpg /usr/share/sddm/themes/breeze/seth-os-background.jpg 2>/dev/null || true
+grep -E "^(background|type|iconTheme)=" /usr/share/sddm/themes/breeze/theme.conf.user 2>/dev/null || true
 echo "--- live welcome processes ---"
 ps -eo pid,comm,args | grep -Ei 'welcome|calamares|plymouth|sddm' | grep -v grep || true
 echo "--- candidate branding paths ---"
