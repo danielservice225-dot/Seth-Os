@@ -25,7 +25,9 @@ apt-get install -y --no-install-recommends "${packages[@]}"
 install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart
 install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/2560x1440.svg
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" /usr/share/wallpapers/SETH-OS/contents/images/aurora-2560x1440.svg
-install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" /usr/share/wallpapers/SETH-OS/contents/images/lagoon-2560x1440.svg\ninstall -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-cote-divoire-2560x1440.svg\ninstall -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-night-2560x1440.svg
+install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" /usr/share/wallpapers/SETH-OS/contents/images/lagoon-2560x1440.svg"
+install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-cote-divoire-2560x1440.svg"
+install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-night-2560x1440.svg
 install -d -m 0755 /usr/share/plasma/desktoptheme/SETH-OS/widgets
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/metadata.json" /usr/share/plasma/desktoptheme/SETH-OS/metadata.json
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/plasmarc" /usr/share/plasma/desktoptheme/SETH-OS/plasmarc
