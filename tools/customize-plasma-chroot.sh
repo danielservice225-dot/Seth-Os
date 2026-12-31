@@ -21,11 +21,59 @@ mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANI
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends "${packages[@]}"
+
+# Download the generated photographic-style 4K wallpaper and validate its actual JPEG dimensions.
+WALLPAPER_DIR="/usr/share/wallpapers/SETH-OS/contents/images"
+WALLPAPER="$WALLPAPER_DIR/3840x2160.jpg"
+WALLPAPER_URL="https://cdn.creativeclaw.co/u/f262e0ab/images/291ec8af-9660-4647-9590-3e57b1694a5e.jpg"
+rm -f /usr/share/sddm/themes/breeze/seth-os-background.svg /usr/share/sddm/themes/breeze/seth-os-background.jpg
+rm -rf /usr/share/wallpapers/SETH-OS
+install -d -m 0755 "$WALLPAPER_DIR"
+curl -fL --retry 3 --connect-timeout 20 "$WALLPAPER_URL" -o "$WALLPAPER"
+python3 - "$WALLPAPER" <<'PY'
+import os, sys
+path = sys.argv[1]
+if os.path.getsize(path) < 500_000:
+    raise SystemExit("SETH-OS wallpaper download is unexpectedly small.")
+with open(path, "rb") as f:
+    data = f.read()
+if data[:2] != b"\\xff\\xd8":
+    raise SystemExit("SETH-OS wallpaper is not a JPEG.")
+sof = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
+i = 2
+dimensions = None
+while i < len(data) - 9:
+    if data[i] != 0xFF:
+        i += 1
+        continue
+    while i < len(data) and data[i] == 0xFF:
+        i += 1
+    if i >= len(data):
+        break
+    marker = data[i]
+    i += 1
+    if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+        continue
+    if i + 2 > len(data):
+        break
+    length = int.from_bytes(data[i:i+2], "big")
+    if length < 2 or i + length > len(data):
+        break
+    if marker in sof:
+        height = int.from_bytes(data[i+3:i+5], "big")
+        width = int.from_bytes(data[i+5:i+7], "big")
+        dimensions = (width, height)
+        break
+    i += length
+if not dimensions or dimensions[0] < 3840 or dimensions[1] < 2160:
+    raise SystemExit(f"SETH-OS wallpaper must be at least 3840x2160; got {dimensions}.")
+print(f"SETH-OS 4K wallpaper validated: {dimensions[0]}x{dimensions[1]}")
+PY
+
 bash "$ROOT_DIR/tools/apply-calamares-branding.sh"
 bash "$ROOT_DIR/tools/apply-plymouth-branding.sh"
-rm -f /usr/share/sddm/themes/breeze/seth-os-background.svg
-rm -rf /usr/share/wallpapers/SETH-OS
 install -d -m 0755 /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart /usr/share/sddm/themes/breeze
+install -m 0644 "$WALLPAPER" /usr/share/sddm/themes/breeze/seth-os-background.jpg
 install -m 0644 "$ROOT_DIR/branding/sddm/theme.conf.user" /usr/share/sddm/themes/breeze/theme.conf.user
 install -d -m 0755 /etc/xdg /etc/skel/.config
 cat > /etc/xdg/kdeglobals <<'ICONTHEME'
@@ -97,7 +145,7 @@ SETH-OS Plasma — édition prototype
 Bienvenue. Installez les mises à jour de sécurité régulièrement.
 Cette image est un prototype : sauvegardez vos données et signalez les problèmes.
 SETHIA est facultative. Le modèle IA et son moteur ne sont pas inclus dans l'ISO.
-Le fond sombre SETH-OS est appliqué automatiquement à la première ouverture de session KDE.
+Le fond d’écran photographique SETH-OS 4K est appliqué automatiquement à la première ouverture de session KDE.
 INFO
 
 # Change the human-readable identity, but preserve ID=ubuntu for package compatibility.
@@ -118,5 +166,5 @@ printf 'SETH-OS 1.0\\n' > /etc/issue.net
 /usr/libexec/seth-os-brand-session
 
 printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved. Visible desktop-session labels use SETH-OS.\\n'
-printf 'SETH-OS uses a plain navy background until a licensed photographic HD/4K asset is integrated. No illustrated wallpaper or slideshow is installed.\\n'
-printf 'The plain SETH-OS background is applied at first KDE login. SETHIA remains optional.\\n'
+printf 'SETH-OS downloads and validates a 4K photorealistic wallpaper; no illustrated wallpaper or slideshow is installed.\\n'
+printf 'The SETH-OS 4K wallpaper is applied at first KDE login. SETHIA remains optional.\\n'
