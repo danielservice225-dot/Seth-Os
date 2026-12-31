@@ -46,14 +46,14 @@ git clone --depth 1 --branch work/virtualbox-dev-environment https://github.com/
 bash /tmp/seth-os/tools/customize-plasma-chroot.sh
 ```
 
-The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, installs three original SETH-OS wallpapers, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
+The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, installs the original SETH-OS wallpaper collection, including two Côte d’Ivoire elephant editions, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
 
 At the first KDE Plasma login, a one-time autostart selects the SETH-OS Plasma style and applies the default SETH-OS wallpaper. If wallpaper application fails, the setup retries at the next login. Existing panel geometry and widget layouts are left unchanged; the centered dock is a separate step pending a real Plasma 6 VM test. The optional **SETH-OS Glass Dock** template is also installed; it can be added from the desktop context menu under **Add Panel** without deleting the existing panel.
 
 7. Finish Cubic's remaining pages using the default boot settings unless a documented test requires a change.
 8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Kubuntu ISO.
 
-## Test in VirtualBox
+## Diagnose remaining Kubuntu live branding\n\nThe graphical welcome screen shown before the live desktop is a separate component from GRUB and the installed Plasma desktop. Do not guess its package or replace its files blindly. After booting the ISO into the live session, run the inventory helper in a terminal to identify the exact welcome-screen, Calamares and Plymouth packages and their branding paths:\n\n```bash\nsudo bash /tmp/seth-os/tools/inspect-live-branding.sh\n```\n\nUse that report to target only the actual components present in this Kubuntu build. The Calamares branding and Plymouth splash still require integration and a live-boot test; the helper is diagnostic only and makes no system changes.\n\n## Test in VirtualBox
 
 Create a **separate disposable VM** for the generated SETH-OS ISO. Do not replace the Kubuntu development VM.
 
