@@ -9,6 +9,8 @@ Branche : `work/virtualbox-dev-environment`
 |---|---|---|
 | Fonds d’écran | Suppression des cinq fonds SVG illustrés et de leur installation. Fond uni bleu nuit temporaire. | Contrôle statique et CI. |
 | Diaporamas | Suppression du diaporama dans Calamares et absence de slideshow Plasma. | Contrôle des descripteurs et scripts. |
+| Illustrations UI | Suppression des SVG de panneau et de boutons de fenêtres faits maison. Breeze natif remplace ces ressources; Papirus Dark fournit les icônes. | Contrôle des dépendances et fichiers dans GitHub Actions. |
+| Fenêtres | Suppression de la décoration Aurorae personnalisée; les contrôles Breeze natifs sont conservés. Le flou KWin et la palette SETH-OS restent activés. | Contrôle statique; rendu visuel à valider. |
 | Plymouth | Remplacement du spinner ajouté précédemment par le thème texte statique `details`. | Contrôle du descripteur et script. |
 | Calamares | Sélection de `seth-os`, nom SETH-OS 1.0, sans logo ni slideshow; suppression de la dépendance au dossier fournisseur Kubuntu. | Contrôle statique; démarrage live à valider. |
 | Menu live | Renommage des entrées de lancement de l’installateur en « Installer SETH-OS ». | Contrôle à effectuer sur le menu réel avec l’inventaire live. |
@@ -26,7 +28,7 @@ Branche : `work/virtualbox-dev-environment`
 
 1. Contrôler GRUB, le menu live, Calamares, SDDM, le bureau et les applications.
 2. Rechercher Kubuntu/Ubuntu dans les fichiers UI installés; conserver uniquement les identifiants et dépendances techniques nécessaires.
-3. Vérifier qu’aucun fond SVG illustré ou diaporama n’est installé.
+3. Vérifier qu’aucun fond SVG illustré, jeu d’icônes fait maison ou diaporama n’est installé.
 4. Exécuter les contrôles shell et CI.
 5. Vérifier visuellement le démarrage live, l’installateur, le premier démarrage installé et la connexion.
 6. Distinguer les contrôles automatiques des essais réellement exécutés dans VirtualBox.
