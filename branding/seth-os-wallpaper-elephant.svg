@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#06152d"/><stop offset=".55" stop-color="#1b5672"/><stop offset="1" stop-color="#f19a55"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#47734b"/><stop offset="1" stop-color="#0c2c25"/></linearGradient>
+ <linearGradient id="elephant" x2="1" y2="1"><stop stop-color="#87939a"/><stop offset=".45" stop-color="#4b5962"/><stop offset="1" stop-color="#202e38"/></linearGradient>
+ <linearGradient id="flag" x2="1"><stop stop-color="#f58220"/><stop offset=".5" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#009a44"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ffd99a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="32"/></filter>
+</defs>
+<rect width="2560" height="1440" fill="url(#sky)"/>
+<circle cx="1920" cy="470" r="380" fill="url(#sun)"/>
+<circle cx="1920" cy="470" r="118" fill="#ffd49a" opacity=".75"/>
+<path d="M0 820 Q350 700 710 790 T1420 770 T2560 730 V1440 H0Z" fill="#1b3d38"/>
+<path d="M0 960 Q430 850 900 930 T1800 900 T2560 930 V1440 H0Z" fill="url(#grass)"/>
+<g fill="#122f2a"><path d="M250 920Q300 650 370 440Q350 720 370 920Z"/><path d="M360 480Q170 360 170 260Q330 300 360 480Q390 300 560 230Q530 390 360 480Z"/><path d="M2240 900Q2290 650 2350 500Q2340 720 2360 900Z"/><path d="M2340 540Q2160 420 2170 330Q2310 370 2340 540Q2390 360 2510 300Q2490 450 2340 540Z"/></g>
+<path d="M0 1130 Q400 1010 800 1110 T1600 1080 T2560 1110 V1440 H0Z" fill="#0b2924"/>
+<g transform="translate(1120 525)">
+ <ellipse cx="0" cy="245" rx="330" ry="250" fill="url(#elephant)"/>
+ <ellipse cx="-210" cy="205" rx="170" ry="205" fill="#35434d" stroke="#8a969a" stroke-width="14"/>
+ <ellipse cx="-210" cy="205" rx="115" ry="150" fill="#59666e"/>
+ <path d="M-100 120Q-40 -5 100 10Q260 25 305 170Q350 300 265 420L240 650L145 650L145 435L45 450L20 650L-75 650L-85 430L-215 425L-235 650L-330 650L-315 370Q-360 230 -245 135Z" fill="url(#elephant)" stroke="#aab3b5" stroke-opacity=".38" stroke-width="9"/>
+ <path d="M-5 165Q-55 265 -30 360Q-15 430 45 465Q80 485 100 450Q72 400 80 345Q95 270 145 205" fill="none" stroke="#25343d" stroke-width="82" stroke-linecap="round"/>
+ <path d="M-5 165Q-55 265 -30 360Q-15 430 45 465" fill="none" stroke="#77848a" stroke-width="14" stroke-linecap="round" opacity=".5"/>
+ <path d="M-90 300Q-165 330 -170 420Q-145 470 -115 410Q-95 370 -65 365" fill="#f2dfbd"/>
+ <path d="M75 310Q145 325 165 410Q145 460 115 405Q95 370 70 365" fill="#f2dfbd"/>
+ <circle cx="95" cy="155" r="18" fill="#101b22"/><circle cx="101" cy="149" r="5" fill="#fff"/>
+ <path d="M-150 70Q-90 20 -15 65" fill="none" stroke="#aeb8ba" stroke-width="12" opacity=".45"/>
+ <path d="M-290 635H-210M-80 635H0M140 635H225M260 635H325" stroke="#182b2d" stroke-width="16"/>
+</g>
+<path d="M0 1240Q500 1150 980 1220T1920 1195T2560 1220V1440H0Z" fill="#071d1a" opacity=".94"/>
+<path d="M0 1260Q500 1170 980 1240T1920 1215T2560 1240" fill="none" stroke="url(#flag)" stroke-width="28"/>
+<g transform="translate(180 175)" font-family="Inter,Noto Sans,sans-serif">
+ <text x="0" y="0" fill="#fff" font-size="108" font-weight="750" letter-spacing="3">SETH-<tspan fill="#f58220">OS</tspan></text>
+ <text x="5" y="65" fill="#e8f2f4" font-size="30" letter-spacing="7">L’INNOVATION IVOIRIENNE</text>
+ <text x="5" y="125" fill="#fff" font-size="25" opacity=".85">Un système libre, conçu pour apprendre, créer et entreprendre.</text>
+</g>
+<g transform="translate(1800 160)"><path d="M0 0V260" stroke="#dce7eb" stroke-width="9"/><path d="M8 8H430V228H8Z" fill="url(#flag)" opacity=".94"/></g>
+<text x="2380" y="1360" text-anchor="end" fill="#fff" font-family="Inter,Noto Sans,sans-serif" font-size="27" letter-spacing="4">CÔTE D’IVOIRE · SETH-OS 1.0</text>
+</svg>
