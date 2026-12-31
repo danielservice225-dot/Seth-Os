@@ -84,3 +84,5 @@ Use `iso/RELEASE-CHECKLIST.md` to record actual results. Verify the output ISO c
 - The SDDM login screen, Plymouth splash, GRUB artwork and installer branding still need separate visual integration and VM validation.
 - Do not include API keys, personal documents, test accounts or private AI models in the image.
 - Keep the first image offline-capable and usable without SETH AI. AI remains a later optional component.
+
+The customization step also brands the visible SDDM desktop-session entry as **SETH-OS** while preserving the original Plasma session launch command and Ubuntu package identity (`ID=ubuntu`) for compatibility. The session chooser uses SETH-OS as the desktop distribution name.
