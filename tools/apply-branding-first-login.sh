@@ -4,6 +4,10 @@ set -Eeuo pipefail
 # Apply the SETH-OS wallpaper once per user, only inside a Plasma session.
 [[ "${XDG_CURRENT_DESKTOP:-}" == *"KDE"* || "${DESKTOP_SESSION:-}" == *"plasma"* ]] || exit 0
 
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Dark
+fi
+
 if [[ -x /usr/libexec/seth-os-apply-window-appearance ]]; then
   /usr/libexec/seth-os-apply-window-appearance || true
 fi
