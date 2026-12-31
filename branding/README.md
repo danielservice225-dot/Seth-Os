@@ -11,3 +11,11 @@ The default wallpaper is applied automatically at the first KDE Plasma login aft
 The centered translucent panel is not yet enabled. It will be integrated only after its applet layout is validated against the exact Plasma 6 version used by the ISO.
 
 Artwork is original project content and may be redistributed with SETH-OS under CC0-1.0. Do not use Ubuntu or KDE trademarks in a way that suggests official endorsement.
+
+
+## Plasma glass style
+
+The SETH-OS Plasma style is installed in `/usr/share/plasma/desktoptheme/SETH-OS`.
+Its panel background uses Plasma's documented nine-slice SVG frame, with a dark navy glass treatment and a subtle cyan edge. The style enables the Plasma background-contrast effect for legibility. The style is selected during first login when `plasma-apply-desktoptheme` is available; otherwise the user configuration is prepared for the next session.
+
+The glass style is a visual skin only. It does not yet change the panel's geometry or create the centered dock layout; that must be validated separately against the exact Plasma 6 build before being enabled by default.
