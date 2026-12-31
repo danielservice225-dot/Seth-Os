@@ -26,6 +26,10 @@ install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth
 install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/2560x1440.svg
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" /usr/share/wallpapers/SETH-OS/contents/images/aurora-2560x1440.svg
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" /usr/share/wallpapers/SETH-OS/contents/images/lagoon-2560x1440.svg
+install -d -m 0755 /usr/share/plasma/desktoptheme/SETH-OS/widgets
+install -m 0644 "$ROOT_DIR/branding/plasma-theme/metadata.json" /usr/share/plasma/desktoptheme/SETH-OS/metadata.json
+install -m 0644 "$ROOT_DIR/branding/plasma-theme/plasmarc" /usr/share/plasma/desktoptheme/SETH-OS/plasmarc
+install -m 0644 "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" /usr/share/plasma/desktoptheme/SETH-OS/widgets/panel-background.svg
 cat > /usr/share/wallpapers/SETH-OS/metadata.desktop <<'WALLPAPER'
 [Desktop Entry]
 Name=SETH-OS
