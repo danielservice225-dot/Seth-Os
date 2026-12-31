@@ -1,0 +1,4 @@
+[General]
+# SETH-OS branded SDDM background; keep Breeze authentication components intact.
+background=seth-os-background.svg
+type=image
