@@ -37,7 +37,7 @@ if os.path.getsize(path) < 500_000:
     raise SystemExit("SETH-OS wallpaper download is unexpectedly small.")
 with open(path, "rb") as f:
     data = f.read()
-if data[:2] != b"\\xff\\xd8":
+if len(data) < 2 or data[0] != 255 or data[1] != 216:
     raise SystemExit("SETH-OS wallpaper is not a JPEG.")
 sof = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
 i = 2
