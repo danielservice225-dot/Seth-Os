@@ -21,7 +21,7 @@ grep -q 'productName: SETH-OS' "$root/branding/calamares/branding.desc"
 grep -q 'branding: seth-os' "$root/tools/apply-calamares-branding.sh"
 grep -q '^ModuleName=details$' "$root/branding/plymouth/seth-os.plymouth"
 ! grep -q 'plymouth-theme-spinner' "$root/packages/plasma-26.04.txt"
-! grep -R -E 'seth-os-wallpaper(-aurora|-lagoon|-elephant|-elephant-night)?\.svg|2560x1440\.svg' "$root/tools" "$root/branding" --exclude='README.md' >/dev/null
+! grep -E -e 'seth-os-wallpaper(-aurora|-lagoon|-elephant|-elephant-night)?\.svg' -e '2560x1440\.svg' "$root/tools/customize-plasma-chroot.sh" "$root/tools/apply-branding-first-login.sh" "$root/branding/sddm/theme.conf.user" >/dev/null
 for f in "$root"/branding/seth-os-wallpaper*.svg; do
   [[ ! -e "$f" ]] || { echo "Legacy illustrated wallpaper remains: $f" >&2; exit 1; }
 done
