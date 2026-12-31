@@ -14,7 +14,7 @@ WELCOME="$ROOT_DIR/branding/welcome.html"
 GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
-[[ -s "$MANIFEST" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/PHOTO-CREDITS.md" && -s "$ROOT_DIR/tools/validate-wallpaper.py" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/branding/plymouth/seth-os.plymouth" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+[[ -s "$MANIFEST" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/PHOTO-CREDITS.md" && -s "$ROOT_DIR/tools/validate-wallpaper.py" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/branding/plymouth/seth-os.plymouth" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" && -s "$ROOT_DIR/tools/install-video-wallpaper.sh" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
@@ -31,6 +31,9 @@ rm -rf /usr/share/wallpapers/SETH-OS
 install -d -m 0755 "$WALLPAPER_DIR"
 curl -fL --retry 3 --connect-timeout 20 "$WALLPAPER_URL" -o "$WALLPAPER"
 python3 "$ROOT_DIR/tools/validate-wallpaper.py" "$WALLPAPER" 3840 2160
+
+# Build the native Plasma 6 video-wallpaper plugin and install the generated SETH-OS clip.
+bash "$ROOT_DIR/tools/install-video-wallpaper.sh"
 
 bash "$ROOT_DIR/tools/apply-calamares-branding.sh"
 bash "$ROOT_DIR/tools/apply-plymouth-branding.sh"
@@ -129,4 +132,5 @@ printf 'SETH-OS 1.0\\n' > /etc/issue.net
 
 printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved. Visible desktop-session labels use SETH-OS.\\n'
 printf 'SETH-OS downloads and validates a 4K photorealistic wallpaper; no illustrated wallpaper or slideshow is installed.\\n'
-printf 'The SETH-OS 4K wallpaper is applied at first KDE login. SETHIA remains optional.\\n'
+printf 'The generated savanna video is installed and configured as the looping KDE desktop wallpaper; audio is muted by default.\\n'
+printf 'The 4K still image remains available as a fallback and for SDDM/Calamares. SETHIA remains optional.\\n'
