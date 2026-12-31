@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-for f in packages/plasma-26.04.txt tools/inspect-live-branding.sh branding/welcome.html tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/apply-branding-first-login.sh tools/verify-iso.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh branding/calamares/branding.desc branding/plymouth/seth-os.plymouth branding/sddm/theme.conf.user; do
+for f in packages/plasma-26.04.txt tools/inspect-live-branding.sh branding/welcome.html tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/apply-branding-first-login.sh tools/verify-iso.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh branding/calamares/branding.desc branding/PHOTO-CREDITS.md branding/plymouth/seth-os.plymouth branding/sddm/theme.conf.user; do
   [[ -s "$root/$f" ]] || { echo "Missing or empty: $f" >&2; exit 1; }
 done
 bash -n "$root/tools/install-cubic-builder.sh" "$root/tools/customize-plasma-chroot.sh" "$root/tools/inspect-live-branding.sh" "$root/tools/apply-konsole-branding.sh" "$root/tools/apply-panel-layout.sh" "$root/tools/brand-session-and-system-identity.sh" "$root/tools/apply-window-appearance.sh" "$root/tools/apply-branding-first-login.sh" "$root/tools/verify-iso.sh" "$root/tools/apply-calamares-branding.sh" "$root/tools/apply-plymouth-branding.sh"
