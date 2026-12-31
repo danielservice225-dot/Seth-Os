@@ -10,8 +10,7 @@ grep -q '^ca-certificates$' "$root/packages/plasma-26.04.txt"
 grep -q 'preserve ID=ubuntu' "$root/tools/customize-plasma-chroot.sh"
 grep -q 'org.kde.color' "$root/tools/apply-branding-first-login.sh"
 grep -q 'Papirus-Dark' "$root/branding/sddm/theme.conf.user"
-grep -q 'SETH-OS-MacGlass' "$root/tools/customize-plasma-chroot.sh"
-grep -q 'ButtonsOnLeft XIA' "$root/tools/apply-window-appearance.sh"
+grep -q 'plasma-apply-colorscheme SETH-OS' "$root/tools/apply-window-appearance.sh"
 grep -q 'blurEnabled true' "$root/tools/apply-window-appearance.sh"
 grep -q 'seth-os-dock' "$root/tools/customize-plasma-chroot.sh"
 grep -q 'start-here-kde' "$root/branding/plasma-layout-template/seth-os-dock/contents/layout.js"
@@ -22,7 +21,7 @@ grep -q 'branding: seth-os' "$root/tools/apply-calamares-branding.sh"
 grep -q '^ModuleName=details$' "$root/branding/plymouth/seth-os.plymouth"
 ! grep -q 'plymouth-theme-spinner' "$root/packages/plasma-26.04.txt"
 ! grep -E -e 'seth-os-wallpaper(-aurora|-lagoon|-elephant|-elephant-night)?\.svg' -e '2560x1440\.svg' "$root/tools/customize-plasma-chroot.sh" "$root/tools/apply-branding-first-login.sh" "$root/branding/sddm/theme.conf.user" >/dev/null
-for f in "$root"/branding/seth-os-wallpaper*.svg; do
-  [[ ! -e "$f" ]] || { echo "Legacy illustrated wallpaper remains: $f" >&2; exit 1; }
+for f in "$root"/branding/seth-os-wallpaper*.svg "$root"/branding/aurorae/SETH-OS-MacGlass/*.svg "$root"/branding/plasma-theme/widgets/*.svg; do
+  [[ ! -e "$f" ]] || { echo "Legacy hand-drawn SVG asset remains: $f" >&2; exit 1; }
 done
-echo "SETH-OS Plasma configuration checks passed."
+echo "SETH-OS checks passed: native Breeze/Papirus UI, no hand-drawn wallpaper/window/panel SVGs, SETH-OS installer labels."
