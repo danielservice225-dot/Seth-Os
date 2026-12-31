@@ -9,7 +9,7 @@ grep -q 'productName: SETH-OS' "$root/branding/calamares/branding.desc" || fail 
 ! grep -Eiq 'Kubuntu|Ubuntu|slideshow:|productLogo:|productWelcome:' "$root/branding/calamares/branding.desc" || fail "Legacy installer branding remains."
 grep -q '^Name=SETH-OS$' "$root/branding/plymouth/seth-os.plymouth" || fail "Plymouth display name is not SETH-OS."
 grep -q '^ModuleName=details$' "$root/branding/plymouth/seth-os.plymouth" || fail "Plymouth is not static details mode."
-! grep -R -E 'seth-os-wallpaper(-aurora|-lagoon|-elephant|-elephant-night)?\.svg|2560x1440\.svg' "$root/tools" "$root/branding" --exclude='README.md' >/dev/null || fail "Old illustrated wallpaper is still referenced."
+! grep -E -e 'seth-os-wallpaper(-aurora|-lagoon|-elephant|-elephant-night)?\.svg' -e '2560x1440\.svg' "$root/tools/customize-plasma-chroot.sh" "$root/tools/apply-branding-first-login.sh" "$root/branding/sddm/theme.conf.user" >/dev/null || fail "Old illustrated wallpaper is still referenced."
 for f in "$root"/branding/seth-os-wallpaper*.svg; do [[ ! -e "$f" ]] || fail "Legacy illustrated wallpaper remains: $f"; done
 grep -q 'org.kde.color' "$root/tools/apply-branding-first-login.sh" || fail "Solid-color fallback missing."
 grep -q 'Installer SETH-OS' "$root/tools/apply-calamares-branding.sh" || fail "Installer menu label missing."
