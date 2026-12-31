@@ -9,6 +9,9 @@ target="/etc/calamares/branding/seth-os"
 [[ -f "$settings" ]] || { echo "Calamares settings.conf not installed; skipping installer branding."; exit 0; }
 install -d -m 0755 "$target"
 install -m 0644 "$source_dir/branding/calamares/branding.desc" "$target/branding.desc"
+wallpaper="/usr/share/wallpapers/SETH-OS/contents/images/3840x2160.jpg"
+[[ -s "$wallpaper" ]] || fail "the validated 4K SETH-OS wallpaper is missing."
+install -m 0644 "$wallpaper" "$target/seth-os-wallpaper-4k.jpg"
 if grep -Eq '^[[:space:]]*branding:' "$settings"; then
   sed -i -E 's/^[[:space:]]*branding:.*/branding: seth-os/' "$settings"
 else
@@ -16,7 +19,8 @@ else
 fi
 grep -Eq '^[[:space:]]*branding:[[:space:]]*seth-os[[:space:]]*$' "$settings" || fail "settings.conf did not select SETH-OS branding."
 grep -q 'productName: SETH-OS' "$target/branding.desc" || fail "SETH-OS product name missing."
-! grep -Eiq 'Kubuntu|Ubuntu|slideshow:|productWelcome:|productLogo:' "$target/branding.desc" || fail "legacy branding or slideshow remains."
+! grep -Eiq 'Kubuntu|Ubuntu|slideshow:|productLogo:' "$target/branding.desc" || fail "legacy branding or slideshow remains."
+grep -q 'productWelcome: seth-os-wallpaper-4k.jpg' "$target/branding.desc" || fail "4K welcome photo is not configured."
 shopt -s nullglob
 for desktop_file in /usr/share/applications/*.desktop; do
   if grep -Eq '^Exec=.*(calamares|ubiquity)' "$desktop_file" || grep -Eiq '^(Name|GenericName|Comment).*Kubuntu.*(Install|Installer)|^(Name|GenericName|Comment).*Install Kubuntu' "$desktop_file"; then
