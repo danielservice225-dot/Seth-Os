@@ -124,4 +124,4 @@ printf 'SETH-OS 1.0\\n' > /etc/issue.net
 
 printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved. Visible desktop-session labels use SETH-OS.\\n'
 printf 'SETH-OS uses a plain navy background until a licensed photographic HD/4K asset is integrated. No illustrated wallpaper or slideshow is installed.\\n'
-printf 'Automatic wallpaper setup runs at first KDE login. SETHIA remains optional.\\n'
+printf 'The plain SETH-OS background is applied at first KDE login. SETHIA remains optional.\\n'
