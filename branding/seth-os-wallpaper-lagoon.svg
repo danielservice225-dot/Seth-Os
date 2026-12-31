@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#06244b"/><stop offset=".58" stop-color="#1684b5"/><stop offset="1" stop-color="#06182e"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#126a99"/><stop offset="1" stop-color="#03152a"/></linearGradient><radialGradient id="sun"><stop stop-color="#ffcf8b"/><stop offset="1" stop-color="#ff9e5c" stop-opacity="0"/></radialGradient></defs>
+<rect width="2560" height="1440" fill="url(#s)"/><circle cx="1950" cy="430" r="300" fill="url(#sun)"/><circle cx="1950" cy="430" r="88" fill="#ffd39c"/>
+<path d="M0 780 Q450 660 900 760 T1800 730 T2560 760 V1440 H0Z" fill="#062039"/><path d="M0 850 Q600 760 1200 850 T2560 820 V1440 H0Z" fill="url(#w)"/>
+<path d="M0 1020 Q500 930 1000 1030 T2000 1000 T2560 1020" fill="none" stroke="#8bdcff" stroke-width="5" opacity=".45"/>
+<g fill="#06192c"><path d="M160 850Q220 570 300 330Q250 620 260 850Z"/><path d="M260 350Q80 250 70 170Q230 205 260 350Q240 200 390 120Q370 260 260 350Z"/><path d="M430 860Q490 640 530 480Q520 700 530 860Z"/><path d="M530 500Q390 410 390 320Q510 350 530 500Q560 350 680 300Q660 420 530 500Z"/></g>
+<g transform="translate(880 500)" font-family="Inter, Noto Sans, sans-serif"><text x="0" y="0" font-size="118" font-weight="700" fill="#fff">SETH-<tspan fill="#23b2ff">OS</tspan></text><text x="8" y="70" font-size="29" letter-spacing="8" fill="#d6edff">INNOVER · CRÉER · PARTAGER</text><text x="8" y="130" font-size="28" fill="#fff">Une distribution Linux pensée pour vous</text></g>
+<text x="2310" y="1320" text-anchor="end" font-family="Inter, sans-serif" font-size="30" fill="#fff">SETH-OS 1.0 · CÔTE D’IVOIRE</text>
+</svg>
