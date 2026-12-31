@@ -10,12 +10,11 @@ dpkg-query -W -f='${Status}' plasma-desktop 2>/dev/null | grep -q "install ok in
 
 ROOT_DIR="${SETHOS_SOURCE_DIR:-/tmp/seth-os}"
 MANIFEST="$ROOT_DIR/packages/plasma-26.04.txt"
-WALLPAPER="$ROOT_DIR/branding/seth-os-wallpaper.svg"
 WELCOME="$ROOT_DIR/branding/welcome.html"
 GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
-[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/metadata.desktop" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/SETH-OS-MacGlassrc" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/decoration.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/close.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/minimize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/maximize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/restore.svg" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+[[ -s "$MANIFEST" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/metadata.desktop" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/SETH-OS-MacGlassrc" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/decoration.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/close.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/minimize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/maximize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/restore.svg" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/branding/plymouth/seth-os.plymouth" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
@@ -24,8 +23,9 @@ apt-get update
 apt-get install -y --no-install-recommends "${packages[@]}"
 bash "$ROOT_DIR/tools/apply-calamares-branding.sh"
 bash "$ROOT_DIR/tools/apply-plymouth-branding.sh"
-install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart /usr/share/sddm/themes/breeze
-install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/2560x1440.svg
+rm -f /usr/share/sddm/themes/breeze/seth-os-background.svg
+rm -rf /usr/share/wallpapers/SETH-OS
+install -d -m 0755 /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart /usr/share/sddm/themes/breeze
 install -m 0644 "$ROOT_DIR/branding/sddm/theme.conf.user" /usr/share/sddm/themes/breeze/theme.conf.user
 install -d -m 0755 /etc/xdg /etc/skel/.config
 cat > /etc/xdg/kdeglobals <<'ICONTHEME'
@@ -36,11 +36,6 @@ cat > /etc/skel/.config/kdeglobals <<'ICONTHEME'
 [Icons]
 Theme=Papirus-Dark
 ICONTHEME
-install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" /usr/share/sddm/themes/breeze/seth-os-background.svg
-install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" /usr/share/wallpapers/SETH-OS/contents/images/aurora-2560x1440.svg
-install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" /usr/share/wallpapers/SETH-OS/contents/images/lagoon-2560x1440.svg
-install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-cote-divoire-2560x1440.svg
-install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-night-2560x1440.svg
 install -d -m 0755 /usr/share/konsole /usr/share/plasma/desktoptheme/SETH-OS/widgets
 install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" /usr/share/konsole/SETH-OS-Glass.colors
 install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS.profile" /usr/share/konsole/SETH-OS.profile
@@ -58,24 +53,6 @@ install -m 0644 "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" /
 install -d -m 0755 /usr/share/plasma/layout-templates/seth-os-dock/contents
 install -m 0644 "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" /usr/share/plasma/layout-templates/seth-os-dock/metadata.json
 install -m 0644 "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" /usr/share/plasma/layout-templates/seth-os-dock/contents/layout.js
-cat > /usr/share/wallpapers/SETH-OS/metadata.desktop <<'WALLPAPER'
-[Desktop Entry]
-Name=SETH-OS
-X-KDE-PluginInfo-Name=SETH-OS
-X-KDE-PluginInfo-Author=SETH-OS Project
-X-KDE-PluginInfo-License=CC0-1.0
-WALLPAPER
-cat > /usr/share/wallpapers/SETH-OS/metadata.json <<'WALLPAPERJSON'
-{
-  "KPlugin": {
-    "Id": "SETH-OS",
-    "Name": "SETH-OS",
-    "Description": "Collection of original SETH-OS desktop wallpapers",
-    "Version": "1.0",
-    "License": "CC0-1.0"
-  }
-}
-WALLPAPERJSON
 install -m 0644 "$WELCOME" /usr/share/seth-os/welcome.html
 install -m 0644 "$GUI" /usr/share/seth-os/sethia-desktop.py
 install -m 0755 "$LAUNCHER" /usr/share/seth-os/launch-sethia-desktop.sh
@@ -146,5 +123,5 @@ printf 'SETH-OS 1.0\\n' > /etc/issue.net
 /usr/libexec/seth-os-brand-session
 
 printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved. Visible desktop-session labels use SETH-OS.\\n'
-printf 'SETH-OS wallpaper collection installed, including two Côte d’Ivoire elephant editions. The Plasma panel layout is not forced until validated on the target Plasma build.\\n'
+printf 'SETH-OS uses a plain navy background until a licensed photographic HD/4K asset is integrated. No illustrated wallpaper or slideshow is installed.\\n'
 printf 'Automatic wallpaper setup runs at first KDE login. SETHIA remains optional.\\n'
