@@ -26,7 +26,7 @@ jobs:
             gui/sethia-desktop.py tools/launch-sethia-desktop.sh tools/install-sethia-runtime.sh
             tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
             docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
-            branding/README.md branding/PHOTO-CREDITS.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth tools/audit-branding.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
+            branding/README.md branding/PHOTO-CREDITS.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth tools/audit-branding.sh tools/validate-wallpaper.py tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
             branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
             branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh packages/README.md packages/plasma-26.04.txt
             iso/README.md iso/RELEASE-CHECKLIST.md
@@ -48,7 +48,7 @@ jobs:
           bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/verify-iso.sh
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
-          python3 -m py_compile ai/sethia-chat.py gui/sethia-desktop.py
+          python3 -m py_compile ai/sethia-chat.py gui/sethia-desktop.py tools/validate-wallpaper.py
           node --check branding/plasma-layout-template/seth-os-dock/contents/layout.js
           bash tools/check-bootstrap.sh
           bash tools/check-plasma-config.sh
@@ -77,7 +77,7 @@ jobs:
           assert "Name=SETH-OS" in plymouth
           assert "ModuleName=details" in plymouth
           assert "3840x2160.jpg" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
-          assert "dimensions[0] < 3840" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
+          assert "validate-wallpaper.py" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
           print("SETH-OS branding metadata is valid; desktop uses native Breeze/Papirus components.")
           PY
 
