@@ -10,7 +10,9 @@
 ## VirtualBox live-session test
 - [ ] Boots in a fresh UEFI/BIOS VirtualBox VM.
 - [ ] KDE Plasma desktop loads without a critical error.
-- [ ] SETH-OS wallpaper and welcome page are present.
+- [ ] SETH-OS welcome page is present.
+- [ ] No illustrated SVG wallpaper or slideshow is installed.
+- [ ] Desktop uses the temporary SETH-OS navy background until a licensed HD/4K photograph is integrated.
 - [ ] Keyboard, display, pointer and network work.
 - [ ] Browser launches and HTTPS websites load.
 - [ ] Package manager can refresh repositories.
@@ -18,7 +20,10 @@
 ## Installation test
 - [ ] Installs to a disposable virtual disk only.
 - [ ] Installer completes without errors.
+- [ ] Calamares branding and live installer menu show SETH-OS, not Kubuntu.
 - [ ] Installed system boots after ISO is detached.
+- [ ] SDDM, desktop session and visible system identity show SETH-OS.
+- [ ] Plymouth does not display Kubuntu branding or an added spinner animation.
 - [ ] User can log in and open the welcome page.
 - [ ] Updates install successfully.
 - [ ] No test credentials, personal files or API keys are present.
