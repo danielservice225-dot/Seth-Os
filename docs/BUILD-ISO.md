@@ -48,7 +48,7 @@ bash /tmp/seth-os/tools/customize-plasma-chroot.sh
 
 The customization script is intended for Cubic's root chroot terminal. It checks the Ubuntu release and architecture, installs the reviewed additive package manifest, installs three original SETH-OS wallpapers, adds the French welcome page, and changes the human-readable system identity to SETH-OS. It preserves `ID=ubuntu` for APT and package compatibility, keeps upstream drivers and security repositories, and does not replace the kernel or bootloader.
 
-At the first KDE Plasma login, a one-time autostart applies the default SETH-OS wallpaper. If the wallpaper command fails, the setup retries at the next login. Existing Plasma panel layouts are left unchanged.
+At the first KDE Plasma login, a one-time autostart selects the SETH-OS Plasma style and applies the default SETH-OS wallpaper. If wallpaper application fails, the setup retries at the next login. Existing panel geometry and widget layouts are left unchanged; the centered dock is a separate step pending a real Plasma 6 VM test.
 
 7. Finish Cubic's remaining pages using the default boot settings unless a documented test requires a change.
 8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Kubuntu ISO.
