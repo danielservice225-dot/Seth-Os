@@ -1,10 +1,12 @@
 # SETH-OS Plasma — Kubuntu 26.04 LTS amd64 base
 # Kubuntu already supplies KDE Plasma; these packages are additive only.
 # SETHIA's desktop UI is included; the model and runtime are opt-in.
+# Papirus is an upstream icon theme; no project-drawn system icon replacements.
 ca-certificates
 curl
 gparted
 p7zip-full
+papirus-icon-theme
 python3-pyside6.qtwidgets
 timeshift
 zenity
