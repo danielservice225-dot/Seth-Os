@@ -1,4 +1,5 @@
 [General]
-# SETH-OS branded SDDM background; keep Breeze authentication components intact.
+# Keep upstream Breeze authentication controls and use the installed Papirus icon theme.
 background=seth-os-background.svg
 type=image
+iconTheme=Papirus-Dark
