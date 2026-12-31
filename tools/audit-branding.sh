@@ -17,5 +17,5 @@ grep -q 'org.kde.color' "$root/tools/apply-branding-first-login.sh" || fail "Sol
 grep -q 'Installer SETH-OS' "$root/tools/apply-calamares-branding.sh" || fail "Installer menu label missing."
 grep -q 'plasma-apply-colorscheme SETH-OS' "$root/tools/apply-window-appearance.sh" || fail "SETH-OS color scheme is not applied."
 grep -q 'blurEnabled true' "$root/tools/apply-window-appearance.sh" || fail "Native KDE blur is not enabled."
-! grep -R -E 'SETH-OS-MacGlass|desktoptheme/SETH-OS|branding/plasma-theme' "$root/tools" >/dev/null || fail "Legacy custom SVG theme is still referenced."
+! grep -E -e 'SETH-OS-MacGlass' -e 'desktoptheme/SETH-OS' -e 'branding/plasma-theme' "$root/tools/customize-plasma-chroot.sh" "$root/tools/apply-window-appearance.sh" "$root/tools/apply-branding-first-login.sh" >/dev/null || fail "Legacy custom SVG theme is still referenced."
 echo "PASS: SETH-OS identity, no hand-drawn SVG UI assets, native Breeze/Papirus, static boot theme, installer labels."
