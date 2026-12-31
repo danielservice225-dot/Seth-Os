@@ -28,10 +28,3 @@ else
   printf 'SETH-OS: solid background could not be applied; it will be retried next login.\n' >&2
   exit 1
 fi
-if [[ -s /usr/share/plasma/desktoptheme/SETH-OS/metadata.json ]]; then
-  if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
-    plasma-apply-desktoptheme SETH-OS || true
-  elif command -v kwriteconfig6 >/dev/null 2>&1; then
-    kwriteconfig6 --file plasmarc --group Theme --key name SETH-OS
-  fi
-fi
