@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-fail(){ printf 'ERROR: %s\\n' "$1" >&2; exit 1; }
+fail() { printf 'ERROR: %s\n' "$1" >&2; exit 1; }
 [[ "$EUID" -eq 0 ]] || fail "Run as root inside the SETH-OS Cubic customization environment."
 
 PLUGIN_ID="luisbocanegra.smart.video.wallpaper.reborn"
@@ -43,4 +43,4 @@ PY
 ffmpeg -v error -i "$VIDEO_PATH" -frames:v 1 -f null - || fail "Downloaded SETH-OS video failed media decoding validation."
 chmod 0644 "$VIDEO_PATH"
 rm -rf "$WORK_DIR" "$ARCHIVE"
-printf 'SETH-OS live wallpaper ready: %s (%ss, plugin %s).\\n' "$VIDEO_PATH" "$duration" "$PLUGIN_ID"
+printf 'SETH-OS live wallpaper ready: %s (%ss, plugin %s).\n' "$VIDEO_PATH" "$duration" "$PLUGIN_ID"
