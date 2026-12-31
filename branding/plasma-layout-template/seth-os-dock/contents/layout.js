@@ -21,7 +21,7 @@ function addIfAvailable(pluginId) {
 const launcher = addIfAvailable("org.kde.plasma.kickoff");
 if (launcher) {
     launcher.currentConfigGroup = ["General"];
-    launcher.writeConfig("icon", "start-here-kde");
+    launcher.writeConfig("icon", "seth-os-launcher");
     launcher.writeConfig("showLabels", false);
 }
 
