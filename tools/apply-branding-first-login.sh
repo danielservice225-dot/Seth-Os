@@ -4,6 +4,10 @@ set -Eeuo pipefail
 # Apply the SETH-OS wallpaper once per user, only inside a Plasma session.
 [[ "${XDG_CURRENT_DESKTOP:-}" == *"KDE"* || "${DESKTOP_SESSION:-}" == *"plasma"* ]] || exit 0
 
+if [[ -x /usr/libexec/seth-os-apply-konsole-branding ]]; then
+  /usr/libexec/seth-os-apply-konsole-branding || true
+fi
+
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 marker="$config_home/seth-os/wallpaper-v1"
 wallpaper="/usr/share/wallpapers/SETH-OS/contents/images/2560x1440.svg"
