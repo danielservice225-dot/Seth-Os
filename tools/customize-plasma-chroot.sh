@@ -14,15 +14,18 @@ WALLPAPER="$ROOT_DIR/branding/seth-os-wallpaper.svg"
 WELCOME="$ROOT_DIR/branding/welcome.html"
 GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
-[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$ROOT_DIR/docs/SETHIA.md" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
+[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends "${packages[@]}"
-install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os
-install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/1920x1080.svg
+install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart
+install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/2560x1440.svg
+install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" /usr/share/wallpapers/SETH-OS/contents/images/aurora-2560x1440.svg
+install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" /usr/share/wallpapers/SETH-OS/contents/images/lagoon-2560x1440.svg
 cat > /usr/share/wallpapers/SETH-OS/metadata.desktop <<'WALLPAPER'
 [Desktop Entry]
 Name=SETH-OS
@@ -35,7 +38,7 @@ cat > /usr/share/wallpapers/SETH-OS/metadata.json <<'WALLPAPERJSON'
   "KPlugin": {
     "Id": "SETH-OS",
     "Name": "SETH-OS",
-    "Description": "Original SETH-OS desktop wallpaper",
+    "Description": "Collection of original SETH-OS desktop wallpapers",
     "Version": "1.0",
     "License": "CC0-1.0"
   }
@@ -44,7 +47,17 @@ WALLPAPERJSON
 install -m 0644 "$WELCOME" /usr/share/seth-os/welcome.html
 install -m 0644 "$GUI" /usr/share/seth-os/sethia-desktop.py
 install -m 0755 "$LAUNCHER" /usr/share/seth-os/launch-sethia-desktop.sh
+install -m 0755 "$FIRST_LOGIN" /usr/libexec/seth-os-first-login
 install -m 0644 "$ROOT_DIR/docs/SETHIA.md" /usr/share/doc/seth-os/SETHIA.md
+cat > /etc/xdg/autostart/seth-os-first-login.desktop <<'AUTOSTART'
+[Desktop Entry]
+Type=Application
+Name=SETH-OS first-login setup
+Exec=/usr/libexec/seth-os-first-login
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=1
+AUTOSTART
 cat > /usr/share/applications/seth-os-welcome.desktop <<'DESKTOP'
 [Desktop Entry]
 Version=1.0
@@ -68,7 +81,7 @@ Icon=utilities-terminal
 Terminal=false
 Categories=Utility;Chat;
 DESKTOP
-chmod 0644 /usr/share/applications/seth-os-welcome.desktop /usr/share/applications/sethia.desktop
+chmod 0644 /usr/share/applications/seth-os-welcome.desktop /usr/share/applications/sethia.desktop /etc/xdg/autostart/seth-os-first-login.desktop
 install -d -m 0755 /etc/skel/Desktop
 cp /usr/share/applications/seth-os-welcome.desktop /etc/skel/Desktop/
 chmod 0644 /etc/skel/Desktop/seth-os-welcome.desktop
@@ -77,7 +90,24 @@ SETH-OS Plasma — édition prototype
 Bienvenue. Installez les mises à jour de sécurité régulièrement.
 Cette image est un prototype : sauvegardez vos données et signalez les problèmes.
 SETHIA est facultative. Le modèle IA et son moteur ne sont pas inclus dans l'ISO.
-Le fond d'écran SETH-OS est disponible dans les paramètres de fond d'écran Plasma.
+Le fond d'écran SETH-OS est appliqué automatiquement à la première ouverture de session KDE.
 INFO
-printf '\nSETH-OS Plasma customization complete. KDE Plasma and base packages were preserved.\n'
-printf 'SETHIA desktop UI installed; local model/runtime remain opt-in.\n'
+
+# Change display identity without changing Ubuntu's package identity (ID=ubuntu).
+OS_RELEASE="/usr/lib/os-release"
+if [[ -f "$OS_RELEASE" ]]; then
+  sed -i -e 's/^NAME=.*/NAME="SETH-OS"/' \
+         -e 's/^PRETTY_NAME=.*/PRETTY_NAME="SETH-OS 1.0 (KDE Plasma)"/' \
+         "$OS_RELEASE"
+fi
+if [[ -f /etc/lsb-release ]]; then
+  sed -i -e 's/^DISTRIB_ID=.*/DISTRIB_ID=SETH-OS/' \
+         -e 's/^DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION="SETH-OS 1.0"/' \
+         /etc/lsb-release
+fi
+printf 'SETH-OS 1.0\\n\\l\\n' > /etc/issue
+printf 'SETH-OS 1.0\\n' > /etc/issue.net
+
+printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved.\\n'
+printf 'SETH-OS wallpaper collection and automatic first-login wallpaper setup installed.\\n'
+printf 'SETHIA desktop UI installed; local model/runtime remain opt-in.\\n'
