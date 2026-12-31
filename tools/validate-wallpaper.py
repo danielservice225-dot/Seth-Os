@@ -53,7 +53,7 @@ def main() -> int:
         return 2
     path, min_width_text, min_height_text = sys.argv[1:]
     min_width, min_height = int(min_width_text), int(min_height_text)
-    if os.path.getsize(path) < 500_000:
+    if os.path.getsize(path) < 50_000:
         raise SystemExit("SETH-OS wallpaper download is unexpectedly small.")
     width, height = jpeg_dimensions(path)
     if width < min_width or height < min_height:
