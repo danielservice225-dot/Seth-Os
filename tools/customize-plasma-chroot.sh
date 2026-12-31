@@ -102,7 +102,7 @@ SETH-OS Plasma — édition prototype
 Bienvenue. Installez les mises à jour de sécurité régulièrement.
 Cette image est un prototype : sauvegardez vos données et signalez les problèmes.
 SETHIA est facultative. Le modèle IA et son moteur ne sont pas inclus dans l'ISO.
-Le fond d'écran SETH-OS est appliqué automatiquement à la première ouverture de session KDE.
+Le fond sombre SETH-OS est appliqué automatiquement à la première ouverture de session KDE.
 INFO
 
 # Change the human-readable identity, but preserve ID=ubuntu for package compatibility.
