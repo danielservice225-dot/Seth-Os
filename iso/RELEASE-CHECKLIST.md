@@ -12,7 +12,9 @@
 - [ ] KDE Plasma desktop loads without a critical error.
 - [ ] SETH-OS welcome page is present.
 - [ ] No illustrated SVG wallpaper or slideshow is installed.
-- [ ] The SETH-OS 4K wallpaper is downloaded and validated at 3840×2160 or higher.
+- [ ] The SETH-OS 4K still wallpaper is downloaded and validated at 3840×2160 or higher.
+- [ ] The SETH-OS savanna MP4 is downloaded, decoded by FFmpeg and configured as the looping Plasma video wallpaper.
+- [ ] Video wallpaper pauses when a maximized/full-screen app is open and remains muted by default.
 - [ ] Keyboard, display, pointer and network work.
 - [ ] Browser launches and HTTPS websites load.
 - [ ] Package manager can refresh repositories.
