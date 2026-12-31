@@ -53,7 +53,17 @@ At the first KDE Plasma login, a one-time autostart selects the SETH-OS Plasma s
 7. Finish Cubic's remaining pages using the default boot settings unless a documented test requires a change.
 8. Generate the ISO with a distinct SETH-OS filename. Do not overwrite the original Kubuntu ISO.
 
-## Diagnose remaining Kubuntu live branding\n\nThe graphical welcome screen shown before the live desktop is a separate component from GRUB and the installed Plasma desktop. Do not guess its package or replace its files blindly. After booting the ISO into the live session, run the inventory helper in a terminal to identify the exact welcome-screen, Calamares and Plymouth packages and their branding paths:\n\n```bash\nsudo bash /tmp/seth-os/tools/inspect-live-branding.sh\n```\n\nUse that report to target only the actual components present in this Kubuntu build. The Calamares branding and Plymouth splash still require integration and a live-boot test; the helper is diagnostic only and makes no system changes.\n\n## Test in VirtualBox
+## Diagnose remaining Kubuntu live branding
+
+The graphical welcome screen shown before the live desktop is a separate component from GRUB and the installed Plasma desktop. Do not guess its package or replace its files blindly. After booting the ISO into the live session, run the inventory helper in a terminal to identify the exact welcome-screen, Calamares and Plymouth packages and their branding paths:
+
+```bash
+sudo bash /tmp/seth-os/tools/inspect-live-branding.sh
+```
+
+Use that report to target only the actual components present in this Kubuntu build. The Calamares branding and Plymouth splash still require integration and a live-boot test; the helper is diagnostic only and makes no system changes.
+
+## Test in VirtualBox
 
 Create a **separate disposable VM** for the generated SETH-OS ISO. Do not replace the Kubuntu development VM.
 
