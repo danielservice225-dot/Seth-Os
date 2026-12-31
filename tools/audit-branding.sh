@@ -21,9 +21,10 @@ grep -q '^ModuleName=details$' "$root/branding/plymouth/seth-os.plymouth" || fai
 for f in "$root"/branding/seth-os-wallpaper*.svg "$root"/branding/aurorae/SETH-OS-MacGlass/*.svg "$root"/branding/plasma-theme/widgets/*.svg; do
   [[ ! -e "$f" ]] || fail "Hand-drawn SVG asset remains: $f"
 done
-grep -q 'org.kde.color' "$root/tools/apply-branding-first-login.sh" || fail "Solid-color background missing."
+grep -q 'org.kde.image' "$root/tools/apply-branding-first-login.sh" || fail "Static 4K fallback wallpaper missing."
+grep -q 'VideoUrls' "$root/tools/apply-branding-first-login.sh" || fail "Animated video wallpaper is not configured."
 grep -q 'Installer SETH-OS' "$root/tools/apply-calamares-branding.sh" || fail "Installer menu label missing."
 grep -q 'plasma-apply-colorscheme SETH-OS' "$root/tools/apply-window-appearance.sh" || fail "SETH-OS color scheme is not applied."
 grep -q 'blurEnabled true' "$root/tools/apply-window-appearance.sh" || fail "Native KDE blur is not enabled."
 ! grep -E -e 'SETH-OS-MacGlass' -e 'desktoptheme/SETH-OS' -e 'branding/plasma-theme' "$root/tools/customize-plasma-chroot.sh" "$root/tools/apply-window-appearance.sh" "$root/tools/apply-branding-first-login.sh" >/dev/null || fail "Legacy custom SVG theme is still referenced."
-echo "PASS: SETH-OS identity, no hand-drawn SVG UI assets, native Breeze/Papirus, static boot theme, installer labels."
+echo "PASS: SETH-OS identity, native Breeze/Papirus, animated video wallpaper with 4K fallback, static boot theme, installer labels."
