@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
-          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh
+          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh
           bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/verify-iso.sh
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
@@ -73,7 +73,9 @@ jobs:
           ET.parse("branding/seth-os-wallpaper-elephant.svg")
           ET.parse("branding/seth-os-wallpaper-elephant-night.svg")
           ET.parse("branding/plasma-theme/widgets/panel-background.svg")
-          ET.parse("branding/plasma-theme/widgets/panel-background-top.svg")\n          for name in ("decoration.svg", "close.svg", "minimize.svg", "maximize.svg", "restore.svg"):\n              ET.parse("branding/aurorae/SETH-OS-MacGlass/" + name)
+          ET.parse("branding/plasma-theme/widgets/panel-background-top.svg")
+          for name in ("decoration.svg", "close.svg", "minimize.svg", "maximize.svg", "restore.svg"):
+              ET.parse("branding/aurorae/SETH-OS-MacGlass/" + name)
           theme = json.load(open("branding/plasma-theme/metadata.json", encoding="utf-8"))
           layout = json.load(open("branding/plasma-layout-template/seth-os-dock/metadata.json", encoding="utf-8"))
           assert layout["KPackageStructure"] == "Plasma/LayoutTemplate"
