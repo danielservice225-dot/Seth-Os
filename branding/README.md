@@ -4,7 +4,7 @@ This directory contains original SETH-OS artwork and desktop assets.
 
 - `seth-os-wallpaper.svg`: default 16:9 desktop wallpaper.
 - `seth-os-wallpaper-aurora.svg`: abstract blue aurora variant.
-- `seth-os-wallpaper-lagoon.svg`: Côte d’Ivoire-inspired lagoon variant.
+- `seth-os-wallpaper-lagoon.svg`: Côte d’Ivoire-inspired lagoon variant.\n- `seth-os-wallpaper-elephant.svg`: Côte d’Ivoire savanna and elephant edition.\n- `seth-os-wallpaper-elephant-night.svg`: night landscape and elephant edition.
 
 The default wallpaper is applied automatically at the first KDE Plasma login after installation. If application fails, it is retried on the next login. Users can select the other variants from Plasma's wallpaper settings.
 
@@ -19,3 +19,4 @@ The SETH-OS Plasma style is installed in `/usr/share/plasma/desktoptheme/SETH-OS
 Its panel background uses Plasma's documented nine-slice SVG frame, with a dark navy glass treatment and a subtle cyan edge. The style enables the Plasma background-contrast effect for legibility. The style is selected during first login when `plasma-apply-desktoptheme` is available; otherwise the user configuration is prepared for the next session.
 
 The glass style is a visual skin only. It does not yet change the panel's geometry or create the centered dock layout; that must be validated separately against the exact Plasma 6 build before being enabled by default.
+\nThe live welcome screen, Calamares installer branding and Plymouth boot splash are separate from desktop wallpaper/theme assets. Their exact Kubuntu 26.04 components must be identified and tested before replacing their artwork. `tools/inspect-live-branding.sh` is a read-only inventory helper for the live environment.\n
