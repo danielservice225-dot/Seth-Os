@@ -1,22 +1,31 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# Keep the upstream session IDs and Exec commands intact. Only brand the
-# visible session names so SDDM continues launching the supported Plasma session.
+# Keep upstream session IDs and Exec commands intact; change only visible labels.
 for dir in /usr/share/xsessions /usr/share/wayland-sessions; do
   [[ -d "$dir" ]] || continue
   while IFS= read -r -d '' file; do
     if grep -Eqi '(^Exec=.*(startplasma|plasmashell)|^Name=.*(KDE|Plasma|Kubuntu|Ubuntu))' "$file"; then
-      sed -i -E \
-        -e '/^Name([[^]]+])?=/d' \
-        -e '/^Comment([[^]]+])?=/d' \
-        "$file"
-      sed -i '/^\[Desktop Entry\]/a Name=SETH-OS\nName[fr]=SETH-OS\nComment=Session de bureau SETH-OS\nComment[fr]=Session de bureau SETH-OS' "$file"
+      tmp="$(mktemp)"
+      awk '
+        /^\[Desktop Entry\]$/ {
+          print
+          print "Name=SETH-OS"
+          print "Name[fr]=SETH-OS"
+          print "Comment=SETH-OS desktop session"
+          print "Comment[fr]=Session de bureau SETH-OS"
+          next
+        }
+        /^(Name|Comment)(\[[^]]+\])?=/ { next }
+        { print }
+      ' "$file" > "$tmp"
+      cat "$tmp" > "$file"
+      rm -f "$tmp"
     fi
   done < <(find "$dir" -maxdepth 1 -type f -name '*.desktop' -print0)
 done
 
-# Make the distribution identity consistently visible without changing ID=ubuntu.
+# Brand visible OS metadata while retaining ID=ubuntu for APT compatibility.
 for file in /usr/lib/os-release /etc/os-release; do
   [[ -f "$file" ]] || continue
   sed -i -E \
@@ -36,8 +45,7 @@ if [[ -f /etc/lsb-release ]]; then
     /etc/lsb-release
 fi
 
-# Keep package-management compatibility; this is intentionally not renamed.
 grep -q '^ID=ubuntu$' /usr/lib/os-release || {
-  echo "Warning: expected Ubuntu package identity was changed; review before building." >&2
+  echo "Warning: expected ID=ubuntu for package compatibility; review before building." >&2
   exit 1
 }
