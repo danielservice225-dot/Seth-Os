@@ -15,17 +15,25 @@ WELCOME="$ROOT_DIR/branding/welcome.html"
 GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
-[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/metadata.desktop" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/SETH-OS-MacGlassrc" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/decoration.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/close.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/minimize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/maximize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/restore.svg" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/icons/seth-os-launcher.svg" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/metadata.desktop" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/SETH-OS-MacGlassrc" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/decoration.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/close.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/minimize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/maximize.svg" && -s "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/restore.svg" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends "${packages[@]}"
-install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart /usr/share/pixmaps /usr/share/sddm/themes/breeze
+install -d -m 0755 /usr/share/wallpapers/SETH-OS/contents/images /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart /usr/share/sddm/themes/breeze
 install -m 0644 "$WALLPAPER" /usr/share/wallpapers/SETH-OS/contents/images/2560x1440.svg
-install -m 0644 "$ROOT_DIR/branding/icons/seth-os-launcher.svg" /usr/share/pixmaps/seth-os-launcher.svg
 install -m 0644 "$ROOT_DIR/branding/sddm/theme.conf.user" /usr/share/sddm/themes/breeze/theme.conf.user
+install -d -m 0755 /etc/xdg /etc/skel/.config
+cat > /etc/xdg/kdeglobals <<'ICONTHEME'
+[Icons]
+Theme=Papirus-Dark
+ICONTHEME
+cat > /etc/skel/.config/kdeglobals <<'ICONTHEME'
+[Icons]
+Theme=Papirus-Dark
+ICONTHEME
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" /usr/share/sddm/themes/breeze/seth-os-background.svg
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" /usr/share/wallpapers/SETH-OS/contents/images/aurora-2560x1440.svg
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" /usr/share/wallpapers/SETH-OS/contents/images/lagoon-2560x1440.svg
