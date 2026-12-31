@@ -26,10 +26,14 @@ jobs:
             gui/sethia-desktop.py tools/launch-sethia-desktop.sh tools/install-sethia-runtime.sh
             tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
             docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
-            branding/README.md branding/seth-os-wallpaper.svg branding/welcome.html
-            packages/README.md packages/plasma-26.04.txt iso/README.md iso/RELEASE-CHECKLIST.md
+            branding/README.md branding/seth-os-wallpaper.svg branding/seth-os-wallpaper-aurora.svg
+            branding/seth-os-wallpaper-lagoon.svg branding/plasma-theme/metadata.json
+            branding/plasma-theme/widgets/panel-background.svg branding/plasma-theme/widgets/panel-background-top.svg
+            branding/welcome.html packages/README.md packages/plasma-26.04.txt
+            iso/README.md iso/RELEASE-CHECKLIST.md
             tools/bootstrap-dev.sh tools/check-bootstrap.sh tools/install-cubic-builder.sh
-            tools/customize-plasma-chroot.sh tools/check-plasma-config.sh tools/verify-iso.sh
+            tools/customize-plasma-chroot.sh tools/check-plasma-config.sh
+            tools/apply-branding-first-login.sh tools/verify-iso.sh
           )
           for file in "${required_files[@]}"; do
             test -s "$file" || { echo "::error file=$file::Missing or empty required file"; exit 1; }
@@ -41,7 +45,8 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
-          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/check-plasma-config.sh tools/verify-iso.sh
+          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh
+          bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/verify-iso.sh
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
           python3 -m py_compile ai/sethia-chat.py gui/sethia-desktop.py
@@ -53,13 +58,19 @@ jobs:
         shell: bash
         run: bash tools/bootstrap-dev.sh --dry-run
 
-      - name: Validate wallpaper SVG
+      - name: Validate wallpaper and theme assets
         shell: bash
         run: |
           python3 - <<'PY'
+          import json
           import xml.etree.ElementTree as ET
           ET.parse("branding/seth-os-wallpaper.svg")
-          print("Wallpaper SVG is valid XML.")
+          ET.parse("branding/seth-os-wallpaper-aurora.svg")
+          ET.parse("branding/seth-os-wallpaper-lagoon.svg")
+          ET.parse("branding/plasma-theme/widgets/panel-background.svg")
+          ET.parse("branding/plasma-theme/widgets/panel-background-top.svg")
+          json.load(open("branding/plasma-theme/metadata.json", encoding="utf-8"))
+          print("SETH-OS wallpaper and Plasma theme assets are valid.")
           PY
 
       - name: Check package manifest for duplicates
