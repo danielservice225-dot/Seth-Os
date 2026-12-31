@@ -29,3 +29,7 @@ SETH-OS installs a dedicated Konsole profile with a dark navy translucent backgr
 ## Centered Windows 11-style dock
 
 On first Plasma login, SETH-OS creates a compact, floating, translucent bottom panel aligned to the center, with the launcher, pinned applications, task manager, system tray, clock and show-desktop widget when available. The helper backs up the existing Plasma panel configuration and removes the old panel only after the new template has loaded and created a replacement. The layout remains native KDE Plasma and adapts to screen size; transparency depends on KWin compositing.
+
+## SETH-OS session identity
+
+The desktop session chooser labels the supported Plasma session as SETH-OS. Upstream session launch commands and package identifiers are preserved; the Ubuntu `ID=ubuntu` value remains unchanged for APT and system compatibility. Visible release name, support URLs and LSB description use SETH-OS branding.
