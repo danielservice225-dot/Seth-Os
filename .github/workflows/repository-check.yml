@@ -31,7 +31,7 @@ jobs:
             branding/seth-os-wallpaper-elephant-night.svg tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/plasma-theme/metadata.json branding/plasma-theme/plasmarc
             branding/plasma-theme/widgets/panel-background.svg branding/SETH-OS.colors branding/aurorae/SETH-OS-MacGlass/metadata.desktop branding/aurorae/SETH-OS-MacGlass/SETH-OS-MacGlassrc branding/aurorae/SETH-OS-MacGlass/decoration.svg branding/aurorae/SETH-OS-MacGlass/close.svg branding/aurorae/SETH-OS-MacGlass/minimize.svg branding/aurorae/SETH-OS-MacGlass/maximize.svg branding/aurorae/SETH-OS-MacGlass/restore.svg branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh branding/plasma-theme/widgets/panel-background-top.svg
             branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
-            branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh packages/README.md packages/plasma-26.04.txt
+            branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh packages/README.md packages/plasma-26.04.txt
             iso/README.md iso/RELEASE-CHECKLIST.md
             tools/bootstrap-dev.sh tools/check-bootstrap.sh tools/install-cubic-builder.sh
             tools/customize-plasma-chroot.sh tools/check-plasma-config.sh
@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
-          bash -n tools/apply-calamares-branding.sh tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh
+          bash -n tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh
           bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/verify-iso.sh
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
