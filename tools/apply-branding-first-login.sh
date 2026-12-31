@@ -11,6 +11,15 @@ wallpaper="/usr/share/wallpapers/SETH-OS/contents/images/2560x1440.svg"
 [[ "${1:-}" == "--force" ]] && rm -f "$marker"
 [[ -e "$marker" ]] && exit 0
 [[ -s "$wallpaper" ]] || exit 0
+# Select the SETH-OS Plasma style when it is installed.
+if [[ -s /usr/share/plasma/desktoptheme/SETH-OS/metadata.json ]]; then
+  if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
+    plasma-apply-desktoptheme SETH-OS || true
+  elif command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file plasmarc --group Theme --key name SETH-OS
+  fi
+fi
+
 command -v plasma-apply-wallpaperimage >/dev/null 2>&1 || exit 0
 
 mkdir -p "$(dirname "$marker")"
