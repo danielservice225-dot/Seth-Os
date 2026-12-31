@@ -12,7 +12,7 @@
 - [ ] KDE Plasma desktop loads without a critical error.
 - [ ] SETH-OS welcome page is present.
 - [ ] No illustrated SVG wallpaper or slideshow is installed.
-- [ ] Desktop uses the temporary SETH-OS navy background until a licensed HD/4K photograph is integrated.
+- [ ] The SETH-OS 4K wallpaper is downloaded and validated at 3840×2160 or higher.
 - [ ] Keyboard, display, pointer and network work.
 - [ ] Browser launches and HTTPS websites load.
 - [ ] Package manager can refresh repositories.
