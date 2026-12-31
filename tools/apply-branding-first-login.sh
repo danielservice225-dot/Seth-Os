@@ -34,10 +34,10 @@ if [[ -s "$video" && -s "/usr/share/plasma/wallpapers/$plugin_id/metadata.json" 
   " >/dev/null 2>&1; then
     mkdir -p "$(dirname "$marker")"
     touch "$marker"
-    printf 'SETH-OS: animated savanna video wallpaper configured.\\n'
+    printf '%s\n' 'SETH-OS: animated savanna video wallpaper configured.'
     exit 0
   fi
-  printf 'SETH-OS: video wallpaper setup failed; falling back to the 4K still image.\\n' >&2
+  printf '%s\n' 'SETH-OS: video wallpaper setup failed; falling back to the 4K still image.' >&2
 fi
 
 if [[ -s "$wallpaper" ]]; then
@@ -53,9 +53,9 @@ if [[ -s "$wallpaper" ]]; then
     mkdir -p "$(dirname "$marker")"
     touch "$marker"
   else
-    printf 'SETH-OS: 4K wallpaper application failed; it will be retried next login.\\n' >&2
+    printf '%s\n' 'SETH-OS: 4K wallpaper application failed; it will be retried next login.' >&2
     exit 1
   fi
 else
-  printf 'SETH-OS: no local wallpaper asset was found.\\n' >&2
+  printf '%s\n' 'SETH-OS: no local wallpaper asset was found.' >&2
 fi
