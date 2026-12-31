@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
-          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh
+          bash -n tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh
           bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/verify-iso.sh
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
