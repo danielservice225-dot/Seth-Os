@@ -7,6 +7,8 @@ panel.alignment = "center";
 panel.lengthMode = "fit";
 panel.height = Math.round(gridUnit * 3.4);
 panel.hiding = "none";
+panel.floating = true;
+panel.opacity = "translucent";
 
 function addIfAvailable(pluginId) {
     if (knownWidgetTypes.includes(pluginId)) {
@@ -20,6 +22,7 @@ const launcher = addIfAvailable("org.kde.plasma.kickoff");
 if (launcher) {
     launcher.currentConfigGroup = ["General"];
     launcher.writeConfig("icon", "start-here-kde");
+    launcher.writeConfig("showLabels", false);
 }
 
 const tasks = addIfAvailable("org.kde.plasma.icontasks");
@@ -27,6 +30,7 @@ if (tasks) {
     tasks.currentConfigGroup = ["General"];
     tasks.writeConfig("fill", false);
     tasks.writeConfig("iconSpacing", 2);
+    tasks.writeConfig("indicateAudioStreams", true);
     tasks.writeConfig("maxStripes", 1);
     tasks.writeConfig("showOnlyCurrentDesktop", false);
     tasks.writeConfig("showOnlyCurrentScreen", false);
