@@ -15,7 +15,7 @@ WELCOME="$ROOT_DIR/branding/welcome.html"
 GUI="$ROOT_DIR/gui/sethia-desktop.py"
 LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
-[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+[[ -s "$MANIFEST" && -s "$WALLPAPER" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" && -s "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" && -s "$ROOT_DIR/branding/plasma-theme/metadata.json" && -s "$ROOT_DIR/branding/plasma-theme/plasmarc" && -s "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
@@ -28,7 +28,10 @@ install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-aurora.svg" /usr/share/wal
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-lagoon.svg" /usr/share/wallpapers/SETH-OS/contents/images/lagoon-2560x1440.svg
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-cote-divoire-2560x1440.svg
 install -m 0644 "$ROOT_DIR/branding/seth-os-wallpaper-elephant-night.svg" /usr/share/wallpapers/SETH-OS/contents/images/elephant-night-2560x1440.svg
-install -d -m 0755 /usr/share/plasma/desktoptheme/SETH-OS/widgets
+install -d -m 0755 /usr/share/konsole /usr/share/plasma/desktoptheme/SETH-OS/widgets
+install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" /usr/share/konsole/SETH-OS-Glass.colors
+install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS.profile" /usr/share/konsole/SETH-OS.profile
+install -m 0755 "$ROOT_DIR/tools/apply-konsole-branding.sh" /usr/libexec/seth-os-apply-konsole-branding
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/metadata.json" /usr/share/plasma/desktoptheme/SETH-OS/metadata.json
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/plasmarc" /usr/share/plasma/desktoptheme/SETH-OS/plasmarc
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/widgets/panel-background.svg" /usr/share/plasma/desktoptheme/SETH-OS/widgets/panel-background.svg
@@ -91,7 +94,9 @@ Terminal=false
 Categories=Utility;Chat;
 DESKTOP
 chmod 0644 /usr/share/applications/seth-os-welcome.desktop /usr/share/applications/sethia.desktop /etc/xdg/autostart/seth-os-first-login.desktop
-install -d -m 0755 /etc/skel/Desktop /etc/skel/.config
+install -d -m 0755 /etc/skel/Desktop /etc/skel/.config /etc/skel/.local/share/konsole
+install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS.profile" /etc/skel/.local/share/konsole/SETH-OS.profile
+printf "[Desktop Entry]\nDefaultProfile=SETH-OS.profile\nProfile=SETH-OS.profile\n" > /etc/skel/.config/konsolerc
 cp /usr/share/applications/seth-os-welcome.desktop /etc/skel/Desktop/
 chmod 0644 /etc/skel/Desktop/seth-os-welcome.desktop
 cat > /etc/skel/README-SETH-OS.txt <<'INFO'
