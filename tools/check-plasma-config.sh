@@ -8,7 +8,7 @@ bash -n "$root/tools/install-cubic-builder.sh" "$root/tools/customize-plasma-chr
 grep -q '^ca-certificates$' "$root/packages/plasma-26.04.txt"
 ! grep -Eiq '^(xfce4|xubuntu-desktop)' "$root/packages/plasma-26.04.txt"
 grep -q 'Kubuntu Desktop ISO' "$root/tools/customize-plasma-chroot.sh"
-grep -q 'Ubuntu package identity' "$root/tools/customize-plasma-chroot.sh"
+grep -q 'preserve ID=ubuntu' "$root/tools/customize-plasma-chroot.sh"
 grep -q 'plasma-apply-wallpaperimage' "$root/tools/apply-branding-first-login.sh"
 ! grep -q 'desktoptheme/SETH-OS' "$root/tools/customize-plasma-chroot.sh"
 grep -q 'wallpaper-v1' "$root/tools/apply-branding-first-login.sh"
