@@ -35,7 +35,8 @@ install -m 0755 "$ROOT_DIR/tools/apply-konsole-branding.sh" /usr/libexec/seth-os
 install -m 0755 "$ROOT_DIR/tools/apply-panel-layout.sh" /usr/libexec/seth-os-apply-panel-layout
 install -m 0755 "$ROOT_DIR/tools/brand-session-and-system-identity.sh" /usr/libexec/seth-os-brand-session
 install -m 0755 "$ROOT_DIR/tools/apply-window-appearance.sh" /usr/libexec/seth-os-apply-window-appearance
-install -d -m 0755 /usr/share/color-schemes\ninstall -m 0644 "$ROOT_DIR/branding/SETH-OS.colors" /usr/share/color-schemes/SETH-OS.colors
+install -d -m 0755 /usr/share/color-schemes
+install -m 0644 "$ROOT_DIR/branding/SETH-OS.colors" /usr/share/color-schemes/SETH-OS.colors
 install -d -m 0755 /usr/share/aurorae/themes/SETH-OS-MacGlass
 install -m 0644 "$ROOT_DIR/branding/aurorae/SETH-OS-MacGlass/"* /usr/share/aurorae/themes/SETH-OS-MacGlass/
 install -m 0644 "$ROOT_DIR/branding/plasma-theme/metadata.json" /usr/share/plasma/desktoptheme/SETH-OS/metadata.json
