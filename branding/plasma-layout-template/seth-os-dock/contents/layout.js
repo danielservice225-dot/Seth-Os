@@ -21,7 +21,8 @@ function addIfAvailable(pluginId) {
 const launcher = addIfAvailable("org.kde.plasma.kickoff");
 if (launcher) {
     launcher.currentConfigGroup = ["General"];
-    launcher.writeConfig("icon", "seth-os-launcher");
+    // Use the icon supplied by KDE/Papirus, not a project-drawn replacement.
+    launcher.writeConfig("icon", "start-here-kde");
     launcher.writeConfig("showLabels", false);
 }
 
