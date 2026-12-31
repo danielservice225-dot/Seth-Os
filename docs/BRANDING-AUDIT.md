@@ -14,7 +14,7 @@ Branche : `work/virtualbox-dev-environment`
 | Plymouth | Remplacement du spinner ajouté précédemment par le thème texte statique `details`. | Contrôle du descripteur et script. |
 | Calamares | Sélection de `seth-os`, nom SETH-OS 1.0, sans logo ni slideshow; suppression de la dépendance au dossier fournisseur Kubuntu. | Contrôle statique; démarrage live à valider. |
 | Menu live | Renommage des entrées de lancement de l’installateur en « Installer SETH-OS ». | Contrôle à effectuer sur le menu réel avec l’inventaire live. |
-| SDDM | Utilisation de la photographie 4K; Breeze natif et Papirus Dark conservés. | Contrôle statique; rendu visuel à valider. |
+| SDDM | Utilisation du visuel photoréaliste 4K; Breeze natif et Papirus Dark conservés. | Contrôle statique; rendu visuel à valider. |
 | Identité | Page d’accueil et libellés de session utilisent SETH-OS. | Contrôles de configuration; test ISO requis. |
 
 ## Limites honnêtes
