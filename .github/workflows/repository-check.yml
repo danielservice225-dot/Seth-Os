@@ -26,8 +26,7 @@ jobs:
             gui/sethia-desktop.py tools/launch-sethia-desktop.sh tools/install-sethia-runtime.sh
             tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
             docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
-            branding/README.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth tools/audit-branding.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/plasma-theme/metadata.json branding/plasma-theme/plasmarc
-            branding/plasma-theme/widgets/panel-background.svg branding/SETH-OS.colors branding/aurorae/SETH-OS-MacGlass/metadata.desktop branding/aurorae/SETH-OS-MacGlass/SETH-OS-MacGlassrc branding/aurorae/SETH-OS-MacGlass/decoration.svg branding/aurorae/SETH-OS-MacGlass/close.svg branding/aurorae/SETH-OS-MacGlass/minimize.svg branding/aurorae/SETH-OS-MacGlass/maximize.svg branding/aurorae/SETH-OS-MacGlass/restore.svg branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh branding/plasma-theme/widgets/panel-background-top.svg
+            branding/README.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth tools/audit-branding.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
             branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
             branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh packages/README.md packages/plasma-26.04.txt
             iso/README.md iso/RELEASE-CHECKLIST.md
@@ -60,31 +59,23 @@ jobs:
         shell: bash
         run: bash tools/bootstrap-dev.sh --dry-run
 
-      - name: Validate wallpaper and theme assets
+      - name: Validate native SETH-OS branding metadata
         shell: bash
         run: |
           python3 - <<'PY'
           import json
-          import xml.etree.ElementTree as ET
-          ET.parse("branding/plasma-theme/widgets/panel-background.svg")
-          ET.parse("branding/plasma-theme/widgets/panel-background-top.svg")
-          for name in ("decoration.svg", "close.svg", "minimize.svg", "maximize.svg", "restore.svg"):
-              ET.parse("branding/aurorae/SETH-OS-MacGlass/" + name)
-          theme = json.load(open("branding/plasma-theme/metadata.json", encoding="utf-8"))
           layout = json.load(open("branding/plasma-layout-template/seth-os-dock/metadata.json", encoding="utf-8"))
           assert layout["KPackageStructure"] == "Plasma/LayoutTemplate"
           assert layout["X-Plasma-ContainmentCategories"] == "panel"
-          assert theme["KPlugin"]["Id"] == "SETH-OS"
-          assert theme["KPlugin"]["Name"] == "SETH-OS"
-          svg = ET.parse("branding/plasma-theme/widgets/panel-background.svg")
-          ids = {node.attrib.get("id") for node in svg.iter()}
-          required = {"topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright"}
-          assert required <= ids, f"Missing panel frame elements: {required - ids}"
-          assert "[ContrastEffect]" in open("branding/plasma-theme/plasmarc", encoding="utf-8").read()
-          assert "productName: SETH-OS" in open("branding/calamares/branding.desc", encoding="utf-8").read()
-          assert "slideshow:" not in open("branding/calamares/branding.desc", encoding="utf-8").read()
-          assert "ModuleName=details" in open("branding/plymouth/seth-os.plymouth", encoding="utf-8").read()
-          print("SETH-OS theme assets and installer/boot branding are valid.")
+          colors = open("branding/SETH-OS.colors", encoding="utf-8").read()
+          assert "[General]" in colors
+          calamares = open("branding/calamares/branding.desc", encoding="utf-8").read()
+          assert "productName: SETH-OS" in calamares
+          assert "slideshow:" not in calamares
+          plymouth = open("branding/plymouth/seth-os.plymouth", encoding="utf-8").read()
+          assert "Name=SETH-OS" in plymouth
+          assert "ModuleName=details" in plymouth
+          print("SETH-OS branding metadata is valid; desktop uses native Breeze/Papirus components.")
           PY
 
       - name: Check package manifest for duplicates
