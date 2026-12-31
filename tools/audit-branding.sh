@@ -2,6 +2,9 @@
 set -Eeuo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fail(){ printf 'Branding audit failed: %s\n' "$1" >&2; exit 1; }
+[[ -s "$root/branding/PHOTO-CREDITS.md" ]] || fail "4K wallpaper provenance file missing."
+grep -q "cdn.creativeclaw.co" "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper source URL missing."
+grep -q "dimensions\[0\] < 3840" "$root/tools/customize-plasma-chroot.sh" || fail "4K dimensions are not validated."
 [[ -s "$root/branding/calamares/branding.desc" ]] || fail "Calamares descriptor missing."
 [[ -s "$root/branding/plymouth/seth-os.plymouth" ]] || fail "Plymouth descriptor missing."
 grep -q '^componentName: seth-os$' "$root/branding/calamares/branding.desc" || fail "Calamares component is not seth-os."
