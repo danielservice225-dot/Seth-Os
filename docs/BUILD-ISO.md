@@ -61,7 +61,7 @@ The graphical welcome screen shown before the live desktop is a separate compone
 sudo bash /tmp/seth-os/tools/inspect-live-branding.sh
 ```
 
-Use that report to target only the actual components present in this Kubuntu build. The build helper now switches Calamares to the SETH-OS branding component and replaces the Kubuntu slideshow selection. The Plymouth splash still requires integration and a live-boot test. Run the read-only inventory helper on the live image to verify which theme is actually selected.
+Use that report to target only the actual components present in this Kubuntu build. The build helper now switches Calamares to the SETH-OS branding component and replaces the Kubuntu slideshow selection. The Plymouth helper now selects a SETH-OS-named dark spinner theme using the upstream Plymouth spinner engine and refreshes initramfs. Its appearance and early-boot behavior still require a live-boot test. Run the read-only inventory helper on the live image to verify which theme is actually selected.
 
 ## Test in VirtualBox
 
