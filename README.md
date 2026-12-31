@@ -8,7 +8,7 @@ SETH-OS reuses a maintained Ubuntu LTS base and upstream Linux components, then 
 
 - Audience: general users worldwide; students, families, professionals and developers.
 - Initial architecture: x86_64 / AMD64.
-- First desktop: **KDE Plasma**, based on Kubuntu 26.04 LTS.
+- First desktop: **KDE Plasma 6**, built from a maintained Ubuntu LTS source image.
 - Future expansion: optional productivity, education and developer application bundles.
 - Languages: French-first initially, with reviewed translations over time.
 - AI: optional hybrid assistant with local and online engines; local AI depends on hardware.
@@ -39,4 +39,4 @@ Development foundation and first KDE Plasma ISO workflow are being prepared. **N
 
 ## First release scope
 
-The first milestone is a bootable and installable Kubuntu-based KDE Plasma prototype with SETH-OS branding, a French welcome page and a curated additive package set. SETHIA remains optional and is not bundled with model weights; its first model/runtime setup is being prepared separately after the base image work.
+The first milestone is a bootable and installable SETH-OS KDE Plasma prototype, built from a maintained Ubuntu LTS source image, with SETH-OS branding, a French welcome page and a curated additive package set. SETHIA remains optional and is not bundled with model weights; its first model/runtime setup is being prepared separately after the base image work.
