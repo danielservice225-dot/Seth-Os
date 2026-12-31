@@ -33,3 +33,7 @@ On first Plasma login, SETH-OS creates a compact, floating, translucent bottom p
 ## SETH-OS session identity
 
 The desktop session chooser labels the supported Plasma session as SETH-OS. Upstream session launch commands and package identifiers are preserved; the Ubuntu `ID=ubuntu` value remains unchanged for APT and system compatibility. Visible release name, support URLs and LSB description use SETH-OS branding.
+
+## SETH-OS global visual theme
+
+SETH-OS adds a dedicated navy/cyan color scheme and an Aurorae window decoration. The titlebar controls are ordered on the left like macOS: red close, yellow minimize and green maximize/restore. The theme uses translucent navy titlebars and KWin blur where the graphics compositor supports it. New user accounts receive the window-manager defaults from `/etc/skel`; existing accounts receive them at first Plasma login. The window decoration is a native KWin/Aurorae theme, not a mockup. Some third-party applications may retain their own client-side titlebars and may not follow KWin decoration settings.
