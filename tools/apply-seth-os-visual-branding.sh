@@ -8,9 +8,9 @@ LOGO="$ASSETS/seth-os-logo.png"
 SPLASH="$ASSETS/seth-os-splash.png"
 [[ -s "$LOGO" ]] || fail "missing the supplied SETH-OS logo: branding/assets/seth-os-logo.png"
 [[ -s "$SPLASH" ]] || fail "missing the supplied SETH-OS boot image: branding/assets/seth-os-splash.png"
-command -v identify >/dev/null 2>&1 || fail "ImageMagick identify is required."
-identify "$LOGO" >/dev/null || fail "logo image is invalid."
-identify "$SPLASH" >/dev/null || fail "boot image is invalid."
+command -v file >/dev/null 2>&1 || fail "file utility is required."
+file "$LOGO" | grep -q "PNG image data" || fail "logo must be a valid PNG image."
+file "$SPLASH" | grep -q "PNG image data" || fail "boot image must be a valid PNG image."
 
 # Central, immutable copies used by every visible boot/login surface.
 install -d -m 0755 /usr/share/seth-os/branding
@@ -36,9 +36,9 @@ if [[ -d "$SDDM" ]]; then
   install -m 0644 "$SPLASH" "$SDDM/seth-os-background.png"
   install -m 0644 "$LOGO" "$SDDM/seth-os-logo.png"
   if [[ -f "$SDDM/theme.conf.user" ]]; then
-    sed -i -E 's|^background=.*|background=./seth-os-background.png|' "$SDDM/theme.conf.user"
+    sed -i -E 's|^background=.*|background=seth-os-background.png|' "$SDDM/theme.conf.user"
     if grep -q '^logo=' "$SDDM/theme.conf.user"; then
-      sed -i -E 's|^logo=.*|logo=./seth-os-logo.png|' "$SDDM/theme.conf.user"
+      sed -i -E 's|^logo=.*|logo=seth-os-logo.png|' "$SDDM/theme.conf.user"
     else
       printf '\nlogo=./seth-os-logo.png\n' >> "$SDDM/theme.conf.user"
     fi
@@ -49,7 +49,7 @@ fi
 for dir in /usr/share/calamares/branding/seth-os /usr/share/calamares/branding/default; do
   [[ -d "$dir" ]] || continue
   install -m 0644 "$LOGO" "$dir/logo.png"
-  install -m 0644 "$SPLASH" "$dir/welcome.png"
+  install -m 0644 "$SPLASH" "$dir/seth-os-boot-splash.png"
 done
 
 # Remove only known Kubuntu-branded wallpaper choices from the active SETH-OS
