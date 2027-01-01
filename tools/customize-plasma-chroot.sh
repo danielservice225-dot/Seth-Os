@@ -50,11 +50,12 @@ cp "$WALLPAPER_DIR/seth-os-1.jpg" "$WALLPAPER"
 # Build the native Plasma 6 video-wallpaper plugin and install the generated SETH-OS clip.
 bash "$ROOT_DIR/tools/install-video-wallpaper.sh"
 
+install -d -m 0755 /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart /usr/share/sddm/themes/breeze
+install -m 0644 "$ROOT_DIR/branding/sddm/theme.conf.user" /usr/share/sddm/themes/breeze/theme.conf.user
+# Install the official PNG artwork consistently across GRUB, SDDM and Calamares.
+bash "$ROOT_DIR/tools/apply-seth-os-visual-branding.sh"
 bash "$ROOT_DIR/tools/apply-calamares-branding.sh"
 bash "$ROOT_DIR/tools/apply-plymouth-branding.sh"
-install -d -m 0755 /usr/share/seth-os /usr/share/applications /usr/share/doc/seth-os /usr/libexec /etc/xdg/autostart /usr/share/sddm/themes/breeze
-install -m 0644 "$WALLPAPER" /usr/share/sddm/themes/breeze/seth-os-background.jpg
-install -m 0644 "$ROOT_DIR/branding/sddm/theme.conf.user" /usr/share/sddm/themes/breeze/theme.conf.user
 install -d -m 0755 /etc/xdg /etc/skel/.config
 cat > /etc/xdg/kdeglobals <<'ICONTHEME'
 [Icons]
