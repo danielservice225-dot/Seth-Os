@@ -3,6 +3,16 @@
 Date : 31 décembre 2026  
 Branche : `work/virtualbox-dev-environment`
 
+## Remplacement global des visuels — passe du 2 janvier 2027
+
+Un script unique `tools/apply-seth-os-visual-branding.sh` installe le logo et l'écran de démarrage fournis, puis les applique à Plymouth, GRUB, SDDM et Calamares lorsque les répertoires de marque existent. Le script ne touche pas aux entrées de démarrage, aux paramètres du noyau, à Secure Boot, aux identifiants APT ni aux composants de mise à jour.
+
+**Assets obligatoires avant le build :**
+- `branding/assets/seth-os-logo.png`
+- `branding/assets/seth-os-splash.png`
+
+Les deux images d'origine existent dans les fichiers précédemment fournis, mais elles ne sont pas encore intégrées au dépôt sous ces noms. Le script refuse volontairement de fabriquer un logo de remplacement et arrête la personnalisation si ces assets sont absents. Le fond d'écran de bureau reste la collection de quatre images Recraft déjà déclarée dans le script principal.
+
 ## Corrections de cette passe
 
 | Zone | Correction du dépôt | Contrôle |
@@ -11,10 +21,10 @@ Branche : `work/virtualbox-dev-environment`
 | Diaporamas | Suppression du diaporama dans Calamares et absence de slideshow Plasma. | Contrôle des descripteurs et scripts. |
 | Illustrations UI | Suppression des SVG de panneau et de boutons de fenêtres faits maison. Breeze natif remplace ces ressources; Papirus Dark fournit les icônes. | Contrôle des dépendances et fichiers dans GitHub Actions. |
 | Fenêtres | Suppression de la décoration Aurorae personnalisée; les contrôles Breeze natifs sont conservés. Le flou KWin et la palette SETH-OS restent activés. | Contrôle statique; rendu visuel à valider. |
-| Plymouth | Remplacement du spinner ajouté précédemment par le thème texte statique `details`. | Contrôle du descripteur et script. |
+| Plymouth | Nouveau thème script SETH-OS utilisant l'écran de démarrage fourni. | Script écrit; rendu ISO à tester. |
 | Calamares | Sélection de `seth-os`, nom SETH-OS 1.0, sans logo ni slideshow; suppression de la dépendance au dossier fournisseur Kubuntu. | Contrôle statique; démarrage live à valider. |
 | Menu live | Renommage des entrées de lancement de l’installateur en « Installer SETH-OS ». | Contrôle à effectuer sur le menu réel avec l’inventaire live. |
-| SDDM | Utilisation du visuel photoréaliste 4K; Breeze natif et Papirus Dark conservés. | Contrôle statique; rendu visuel à valider. |
+| SDDM | Fond et logo SETH-OS installés dans Breeze; thème natif conservé. | Script écrit; rendu ISO à tester. |
 | Identité | Page d’accueil et libellés de session utilisent SETH-OS. | Contrôles de configuration; test ISO requis. |
 
 ## Limites honnêtes
@@ -32,3 +42,11 @@ Branche : `work/virtualbox-dev-environment`
 4. Exécuter les contrôles shell et CI.
 5. Vérifier visuellement le démarrage live, l’installateur, le premier démarrage installé et la connexion.
 6. Distinguer les contrôles automatiques des essais réellement exécutés dans VirtualBox.
+
+
+## État réel au 2 janvier 2027
+
+- Le script de remplacement des visuels est présent dans la branche de travail et est appelé par le script Cubic principal.
+- Les deux fichiers PNG officiels sont requis mais **pas encore ajoutés au dépôt**. Il faut les placer dans `branding/assets/` sous les noms exacts indiqués dans `branding/assets/README.md`.
+- Les quatre fonds Recraft sont déjà définis dans le script de personnalisation, mais leur téléchargement et leur rendu ne sont pas encore vérifiés dans une ISO reconstruite.
+- Aucun test visuel de démarrage VirtualBox n'a été exécuté par cette modification.
