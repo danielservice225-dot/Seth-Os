@@ -26,7 +26,7 @@ jobs:
             gui/sethia-desktop.py tools/launch-sethia-desktop.sh tools/install-sethia-runtime.sh
             tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
             docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
-            branding/README.md branding/PHOTO-CREDITS.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/assets/README.md branding/assets/seth-os-logo.png branding/assets/seth-os-splash.png tools/audit-branding.sh tools/validate-wallpaper.py tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
+            branding/README.md branding/PHOTO-CREDITS.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/assets/README.md tools/audit-branding.sh tools/validate-wallpaper.py tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
             branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
             branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh packages/README.md packages/plasma-26.04.txt
             iso/README.md iso/RELEASE-CHECKLIST.md
@@ -54,6 +54,15 @@ jobs:
           bash tools/check-plasma-config.sh
           bash tools/audit-branding.sh
           bash tools/check-sethia-config.sh
+
+      - name: Verify official branding PNG assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for asset in branding/assets/seth-os-logo.png branding/assets/seth-os-splash.png; do
+            test -s "$asset" || { echo "::error file=$asset::Official SETH-OS PNG asset is not yet committed"; exit 1; }
+            file "$asset" | grep -q 'PNG image data'
+          done
 
       - name: Verify bootstrap dry-run
         shell: bash
