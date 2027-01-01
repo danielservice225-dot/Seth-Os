@@ -20,7 +20,7 @@ Branche : `work/virtualbox-dev-environment`
 ## Limites honnêtes
 
 - La collection de quatre fonds 16:9 est générée avec Recraft V4.1. Le script de Cubic télécharge chaque source, la convertit en 3840×2160 JPEG et valide le fichier avant de poursuivre.
-- Le fond bleu nuit reste uniquement un repli si le fichier photo n’est pas présent; la construction normale exige l’image 4K.
+- Le premier fond Recraft est le repli statique pour SDDM et en cas d’échec du fond animé; la construction exige les quatre fichiers 4K.
 - Les contrôles CI vérifient les fichiers et scripts; ils ne prouvent pas le rendu de Calamares, Plymouth ou SDDM.
 - L’ISO doit être reconstruite depuis cette branche et testée dans une VM neuve. Les anciennes ISO ne contiennent pas ces corrections.
 
