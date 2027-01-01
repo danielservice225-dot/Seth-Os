@@ -1,5 +1,6 @@
 [General]
-background=seth-os-background.jpg
+background=seth-os-background.png
+logo=seth-os-logo.png
 type=image
 # Breeze controls remain native; Papirus Dark supplies the maintained icon set.
 iconTheme=Papirus-Dark
