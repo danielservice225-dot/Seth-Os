@@ -7,7 +7,7 @@ Branche : `work/virtualbox-dev-environment`
 
 | Zone | Correction du dépôt | Contrôle |
 |---|---|---|
-| Fonds d’écran | Suppression des cinq fonds SVG illustrés; intégration d’un visuel photoréaliste 4K téléchargé et contrôlé pendant le build. | Contrôle statique et CI. |
+| Fonds d’écran | Remplacement du fond unique par quatre créations Recraft V4.1; téléchargement, conversion en JPEG 4K et validation pendant le build. | Script mis à jour; téléchargement et rendu ISO encore à tester. |
 | Diaporamas | Suppression du diaporama dans Calamares et absence de slideshow Plasma. | Contrôle des descripteurs et scripts. |
 | Illustrations UI | Suppression des SVG de panneau et de boutons de fenêtres faits maison. Breeze natif remplace ces ressources; Papirus Dark fournit les icônes. | Contrôle des dépendances et fichiers dans GitHub Actions. |
 | Fenêtres | Suppression de la décoration Aurorae personnalisée; les contrôles Breeze natifs sont conservés. Le flou KWin et la palette SETH-OS restent activés. | Contrôle statique; rendu visuel à valider. |
