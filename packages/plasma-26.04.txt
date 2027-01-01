@@ -14,7 +14,7 @@ knighttime-dev
 libkf6i18n-dev
 libplasma-dev
 librsvg2-bin
-p7zip-full
+7zip
 papirus-icon-theme
 plymouth
 plymouth-themes
