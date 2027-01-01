@@ -7,11 +7,12 @@ settings="/etc/calamares/settings.conf"
 target="/etc/calamares/branding/seth-os"
 [[ -s "$source_dir/branding/calamares/branding.desc" ]] || fail "missing SETH-OS branding descriptor."
 [[ -f "$settings" ]] || { echo "Calamares settings.conf not installed; skipping installer branding."; exit 0; }
-for f in branding/assets/seth-os-logo.png branding/assets/seth-os-splash.png; do [[ -s "$source_dir/$f" ]] || fail "missing $f"; done
+[[ -s "$source_dir/branding/assets/seth-os-splash.png" ]] || fail "missing official splash: branding/assets/seth-os-splash.png"
+[[ -s /usr/share/seth-os/branding/logo.png ]] || fail "official SVG logo has not been rendered by apply-seth-os-visual-branding.sh"
 install -d -m 0755 "$target"
 install -m 0644 "$source_dir/branding/calamares/branding.desc" "$target/branding.desc"
 install -m 0644 "$source_dir/branding/assets/seth-os-splash.png" "$target/seth-os-boot-splash.png"
-install -m 0644 "$source_dir/branding/assets/seth-os-logo.png" "$target/seth-os-logo.png"
+install -m 0644 /usr/share/seth-os/branding/logo.png "$target/logo.png"
 if grep -Eq '^[[:space:]]*branding:' "$settings"; then
   sed -i -E 's/^[[:space:]]*branding:.*/branding: seth-os/' "$settings"
 else
@@ -20,7 +21,7 @@ fi
 grep -Eq '^[[:space:]]*branding:[[:space:]]*seth-os[[:space:]]*$' "$settings" || fail "settings.conf did not select SETH-OS branding."
 grep -q '^productName: SETH-OS$' "$target/branding.desc" || fail "SETH-OS product name missing."
 grep -q '^productWelcome: seth-os-boot-splash.png$' "$target/branding.desc" || fail "official splash is not configured."
-! grep -Eiq 'Kubuntu|Ubuntu|slideshow:|productLogo:' "$target/branding.desc" || fail "legacy branding or slideshow remains."
+! grep -Eiq 'Kubuntu|Ubuntu|slideshow:' "$target/branding.desc" || fail "legacy branding or slideshow remains."
 shopt -s nullglob
 for desktop_file in /usr/share/applications/*.desktop; do
   if grep -Eq '^Exec=.*(calamares|ubiquity)' "$desktop_file" || grep -Eiq '^(Name|GenericName|Comment).*Kubuntu.*(Install|Installer)|^(Name|GenericName|Comment).*Install Kubuntu' "$desktop_file"; then
@@ -44,4 +45,4 @@ for desktop_file in /usr/share/applications/*.desktop; do
     rm -f "$tmp"
   fi
 done
-printf 'SETH-OS Calamares branding selected; official splash and logo installed.\n'
+printf 'SETH-OS Calamares branding selected; official SVG-derived logo and separate splash installed.\n'
