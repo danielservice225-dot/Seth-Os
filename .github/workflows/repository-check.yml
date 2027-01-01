@@ -26,7 +26,7 @@ jobs:
             gui/sethia-desktop.py tools/launch-sethia-desktop.sh tools/install-sethia-runtime.sh
             tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
             docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
-            branding/README.md branding/PHOTO-CREDITS.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth tools/audit-branding.sh tools/validate-wallpaper.py tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
+            branding/README.md branding/PHOTO-CREDITS.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/assets/README.md branding/assets/seth-os-logo.png branding/assets/seth-os-splash.png tools/audit-branding.sh tools/validate-wallpaper.py tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
             branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
             branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh packages/README.md packages/plasma-26.04.txt
             iso/README.md iso/RELEASE-CHECKLIST.md
@@ -75,17 +75,17 @@ jobs:
           assert "slideshow:" not in calamares
           plymouth = open("branding/plymouth/seth-os.plymouth", encoding="utf-8").read()
           assert "Name=SETH-OS" in plymouth
-          assert "ModuleName=details" in plymouth
+          assert "ModuleName=script" in plymouth\n          assert "ScriptFile=/usr/share/plymouth/themes/seth-os/seth-os.script" in plymouth\n          assert "Image(\\"seth-os-splash.png\\")" in open("branding/plymouth/seth-os.script", encoding="utf-8").read()
           assert "3840x2160.jpg" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
           customize = open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
           assert "install-video-wallpaper.sh" in customize
-          assert "apply-seth-os-visual-branding.sh" in customize
+          assert "apply-seth-os-visual-branding.sh" in customize\n          assert customize.index("apply-seth-os-visual-branding.sh") < customize.index("apply-calamares-branding.sh") < customize.index("apply-plymouth-branding.sh")
           from pathlib import Path
           assets = (Path("branding/assets/seth-os-logo.png"), Path("branding/assets/seth-os-splash.png"))
           for asset in assets:
               assert asset.is_file() and asset.stat().st_size > 0, f"Missing required branding asset: {asset}"
           assert "PNG" in __import__("subprocess").check_output(["file", str(assets[0])], text=True)
-          assert "PNG" in __import__("subprocess").check_output(["file", str(assets[1])], text=True)
+          assert "PNG" in __import__("subprocess").check_output(["file", str(assets[1])], text=True)\n          assert "seth-os-boot-splash.png" in open("tools/apply-calamares-branding.sh", encoding="utf-8").read()\n          assert "seth-os-background.png" in open("branding/sddm/theme.conf.user", encoding="utf-8").read()
           assert "VideoUrls" in open("tools/apply-branding-first-login.sh", encoding="utf-8").read()
           assert "seth-os-savanna.mp4" in open("tools/install-video-wallpaper.sh", encoding="utf-8").read()
           assert "validate-wallpaper.py" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
