@@ -1,4 +1,8 @@
 [Plymouth Theme]
 Name=SETH-OS
-Description=SETH-OS minimal static boot theme
-ModuleName=details
+Description=SETH-OS official graphical boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/seth-os
+ScriptFile=/usr/share/plymouth/themes/seth-os/seth-os.script
