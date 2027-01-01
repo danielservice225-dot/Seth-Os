@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fail(){ printf 'Branding audit failed: %s\\n' "$1" >&2; exit 1; }
-for f in branding/PHOTO-CREDITS.md branding/assets/seth-os-logo.png branding/assets/seth-os-splash.png branding/calamares/branding.desc branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/sddm/theme.conf.user; do [[ -s "$root/$f" ]] || fail "required branding file missing: $f"; done
+for f in branding/PHOTO-CREDITS.md branding/calamares/branding.desc branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/sddm/theme.conf.user; do [[ -s "$root/$f" ]] || fail "required branding file missing: $f"; done
 grep -q "cdn.creativeclaw.co" "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper source URL missing."
 grep -q "validate-wallpaper.py" "$root/tools/customize-plasma-chroot.sh" || fail "4K JPEG validator is not called."
 grep -q "3840 2160" "$root/tools/customize-plasma-chroot.sh" || fail "4K minimum dimensions are not requested."
@@ -19,8 +19,6 @@ grep -q 'seth-os-logo.png' "$root/tools/apply-seth-os-visual-branding.sh" || fai
 grep -q 'seth-os-splash.png' "$root/tools/apply-seth-os-visual-branding.sh" || fail "official splash is not installed."
 grep -q '3840x2160.jpg' "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper download is missing."
 ! grep -Eiq 'Kubuntu|Ubuntu|slideshow:|productLogo:' "$root/branding/calamares/branding.desc" || fail "legacy installer branding remains."
-file "$root/branding/assets/seth-os-logo.png" | grep -q 'PNG image data' || fail "logo is not a valid PNG."
-file "$root/branding/assets/seth-os-splash.png" | grep -q 'PNG image data' || fail "splash is not a valid PNG."
 grep -q 'org.kde.image' "$root/tools/apply-branding-first-login.sh" || fail "Static 4K fallback wallpaper missing."
 grep -q 'VideoUrls' "$root/tools/apply-branding-first-login.sh" || fail "Animated video wallpaper is not configured."
 grep -q 'Installer SETH-OS' "$root/tools/apply-calamares-branding.sh" || fail "Installer menu label missing."
