@@ -23,7 +23,7 @@ grep -q '^productWelcome: seth-os-boot-splash.png$' "$root/branding/calamares/br
 grep -q 'seth-os-boot-splash.png' "$root/tools/apply-calamares-branding.sh"
 grep -q 'seth-os-splash.png' "$root/tools/apply-plymouth-branding.sh"
 grep -q '^ModuleName=script$' "$root/branding/plymouth/seth-os.plymouth"
-grep -q '^ScriptFile=seth-os.script$' "$root/branding/plymouth/seth-os.plymouth"
+grep -q '^ScriptFile=/usr/share/plymouth/themes/seth-os/seth-os.script$' "$root/branding/plymouth/seth-os.plymouth"
 grep -q '3840x2160.jpg' "$root/tools/customize-plasma-chroot.sh"
 grep -q 'validate-wallpaper.py' "$root/tools/customize-plasma-chroot.sh"
 grep -q '3840 2160' "$root/tools/customize-plasma-chroot.sh"
