@@ -55,13 +55,13 @@ jobs:
           bash tools/audit-branding.sh
           bash tools/check-sethia-config.sh
 
-      - name: Verify official branding PNG assets
+      - name: Verify official SVG logo and splash assets
         shell: bash
         run: |
           set -euo pipefail
-          for asset in branding/assets/seth-os-logo.png branding/assets/seth-os-splash.png; do
-            test -s "$asset" || { echo "::error file=$asset::Official SETH-OS PNG asset is not yet committed"; exit 1; }
-            file "$asset" | grep -q 'PNG image data'
+          for asset in branding/assets/seth-os-logo.svg branding/assets/seth-os-splash.png; do
+            test -s "$asset" || { echo "::error file=$asset::Official SETH-OS source asset is not yet committed"; exit 1; }
+            if [[ "$asset" == *.svg ]]; then file "$asset" | grep -qi 'SVG Scalable Vector Graphics image'; else file "$asset" | grep -q 'PNG image data'; fi
           done
 
       - name: Verify bootstrap dry-run
@@ -90,10 +90,10 @@ jobs:
           assert "install-video-wallpaper.sh" in customize
           assert "apply-seth-os-visual-branding.sh" in customize\n          assert customize.index("apply-seth-os-visual-branding.sh") < customize.index("apply-calamares-branding.sh") < customize.index("apply-plymouth-branding.sh")
           from pathlib import Path
-          assets = (Path("branding/assets/seth-os-logo.png"), Path("branding/assets/seth-os-splash.png"))
+          assets = (Path("branding/assets/seth-os-logo.svg"), Path("branding/assets/seth-os-splash.png"))
           for asset in assets:
               assert asset.is_file() and asset.stat().st_size > 0, f"Missing required branding asset: {asset}"
-          assert "PNG" in __import__("subprocess").check_output(["file", str(assets[0])], text=True)
+          assert "SVG" in __import__("subprocess").check_output(["file", str(assets[0])], text=True)
           assert "PNG" in __import__("subprocess").check_output(["file", str(assets[1])], text=True)\n          assert "seth-os-boot-splash.png" in open("tools/apply-calamares-branding.sh", encoding="utf-8").read()\n          assert "seth-os-background.png" in open("branding/sddm/theme.conf.user", encoding="utf-8").read()
           assert "VideoUrls" in open("tools/apply-branding-first-login.sh", encoding="utf-8").read()
           assert "seth-os-savanna.mp4" in open("tools/install-video-wallpaper.sh", encoding="utf-8").read()
