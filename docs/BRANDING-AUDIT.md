@@ -19,7 +19,7 @@ Branche : `work/virtualbox-dev-environment`
 
 ## Limites honnêtes
 
-- Le visuel photoréaliste 4K a été généré avec Creative Claw / Nano Banana 3. Le script de Cubic le télécharge depuis son URL permanente et vérifie réellement les dimensions JPEG avant de poursuivre.
+- La collection de quatre fonds 16:9 est générée avec Recraft V4.1. Le script de Cubic télécharge chaque source, la convertit en 3840×2160 JPEG et valide le fichier avant de poursuivre.
 - Le fond bleu nuit reste uniquement un repli si le fichier photo n’est pas présent; la construction normale exige l’image 4K.
 - Les contrôles CI vérifient les fichiers et scripts; ils ne prouvent pas le rendu de Calamares, Plymouth ou SDDM.
 - L’ISO doit être reconstruite depuis cette branche et testée dans une VM neuve. Les anciennes ISO ne contiennent pas ces corrections.
