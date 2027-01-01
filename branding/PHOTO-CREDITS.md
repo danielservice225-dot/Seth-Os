@@ -1,16 +1,20 @@
-# SETH-OS 4K wallpaper — provenance
+# SETH-OS — collection de fonds d’écran
 
-- Usage : fond d’écran du bureau, arrière-plan SDDM et image d’accueil Calamares.
-- Modèle : Google Nano Banana 3 via Creative Claw.
-- Génération : 31 décembre 2026.
-- Format demandé : 16:9, JPEG, résolution 4K.
-- Asset ID Creative Claw : `5aeafa88-2cce-4a31-a7d9-c0a3b5920d21`.
-- Job ID : `848f1b3a-73ed-4725-b7ce-bf5f2c2221d0`.
-- URL permanente : https://cdn.creativeclaw.co/u/f262e0ab/images/291ec8af-9660-4647-9590-3e57b1694a5e.jpg
+- Usage : fonds d’écran du bureau et image de secours SDDM.
+- Générateur : Recraft V4.1.
+- Collection : quatre créations 16:9, palette charbon, blanc, orange et vert inspirée de l’identité SETH-OS.
+- Fichiers installés : `seth-os-1.jpg` à `seth-os-4.jpg`.
+- Résolution installée : 3840×2160 (conversion et validation pendant la personnalisation Cubic).
 
-Le script `tools/customize-plasma-chroot.sh` télécharge cette image pendant la construction de l’ISO et vérifie le marqueur JPEG ainsi que les dimensions réelles. Il interrompt la personnalisation si l’image n’est pas disponible ou si sa résolution est inférieure à 3840×2160.
+Sources Recraft :
+- https://img.recraft.ai/c0-wIBgSGrUDr3qQchVQO3GBsVi-DN5zc3uSSDgUFD4/raw:1/plain/abs://prod/images/408b5448-16e6-41b3-b535-36eea9dadb71
+- https://img.recraft.ai/Kuy9BWAxeJ9lUmBzKwyD3xCCm-4i7JKuKe5CJ2_IumM/raw:1/plain/abs://prod/images/d03f90c8-39d8-46df-9e1f-7e5b71f37203
+- https://img.recraft.ai/gHPbFA49Y3iNAPmYE0A1lmThfwe0OnCXWRDCyQjSsOY/raw:1/plain/abs://prod/images/5af70893-8de9-4a72-9c7f-f822cf169971
+- https://img.recraft.ai/YipGt4U4serKamDpkaD18jKlT3ojKai3t5dd9ybuRc8/raw:1/plain/abs://prod/images/e399ba98-2bb4-47c9-b9ae-23d2bdef53c5
 
-Cette ressource est une image photoréaliste générée par IA, pas une photographie documentaire.
+Le script `tools/customize-plasma-chroot.sh` télécharge les quatre créations, les convertit en JPEG 3840×2160 avec FFmpeg et vérifie chacune avant de poursuivre. Le premier fond sert de repli statique pour SDDM et en cas d’échec du fond animé.
+
+Ces visuels sont des créations générées par IA, pas des photographies documentaires.
 
 ## Vidéo de fond d’écran animé
 
