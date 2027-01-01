@@ -3,7 +3,7 @@ set -Eeuo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fail(){ printf 'Branding audit failed: %s\\n' "$1" >&2; exit 1; }
 for f in branding/PHOTO-CREDITS.md branding/calamares/branding.desc branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/sddm/theme.conf.user; do [[ -s "$root/$f" ]] || fail "required branding file missing: $f"; done
-grep -q "cdn.creativeclaw.co" "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper source URL missing."
+grep -q "img.recraft.ai" "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper source URL missing."
 grep -q "validate-wallpaper.py" "$root/tools/customize-plasma-chroot.sh" || fail "4K JPEG validator is not called."
 grep -q "3840 2160" "$root/tools/customize-plasma-chroot.sh" || fail "4K minimum dimensions are not requested."
 python3 -m py_compile "$root/tools/validate-wallpaper.py"
