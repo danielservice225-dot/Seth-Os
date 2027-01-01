@@ -28,7 +28,7 @@ Branche : `work/virtualbox-dev-environment`
 
 1. Contrôler GRUB, le menu live, Calamares, SDDM, le bureau et les applications.
 2. Rechercher Kubuntu/Ubuntu dans les fichiers UI installés; conserver uniquement les identifiants et dépendances techniques nécessaires.
-3. Vérifier que la photo 4K est bien présente sur le bureau, SDDM et Calamares, et qu’aucun fond SVG illustré, jeu d’icônes fait maison ou diaporama n’est installé.
+3. Vérifier que les quatre fonds Recraft sont présents, que le premier est utilisé en repli SDDM et qu’aucun fond Kubuntu par défaut n’est sélectionné.
 4. Exécuter les contrôles shell et CI.
 5. Vérifier visuellement le démarrage live, l’installateur, le premier démarrage installé et la connexion.
 6. Distinguer les contrôles automatiques des essais réellement exécutés dans VirtualBox.
