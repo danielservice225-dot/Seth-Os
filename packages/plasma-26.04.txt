@@ -10,11 +10,13 @@ ffmpeg
 file
 git
 gparted
+knighttime-dev
 libkf6i18n-dev
 libplasma-dev
-knighttime-dev
+librsvg2-bin
 p7zip-full
 papirus-icon-theme
+plymouth
 plymouth-themes
 qml6-module-qt5compat-graphicaleffects
 qml6-module-qtmultimedia
