@@ -77,7 +77,15 @@ jobs:
           assert "Name=SETH-OS" in plymouth
           assert "ModuleName=details" in plymouth
           assert "3840x2160.jpg" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
-          assert "install-video-wallpaper.sh" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()\n          assert "apply-seth-os-visual-branding.sh" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
+          customize = open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
+          assert "install-video-wallpaper.sh" in customize
+          assert "apply-seth-os-visual-branding.sh" in customize
+          from pathlib import Path
+          assets = (Path("branding/assets/seth-os-logo.png"), Path("branding/assets/seth-os-splash.png"))
+          for asset in assets:
+              assert asset.is_file() and asset.stat().st_size > 0, f"Missing required branding asset: {asset}"
+          assert "PNG" in __import__("subprocess").check_output(["file", str(assets[0])], text=True)
+          assert "PNG" in __import__("subprocess").check_output(["file", str(assets[1])], text=True)
           assert "VideoUrls" in open("tools/apply-branding-first-login.sh", encoding="utf-8").read()
           assert "seth-os-savanna.mp4" in open("tools/install-video-wallpaper.sh", encoding="utf-8").read()
           assert "validate-wallpaper.py" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
