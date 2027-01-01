@@ -31,7 +31,7 @@ jobs:
             branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh packages/README.md packages/plasma-26.04.txt
             iso/README.md iso/RELEASE-CHECKLIST.md
             tools/bootstrap-dev.sh tools/check-bootstrap.sh tools/install-cubic-builder.sh
-            tools/customize-plasma-chroot.sh tools/install-video-wallpaper.sh tools/check-plasma-config.sh
+            tools/customize-plasma-chroot.sh tools/install-video-wallpaper.sh tools/apply-seth-os-visual-branding.sh tools/check-plasma-config.sh
             tools/apply-branding-first-login.sh tools/verify-iso.sh
           )
           for file in "${required_files[@]}"; do
@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
           bash -n tools/audit-branding.sh tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh
-          bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/install-video-wallpaper.sh tools/verify-iso.sh
+          bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/install-video-wallpaper.sh tools/apply-seth-os-visual-branding.sh tools/verify-iso.sh
           bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
           bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
           python3 -m py_compile ai/sethia-chat.py gui/sethia-desktop.py tools/validate-wallpaper.py
@@ -71,13 +71,13 @@ jobs:
           assert "[General]" in colors
           calamares = open("branding/calamares/branding.desc", encoding="utf-8").read()
           assert "productName: SETH-OS" in calamares
-          assert "productWelcome: seth-os-wallpaper-4k.jpg" in calamares
+          assert "productWelcome: seth-os-boot-splash.png" in calamares
           assert "slideshow:" not in calamares
           plymouth = open("branding/plymouth/seth-os.plymouth", encoding="utf-8").read()
           assert "Name=SETH-OS" in plymouth
           assert "ModuleName=details" in plymouth
           assert "3840x2160.jpg" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
-          assert "install-video-wallpaper.sh" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
+          assert "install-video-wallpaper.sh" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()\n          assert "apply-seth-os-visual-branding.sh" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
           assert "VideoUrls" in open("tools/apply-branding-first-login.sh", encoding="utf-8").read()
           assert "seth-os-savanna.mp4" in open("tools/install-video-wallpaper.sh", encoding="utf-8").read()
           assert "validate-wallpaper.py" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
