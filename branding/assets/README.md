@@ -1,15 +1,17 @@
 # Assets visuels SETH-OS
 
-Le script de personnalisation consomme les deux fichiers suivants :
+Les fichiers attendus dans ce dossier sont :
 
-- `seth-os-logo.png` : logo officiel seul, idéalement PNG transparent.
-- `seth-os-splash.png` : image de démarrage SETH-OS en 16:9 (1920×1080 ou 3840×2160).
+- `seth-os-logo.svg` : **logo officiel fourni par l'utilisateur**, source vectorielle à conserver sans modification.
+- `seth-os-splash.png` : écran de démarrage officiel SETH-OS.
 
-Placez ces fichiers dans ce dossier avant de lancer `tools/customize-plasma-chroot.sh`.
+Le script `tools/apply-seth-os-visual-branding.sh` exporte le SVG en PNG haute résolution à l'aide de `rsvg-convert` pour les composants qui exigent une image bitmap. Le SVG reste la source de vérité ; ne pas le remplacer par un recadrage d'un autre visuel.
 
-## Sources de référence déjà fournies
+Placez ces deux fichiers dans ce dossier avant de lancer `tools/customize-plasma-chroot.sh`.
 
-- `SethOS, l’OS futuriste des développeurs.png` : visuel d’identité complet avec emblème et nom SethOS.
-- `Écran de démarrage futuriste SethOS.png` : écran de démarrage officiel avec emblème, nom SethOS et barre de progression.
+## Règles impératives
 
-Ne remplacez pas ces visuels par un logo inventé. Le fichier `seth-os-logo.png` doit être un export/cadrage fidèle de l’emblème officiel, sans déformation. Le fichier `seth-os-splash.png` peut reprendre le second visuel officiel.
+- Ne pas redessiner, recolorer, rogner, étirer ou reconstruire le logo.
+- Ne pas utiliser le logo recadré depuis l'ancien écran de démarrage.
+- Garder les proportions originales du SVG.
+- Le splash reste un fichier distinct du logo.
