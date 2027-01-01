@@ -10,7 +10,11 @@
 ## VirtualBox live-session test
 - [ ] Boots in a fresh UEFI/BIOS VirtualBox VM.
 - [ ] KDE Plasma desktop loads without a critical error.
-- [ ] SETH-OS welcome page is present.\n- [ ] Official SETH-OS logo and boot-splash PNG assets are present in branding/assets before Cubic customization.\n- [ ] GRUB, Plymouth, SDDM and Calamares show SETH-OS artwork, not Kubuntu artwork.
+- [ ] SETH-OS welcome page is present.
+- [ ] Official SETH-OS logo PNG is present at `branding/assets/seth-os-logo.png`.
+- [ ] Official SETH-OS boot-splash PNG is present at `branding/assets/seth-os-splash.png`.
+- [ ] Both PNG files pass `file` validation and are copied into the Cubic chroot.
+- [ ] GRUB, Plymouth, SDDM and Calamares show SETH-OS artwork, not Kubuntu artwork.
 - [ ] No illustrated SVG wallpaper or slideshow is installed.
 - [ ] The SETH-OS 4K still wallpaper is downloaded and validated at 3840×2160 or higher.
 - [ ] The SETH-OS savanna MP4 is downloaded, decoded by FFmpeg and configured as the looping Plasma video wallpaper.
