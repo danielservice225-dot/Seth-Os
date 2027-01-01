@@ -4,21 +4,28 @@ fail(){ printf 'SETH-OS visual branding: %s\n' "$1" >&2; exit 1; }
 [[ "$EUID" -eq 0 ]] || fail "run as root in the Cubic chroot."
 ROOT="${SETHOS_SOURCE_DIR:-/tmp/seth-os}"
 ASSETS="$ROOT/branding/assets"
-LOGO="$ASSETS/seth-os-logo.png"
+LOGO_SOURCE="$ASSETS/seth-os-logo.svg"
 SPLASH="$ASSETS/seth-os-splash.png"
-[[ -s "$LOGO" ]] || fail "missing the supplied SETH-OS logo: branding/assets/seth-os-logo.png"
-[[ -s "$SPLASH" ]] || fail "missing the supplied SETH-OS boot image: branding/assets/seth-os-splash.png"
+[[ -s "$LOGO_SOURCE" ]] || fail "missing the user's official vector logo: branding/assets/seth-os-logo.svg"
+[[ -s "$SPLASH" ]] || fail "missing the official SETH-OS boot image: branding/assets/seth-os-splash.png"
 command -v file >/dev/null 2>&1 || fail "file utility is required."
-file "$LOGO" | grep -q "PNG image data" || fail "logo must be a valid PNG image."
+command -v rsvg-convert >/dev/null 2>&1 || fail "librsvg2-bin (rsvg-convert) is required."
+file "$LOGO_SOURCE" | grep -qi 'SVG Scalable Vector Graphics image' || fail "official logo source is not a valid SVG."
 file "$SPLASH" | grep -q "PNG image data" || fail "boot image must be a valid PNG image."
 
-# Central, immutable copies used by every visible boot/login surface.
+# Render a high-resolution PNG from the exact SVG source; never crop or redraw it.
+tmp_logo="$(mktemp --suffix=.png)"
+trap 'rm -f "$tmp_logo"' EXIT
+rsvg-convert --width 2048 --height 2048 --keep-aspect-ratio --output "$tmp_logo" "$LOGO_SOURCE"
+file "$tmp_logo" | grep -q "PNG image data" || fail "SVG-to-PNG export failed."
+[[ -s "$tmp_logo" ]] || fail "rendered logo is empty."
+
 install -d -m 0755 /usr/share/seth-os/branding
-install -m 0644 "$LOGO" /usr/share/seth-os/branding/logo.png
+install -m 0644 "$LOGO_SOURCE" /usr/share/seth-os/branding/logo.svg
+install -m 0644 "$tmp_logo" /usr/share/seth-os/branding/logo.png
 install -m 0644 "$SPLASH" /usr/share/seth-os/branding/boot-splash.png
 
-# Replace the Kubuntu GRUB artwork without changing boot entries, kernel args,
-# Secure Boot handling, or the Ubuntu package identity.
+# Keep the supplied splash for GRUB and Plymouth; do not substitute the logo.
 install -d -m 0755 /boot/grub
 install -m 0644 "$SPLASH" /boot/grub/seth-os-background.png
 if [[ -f /etc/default/grub ]]; then
@@ -30,11 +37,11 @@ if [[ -f /etc/default/grub ]]; then
   if command -v update-grub >/dev/null 2>&1; then update-grub; fi
 fi
 
-# Replace the visible SDDM Breeze logo/background; retain the native Breeze theme.
+# Retain native Breeze SDDM while using the exact SVG as the logo source.
 SDDM="/usr/share/sddm/themes/breeze"
 if [[ -d "$SDDM" ]]; then
   install -m 0644 "$SPLASH" "$SDDM/seth-os-background.png"
-  install -m 0644 "$LOGO" "$SDDM/seth-os-logo.png"
+  install -m 0644 "$tmp_logo" "$SDDM/seth-os-logo.png"
   if [[ -f "$SDDM/theme.conf.user" ]]; then
     sed -i -E 's|^background=.*|background=seth-os-background.png|' "$SDDM/theme.conf.user"
     if grep -q '^logo=' "$SDDM/theme.conf.user"; then
@@ -45,13 +52,9 @@ if [[ -d "$SDDM" ]]; then
   fi
 fi
 
-# Install the same logo for Calamares if its branding directory exists.
 for dir in /usr/share/calamares/branding/seth-os /usr/share/calamares/branding/default; do
   [[ -d "$dir" ]] || continue
-  install -m 0644 "$LOGO" "$dir/logo.png"
+  install -m 0644 "$tmp_logo" "$dir/logo.png"
   install -m 0644 "$SPLASH" "$dir/seth-os-boot-splash.png"
 done
-
-# Remove only known Kubuntu-branded wallpaper choices from the active SETH-OS
-# profile. Do not delete vendor assets or packages required by KDE/updates.
-printf 'SETH-OS supplied logo and splash artwork installed. GRUB, SDDM and Calamares artwork updated where configured.\n'
+printf 'Official SETH-OS SVG logo rendered faithfully; separate splash installed.\n'
