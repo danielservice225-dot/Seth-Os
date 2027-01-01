@@ -11,7 +11,7 @@ Un script unique `tools/apply-seth-os-visual-branding.sh` installe le logo et l'
 - `branding/assets/seth-os-logo.png`
 - `branding/assets/seth-os-splash.png`
 
-Les deux images d'origine existent dans les fichiers précédemment fournis, mais elles ne sont pas encore intégrées au dépôt sous ces noms. Le script refuse volontairement de fabriquer un logo de remplacement et arrête la personnalisation si ces assets sont absents. Le fond d'écran de bureau reste la collection de quatre images Recraft déjà déclarée dans le script principal.
+Les deux images d'origine ont été retrouvées et inspectées dans les fichiers fournis : le visuel officiel SETH-OS et l'écran de démarrage SETH-OS. Elles doivent être ajoutées au dépôt sous les noms exacts ci-dessus. Le script refuse volontairement de fabriquer un logo de remplacement et arrête la personnalisation si ces assets sont absents. Le fond d'écran de bureau reste la collection de quatre images Recraft déjà déclarée dans le script principal.
 
 ## Corrections de cette passe
 
@@ -31,6 +31,7 @@ Les deux images d'origine existent dans les fichiers précédemment fournis, mai
 
 - La collection de quatre fonds 16:9 est générée avec Recraft V4.1. Le script de Cubic télécharge chaque source, la convertit en 3840×2160 JPEG et valide le fichier avant de poursuivre.
 - Le premier fond Recraft est le repli statique pour SDDM et en cas d’échec du fond animé; la construction exige les quatre fichiers 4K.
+- Le workflow a été corrigé : l'assertion Python mal formée est séparée en lignes valides et le contrôle exige désormais les deux PNG, non vides et reconnus comme PNG. Aucun run GitHub Actions n'est encore remonté pour le dernier commit; le succès CI n'est donc pas confirmé.
 - Les contrôles CI vérifient les fichiers et scripts; ils ne prouvent pas le rendu de Calamares, Plymouth ou SDDM.
 - L’ISO doit être reconstruite depuis cette branche et testée dans une VM neuve. Les anciennes ISO ne contiennent pas ces corrections.
 
@@ -47,6 +48,6 @@ Les deux images d'origine existent dans les fichiers précédemment fournis, mai
 ## État réel au 2 janvier 2027
 
 - Le script de remplacement des visuels est présent dans la branche de travail et est appelé par le script Cubic principal.
-- Les deux fichiers PNG officiels sont requis mais **pas encore ajoutés au dépôt**. Il faut les placer dans `branding/assets/` sous les noms exacts indiqués dans `branding/assets/README.md`.
+- Les deux PNG sources ont été retrouvés et leur contenu visuel vérifié. Leur intégration binaire dans `branding/assets/` reste à finaliser : ils ne sont pas encore présents dans GitHub.
 - Les quatre fonds Recraft sont déjà définis dans le script de personnalisation, mais leur téléchargement et leur rendu ne sont pas encore vérifiés dans une ISO reconstruite.
 - Aucun test visuel de démarrage VirtualBox n'a été exécuté par cette modification.
