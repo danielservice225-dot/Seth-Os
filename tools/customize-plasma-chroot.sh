@@ -10,11 +10,8 @@ dpkg-query -W -f='${Status}' plasma-desktop 2>/dev/null | grep -q "install ok in
 
 ROOT_DIR="${SETHOS_SOURCE_DIR:-/tmp/seth-os}"
 MANIFEST="$ROOT_DIR/packages/plasma-26.04.txt"
-WELCOME="$ROOT_DIR/branding/welcome.html"
-GUI="$ROOT_DIR/gui/sethia-desktop.py"
-LAUNCHER="$ROOT_DIR/tools/launch-sethia-desktop.sh"
 FIRST_LOGIN="$ROOT_DIR/tools/apply-branding-first-login.sh"
-[[ -s "$MANIFEST" && -s "$WELCOME" && -s "$GUI" && -s "$LAUNCHER" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/docs/SETHIA.md" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/PHOTO-CREDITS.md" && -s "$ROOT_DIR/tools/validate-wallpaper.py" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/branding/plymouth/seth-os.plymouth" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" && -s "$ROOT_DIR/tools/install-video-wallpaper.sh" && -s "$ROOT_DIR/tools/apply-seth-os-visual-branding.sh" && -s "$ROOT_DIR/branding/assets/seth-os-logo.svg" && -s "$ROOT_DIR/branding/assets/seth-os-splash.webp" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
+[[ -s "$MANIFEST" && -s "$FIRST_LOGIN" && -s "$ROOT_DIR/branding/konsole/SETH-OS-Glass.colors" && -s "$ROOT_DIR/branding/konsole/SETH-OS.profile" && -s "$ROOT_DIR/tools/apply-konsole-branding.sh" && -s "$ROOT_DIR/tools/apply-panel-layout.sh" && -s "$ROOT_DIR/tools/brand-session-and-system-identity.sh" && -s "$ROOT_DIR/tools/apply-window-appearance.sh" && -s "$ROOT_DIR/branding/SETH-OS.colors" && -s "$ROOT_DIR/branding/PHOTO-CREDITS.md" && -s "$ROOT_DIR/tools/validate-wallpaper.py" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" && -s "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" && -s "$ROOT_DIR/branding/sddm/theme.conf.user" && -s "$ROOT_DIR/branding/calamares/branding.desc" && -s "$ROOT_DIR/branding/plymouth/seth-os.plymouth" && -s "$ROOT_DIR/tools/apply-calamares-branding.sh" && -s "$ROOT_DIR/tools/apply-plymouth-branding.sh" && -s "$ROOT_DIR/tools/install-video-wallpaper.sh" && -s "$ROOT_DIR/tools/apply-seth-os-visual-branding.sh" && -s "$ROOT_DIR/branding/assets/seth-os-logo.svg" && -s "$ROOT_DIR/branding/assets/seth-os-splash.webp" ]] || fail "Project files missing. Clone the SETH-OS branch into /tmp/seth-os first."
 mapfile -t packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$MANIFEST")
 (("${#packages[@]}" > 0)) || fail "Package manifest is empty."
 
@@ -90,11 +87,7 @@ install -m 0644 "$ROOT_DIR/branding/SETH-OS.colors" /usr/share/color-schemes/SET
 install -d -m 0755 /usr/share/plasma/layout-templates/seth-os-dock/contents
 install -m 0644 "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/metadata.json" /usr/share/plasma/layout-templates/seth-os-dock/metadata.json
 install -m 0644 "$ROOT_DIR/branding/plasma-layout-template/seth-os-dock/contents/layout.js" /usr/share/plasma/layout-templates/seth-os-dock/contents/layout.js
-install -m 0644 "$WELCOME" /usr/share/seth-os/welcome.html
-install -m 0644 "$GUI" /usr/share/seth-os/sethia-desktop.py
-install -m 0755 "$LAUNCHER" /usr/share/seth-os/launch-sethia-desktop.sh
 install -m 0755 "$FIRST_LOGIN" /usr/libexec/seth-os-first-login
-install -m 0644 "$ROOT_DIR/docs/SETHIA.md" /usr/share/doc/seth-os/SETHIA.md
 cat > /etc/xdg/autostart/seth-os-first-login.desktop <<'AUTOSTART'
 [Desktop Entry]
 Type=Application
@@ -116,18 +109,7 @@ Icon=help-about
 Terminal=false
 Categories=System;Documentation;
 DESKTOP
-cat > /usr/share/applications/sethia.desktop <<'DESKTOP'
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=SETHIA
-Comment=Assistant local de SETH-OS
-Exec=/usr/share/seth-os/launch-sethia-desktop.sh
-Icon=utilities-terminal
-Terminal=false
-Categories=Utility;Chat;
-DESKTOP
-chmod 0644 /usr/share/applications/seth-os-welcome.desktop /usr/share/applications/sethia.desktop /etc/xdg/autostart/seth-os-first-login.desktop
+chmod 0644 /etc/xdg/autostart/seth-os-first-login.desktop
 install -d -m 0755 /etc/skel/Desktop /etc/skel/.config /etc/skel/.local/share/konsole
 printf "[Plugins]\\nblurEnabled=true\\n\\n[Effect-blur]\\nBlurStrength=8\\nNoiseStrength=2\\n" > /etc/skel/.config/kwinrc
 install -m 0644 "$ROOT_DIR/branding/konsole/SETH-OS.profile" /etc/skel/.local/share/konsole/SETH-OS.profile
@@ -138,7 +120,7 @@ cat > /etc/skel/README-SETH-OS.txt <<'INFO'
 SETH-OS Plasma — édition prototype
 Bienvenue. Installez les mises à jour de sécurité régulièrement.
 Cette image est un prototype : sauvegardez vos données et signalez les problèmes.
-SETHIA est facultative. Le modèle IA et son moteur ne sont pas inclus dans l'ISO.
+Les fonctionnalités d'intelligence artificielle sont réservées à une version ultérieure.
 Le fond d’écran photoréaliste SETH-OS 4K est appliqué automatiquement à la première ouverture de session KDE.
 INFO
 
@@ -154,12 +136,12 @@ if [[ -f /etc/lsb-release ]]; then
          -e 's/^DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION="SETH-OS 1.0"/' \
          /etc/lsb-release
 fi
-printf 'SETH-OS 1.0\\n\\l\\n' > /etc/issue
-printf 'SETH-OS 1.0\\n' > /etc/issue.net
+printf 'SETH-OS 1.0\n\l\n' > /etc/issue
+printf 'SETH-OS 1.0\n' > /etc/issue.net
 
 /usr/libexec/seth-os-brand-session
 
-printf '\\nSETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved. Visible desktop-session labels use SETH-OS.\\n'
-printf 'SETH-OS downloads and validates a 4K photorealistic wallpaper; no illustrated wallpaper or slideshow is installed.\\n'
-printf 'The generated savanna video is installed and configured as the looping KDE desktop wallpaper; audio is muted by default.\\n'
-printf 'The 4K still image remains available as a fallback and for SDDM/Calamares. SETHIA remains optional.\\n'
+printf 'SETH-OS Plasma customization complete. KDE Plasma, Ubuntu package identity, drivers and security repositories were preserved. Visible desktop-session labels use SETH-OS.\n'
+printf 'SETH-OS downloads and validates a 4K photorealistic wallpaper; no illustrated wallpaper or slideshow is installed.\n'
+printf 'The generated savanna video is installed and configured as the looping KDE desktop wallpaper; audio is muted by default.\n'
+printf 'The 4K still image remains available as a fallback and for SDDM/Calamares.\n'
