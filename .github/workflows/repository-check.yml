@@ -61,7 +61,7 @@ jobs:
           set -euo pipefail
           for asset in branding/assets/seth-os-logo.svg branding/assets/seth-os-splash.webp; do
             test -s "$asset" || { echo "::error file=$asset::Official SETH-OS source asset is not yet committed"; exit 1; }
-            if [[ "$asset" == *.svg ]]; then file "$asset" | grep -qi 'SVG Scalable Vector Graphics image'; else file "$asset" | grep -qi 'Web/P image data'; fi
+            if [[ "$asset" == *.svg ]]; then file "$asset" | grep -qi 'SVG Scalable Vector Graphics image'; else file "$asset" | grep -qi 'Web/P image'; fi
           done
 
       - name: Verify bootstrap dry-run
