@@ -11,7 +11,7 @@ SPLASH_SOURCE="$ASSETS/seth-os-splash.webp"
 command -v file >/dev/null 2>&1 || fail "file utility is required."
 command -v rsvg-convert >/dev/null 2>&1 || fail "librsvg2-bin (rsvg-convert) is required."
 file "$LOGO_SOURCE" | grep -qi 'SVG Scalable Vector Graphics image' || fail "official logo source is not a valid SVG."
-file "$SPLASH_SOURCE" | grep -qi "Web/P image data" || fail "boot image must be a valid WebP image."
+file "$SPLASH_SOURCE" | grep -qi "Web/P image" || fail "boot image must be a valid WebP image."
 
 # Render a high-resolution PNG from the exact SVG source; never crop or redraw it.
 tmp_logo="$(mktemp --suffix=.png)"
