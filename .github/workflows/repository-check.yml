@@ -2,7 +2,6 @@ name: Repository checks
 
 on:
   push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -12,7 +11,7 @@ permissions:
 
 jobs:
   scaffold:
-    name: Validate distribution project scaffold
+    name: Validate SETH-OS and SETHIA source
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -23,20 +22,106 @@ jobs:
         run: |
           set -euo pipefail
           required_files=(
-            README.md
-            docs/ARCHITECTURE.md
-            docs/FEASIBILITY.md
-            docs/ROADMAP.md
-            docs/DEVELOPMENT.md
-            docs/BUILD-ISO.md
-            branding/README.md
-            packages/README.md
-            iso/README.md
+            README.md docs/SETHIA.md ai/README.md ai/sethia-chat.py ai/models.json
+            gui/sethia-desktop.py tools/launch-sethia-desktop.sh tools/install-sethia-runtime.sh
+            tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
+            docs/ARCHITECTURE.md docs/FEASIBILITY.md docs/ROADMAP.md docs/DEVELOPMENT.md docs/BUILD-ISO.md
+            branding/README.md branding/PHOTO-CREDITS.md docs/BRANDING-AUDIT.md branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/assets/README.md tools/audit-branding.sh tools/validate-wallpaper.py tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh branding/SETH-OS.colors branding/konsole/SETH-OS-Glass.colors branding/konsole/SETH-OS.profile tools/apply-konsole-branding.sh
+            branding/plasma-layout-template/seth-os-dock/metadata.json branding/plasma-layout-template/seth-os-dock/contents/layout.js
+            branding/welcome.html branding/calamares/branding.desc tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh packages/README.md packages/plasma-26.04.txt
+            iso/README.md iso/RELEASE-CHECKLIST.md
+            tools/bootstrap-dev.sh tools/check-bootstrap.sh tools/install-cubic-builder.sh
+            tools/customize-plasma-chroot.sh tools/install-video-wallpaper.sh tools/apply-seth-os-visual-branding.sh tools/check-plasma-config.sh
+            tools/apply-branding-first-login.sh tools/verify-iso.sh
           )
           for file in "${required_files[@]}"; do
-            test -s "$file" || {
-              echo "::error file=$file::Missing or empty required file"
-              exit 1
-            }
+            test -s "$file" || { echo "::error file=$file::Missing or empty required file"; exit 1; }
             echo "OK: $file"
           done
+
+      - name: Check shell and Python syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n tools/bootstrap-dev.sh tools/check-bootstrap.sh
+          bash -n tools/audit-branding.sh tools/apply-calamares-branding.sh tools/apply-plymouth-branding.sh tools/install-cubic-builder.sh tools/customize-plasma-chroot.sh tools/inspect-live-branding.sh tools/apply-konsole-branding.sh tools/apply-panel-layout.sh tools/brand-session-and-system-identity.sh tools/apply-window-appearance.sh
+          bash -n tools/check-plasma-config.sh tools/apply-branding-first-login.sh tools/install-video-wallpaper.sh tools/apply-seth-os-visual-branding.sh tools/verify-iso.sh
+          bash -n tools/download-sethia-model.sh tools/check-sethia-config.sh tools/run-sethia-local.sh
+          bash -n tools/install-sethia-runtime.sh tools/launch-sethia-desktop.sh
+          python3 -m py_compile ai/sethia-chat.py gui/sethia-desktop.py tools/validate-wallpaper.py
+          node --check branding/plasma-layout-template/seth-os-dock/contents/layout.js
+          bash tools/check-bootstrap.sh
+          bash tools/check-plasma-config.sh
+          bash tools/audit-branding.sh
+          bash tools/check-sethia-config.sh
+
+      - name: Verify official SVG logo and splash assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for asset in branding/assets/seth-os-logo.svg branding/assets/seth-os-splash.webp; do
+            test -s "$asset" || { echo "::error file=$asset::Official SETH-OS source asset is not yet committed"; exit 1; }
+            if [[ "$asset" == *.svg ]]; then file "$asset" | grep -qi 'SVG Scalable Vector Graphics image'; else file "$asset" | grep -qi 'Web/P image'; fi
+          done
+
+      - name: Verify bootstrap dry-run
+        shell: bash
+        run: bash tools/bootstrap-dev.sh --dry-run
+
+      - name: Validate native SETH-OS branding metadata
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          layout = json.load(open("branding/plasma-layout-template/seth-os-dock/metadata.json", encoding="utf-8"))
+          assert layout["KPackageStructure"] == "Plasma/LayoutTemplate"
+          assert layout["X-Plasma-ContainmentCategories"] == "panel"
+
+          colors = Path("branding/SETH-OS.colors").read_text(encoding="utf-8")
+          assert "[General]" in colors
+
+          calamares = Path("branding/calamares/branding.desc").read_text(encoding="utf-8")
+          assert "productName: SETH-OS" in calamares
+          assert "productWelcome: seth-os-boot-splash.png" in calamares
+          assert "slideshow:" not in calamares
+
+          plymouth = Path("branding/plymouth/seth-os.plymouth").read_text(encoding="utf-8")
+          assert "Name=SETH-OS" in plymouth
+          assert "ModuleName=script" in plymouth
+          assert "ScriptFile=/usr/share/plymouth/themes/seth-os/seth-os.script" in plymouth
+
+          plymouth_script = Path("branding/plymouth/seth-os.script").read_text(encoding="utf-8")
+          assert 'Image("seth-os-splash.png")' in plymouth_script
+
+          customize = Path("tools/customize-plasma-chroot.sh").read_text(encoding="utf-8")
+          assert "3840x2160.jpg" in customize
+          assert "install-video-wallpaper.sh" in customize
+          assert "apply-seth-os-visual-branding.sh" in customize
+          assert customize.index("apply-seth-os-visual-branding.sh") < customize.index("apply-calamares-branding.sh") < customize.index("apply-plymouth-branding.sh")
+
+          assets = (
+              Path("branding/assets/seth-os-logo.svg"),
+              Path("branding/assets/seth-os-splash.webp"),
+          )
+          for asset in assets:
+              assert asset.is_file() and asset.stat().st_size > 0, f"Missing required branding asset: {asset}"
+
+          assert "SVG Scalable Vector Graphics image" in subprocess.check_output(["file", str(assets[0])], text=True)
+          assert "Web/P" in subprocess.check_output(["file", str(assets[1])], text=True)
+          assert "seth-os-boot-splash.png" in Path("tools/apply-calamares-branding.sh").read_text(encoding="utf-8")
+          assert "seth-os-background.png" in Path("branding/sddm/theme.conf.user").read_text(encoding="utf-8")
+          assert "VideoUrls" in Path("tools/apply-branding-first-login.sh").read_text(encoding="utf-8")
+          assert "seth-os-savanna.mp4" in Path("tools/install-video-wallpaper.sh").read_text(encoding="utf-8")
+          assert "validate-wallpaper.py" in customize
+          print("SETH-OS branding metadata is valid; desktop uses native Breeze/Papirus components.")
+          PY
+
+      - name: Check package manifest for duplicates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(grep -vE '^[[:space:]]*(#|$)' packages/plasma-26.04.txt | sort | uniq -d)"
+          echo "Package manifest contains no duplicate entries."

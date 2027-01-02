@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "seth-os-dock",
+    "Name": "SETH-OS Glass Dock",
+    "Description": "Centered bottom dock using the SETH-OS glass Plasma style",
+    "Version": "1.0",
+    "License": "CC0-1.0",
+    "Authors": [
+      { "Name": "SETH-OS Project" }
+    ]
+  },
+  "KPackageStructure": "Plasma/LayoutTemplate",
+  "X-KDE-PluginInfo-Name": "seth-os-dock",
+  "X-Plasma-ContainmentCategories": "panel",
+  "X-Plasma-Shell": "org.kde.plasma.desktop"
+}

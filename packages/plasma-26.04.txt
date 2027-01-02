@@ -1,0 +1,27 @@
+# SETH-OS Plasma — paquets additionnels pour la base Ubuntu 26.04 LTS amd64
+# KDE Plasma est fourni par l'image source; ces paquets sont uniquement additifs.
+# Papirus Dark est un thème d'icônes amont maintenu; aucun jeu d'icônes dessiné n'est fourni.
+build-essential
+ca-certificates
+cmake
+curl
+extra-cmake-modules
+ffmpeg
+file
+git
+gparted
+knighttime-dev
+libkf6i18n-dev
+libkf6kcmutils-dev
+libplasma-dev
+librsvg2-bin
+7zip
+papirus-icon-theme
+plymouth
+plymouth-themes
+qml6-module-qt5compat-graphicaleffects
+qml6-module-qtmultimedia
+qt6-multimedia-dev
+python3-pyside6.qtwidgets
+timeshift
+zenity

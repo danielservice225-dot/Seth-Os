@@ -7,26 +7,29 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [x] Choose a customized distribution instead of a from-scratch kernel
 - [x] Define worldwide general users as the audience, with African needs considered
 - [x] Choose a maintained Ubuntu LTS family as the intended base
-- [x] Prioritize a lightweight Lite edition and defer the Standard edition
+- [x] Choose KDE Plasma as the first desktop environment
 - [x] Define hybrid AI as a future optional feature
-- [ ] Pin exact base release after support and tool compatibility checks
+- [x] Pin the first prototype to Kubuntu 26.04 LTS amd64 and select a Cubic build path
 
 ## D1 — Development environment
 
-- [ ] Confirm the exact supported 64-bit base ISO and checksum
-- [ ] Install the development system in VirtualBox without modifying Windows
-- [ ] Verify networking, storage, display and snapshots
-- [ ] Install Git and the selected ISO builder using supported instructions
-- [ ] Record builder version, base ISO filename and checksum
+- [x] Add a reviewed, guarded development-VM bootstrap script and static safety checks
+- [ ] Install Kubuntu in VirtualBox without modifying Windows
+- [ ] Verify guest networking, storage, display and snapshots
+- [ ] Run the bootstrap inside the Kubuntu guest and record installed tool versions
+- [x] Select Cubic as the first builder and pin its setup to Kubuntu 26.04 amd64
+- [ ] Install Cubic and verify the guest environment in the user's VirtualBox VM
+- [ ] Record guest release, architecture, original ISO filename and checksum
 
-## D2 — First Lite prototype
+## D2 — First Plasma prototype
 
-- [ ] Configure XFCE using supported packages
-- [ ] Apply SETH-OS branding and French-first defaults
-- [ ] Define a modest package manifest
-- [ ] Keep security updates and recovery access intact
-- [ ] Build a first live ISO
-- [ ] Boot, install and update the ISO in a clean VM
+- [x] Define an initial additive package manifest for Kubuntu 26.04 LTS amd64
+- [x] Prepare the SETH-OS wallpaper and French welcome page
+- [x] Add a guarded Cubic chroot customization script
+- [ ] Build and inspect the first ISO
+- [ ] Verify the installed KDE Plasma desktop and SETH-OS branding in the live session and installed system
+- [ ] Confirm security updates and recovery access remain intact
+- [ ] Boot, install and update the ISO in a clean disposable VM
 
 ## D3 — Hardware and usability validation
 
@@ -44,14 +47,19 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [ ] Add offline documentation and properly licensed learning resources
 - [ ] Prototype local-network sharing with explicit consent
 
-## D5 — SETH AI
+## D5 — SETHIA
 
-- [ ] Define provider interface and permission model
+- [x] Define initial model profiles, source attribution and permission principles
+- [x] Add on-demand Qwen3-1.7B Q4_K_M downloader with SHA-256 verification
+- [x] Add static configuration checks to repository CI
+- [ ] Install and verify llama.cpp runtime in the Kubuntu development VM
+- [ ] Download the model and verify local inference in the VM
+- [ ] Build the KDE/Qt SETHIA user interface and provider abstraction
 - [ ] Integrate an online provider with explicit configuration and consent
-- [ ] Integrate a local runtime and test a small compatible model
-- [ ] Show local/online status clearly
+- [ ] Validate 0.6B and 4B alternatives before advertising them as supported
+- [ ] Benchmark memory, speed and thermals on 4/8/16 GB devices
 - [ ] Test offline behavior, errors, resource use and data privacy
-- [ ] Do not enable local inference by default on low-memory hardware
+- [ ] Keep local inference opt-in on low-memory hardware
 
 ## D6 — Recovery and language expansion
 
@@ -60,9 +68,9 @@ Milestones are complete only when their acceptance checks have actually passed. 
 - [ ] Add reviewed translations beyond French
 - [ ] Establish translation contribution and review process
 
-## D7 — Standard edition
+## D7 — Extended Plasma edition
 
-- [ ] Build KDE Plasma edition from the same supported base family
+- [ ] Add optional productivity, education and developer application bundles
 - [ ] Reuse common SETH-OS assets and tools
 - [ ] Compare package size, RAM use and usability
 - [ ] Run the same release acceptance suite

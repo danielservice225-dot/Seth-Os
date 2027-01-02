@@ -11,8 +11,8 @@ This document is an engineering assessment, not evidence that the features have 
 | Feature | Feasibility | Main condition |
 |---|---|---|
 | SETH-OS visual identity and welcome screen | High | Design and desktop integration |
-| XFCE Lite edition | High | Package selection and hardware testing |
-| KDE Standard edition | High | Separate image and regression tests |
+| KDE Plasma first edition | High | Package selection and hardware testing |
+| Expanded Plasma edition | High | Separate image and regression tests |
 | Software center | High | Prefer an existing maintained package frontend initially |
 | Online AI | High | Network, provider credentials and privacy controls |
 | Local AI | Conditional | Compatible model, RAM, CPU, storage and acceptable latency |
@@ -26,7 +26,7 @@ This document is an engineering assessment, not evidence that the features have 
 ## Hardware reality
 
 - x86_64 is the first target; 32-bit PCs are not included in the initial scope.
-- 2 GB RAM is an experimental minimum target for the Lite desktop, not a promise of comfortable general use.
+- 2 GB RAM is not a supported comfort target for the first KDE Plasma edition; it may be evaluated experimentally, with no performance promise.
 - 4 GB RAM or more is the initial practical target, subject to testing.
 - Local generative AI should be optional and disabled by default on low-memory machines.
 - A 2 GB PC should rely on ordinary OS features and, when Internet is available, an optional remote AI service.
@@ -34,7 +34,7 @@ This document is an engineering assessment, not evidence that the features have 
 
 ## Main risks and mitigations
 
-1. **Too many features too early:** ship a small Lite prototype first.
+1. **Too many features too early:** ship a small KDE Plasma prototype first.
 2. **Old hardware fragmentation:** test representative real PCs and publish a compatibility list.
 3. **AI privacy and cost:** make online AI opt-in; never upload user files without an explicit action; explain that remote providers may charge.
 4. **Local AI resource pressure:** require a compatibility check and let users install models voluntarily.
@@ -44,14 +44,14 @@ This document is an engineering assessment, not evidence that the features have 
 
 ## Recommended delivery order
 
-1. Lite bootable and installable prototype.
+1. Plasma bootable and installable prototype.
 2. Performance and hardware validation.
 3. Welcome screen, software selection and basic diagnostics.
 4. Offline documentation and local-network sharing.
 5. Online AI integration with explicit consent.
 6. Local AI runtime on compatible hardware.
 7. Backup and recovery validation.
-8. Standard KDE edition.
+8. Expanded KDE Plasma edition.
 9. Public beta and release process.
 
 ## Definition of done

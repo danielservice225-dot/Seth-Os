@@ -1,0 +1,18 @@
+# SETH-OS graphical Plymouth theme.
+# Render the supplied splash full-screen while preserving its aspect ratio.
+splash_image = Image("seth-os-splash.png");
+splash_sprite = Sprite(splash_image);
+splash_sprite.SetZ(-100);
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+image_width = splash_image.GetWidth();
+image_height = splash_image.GetHeight();
+scale_x = screen_width / image_width;
+scale_y = screen_height / image_height;
+if (scale_x > scale_y)
+  scale = scale_x;
+else
+  scale = scale_y;
+splash_sprite.SetScale(scale);
+splash_sprite.SetX((screen_width - image_width * scale) / 2);
+splash_sprite.SetY((screen_height - image_height * scale) / 2);

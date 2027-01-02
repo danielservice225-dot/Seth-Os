@@ -1,54 +1,42 @@
 # SETH-OS
 
-**SETH-OS** is a user-friendly Linux distribution project designed in Côte d’Ivoire for users worldwide, with particular attention to practical needs in Africa. Its goal is to make computing accessible on older and newer 64-bit PCs.
+**SETH-OS** is an independent Linux distribution project designed in Côte d’Ivoire for users worldwide, with particular attention to practical needs in Africa.
 
 ## Product vision
 
-SETH-OS will be a customized Linux distribution, not a kernel written from scratch. It will reuse a maintained Ubuntu LTS base and upstream Linux components, then add its own identity, desktop configurations, applications, tools and installation images.
+SETH-OS reuses a maintained Ubuntu LTS base and upstream Linux components, then adds its own identity, desktop configuration, applications, tools and installation images.
 
-- **Audience:** general users worldwide; students, families, professionals and developers.
-- **Initial CPU architecture:** x86_64 / AMD64.
-- **Base:** a supported Ubuntu LTS release, pinned only after compatibility checks.
-- **Lite edition:** XFCE, optimized for modest hardware.
-- **Standard edition:** KDE Plasma, for systems with more resources.
-- **Languages:** French-first initially; additional languages added with verified translations.
-- **AI:** optional hybrid assistant with online and local engines; local AI availability depends on hardware.
-- **Build and testing:** reproducible ISO workflow; VirtualBox first, then physical hardware.
+- Audience: general users worldwide; students, families, professionals and developers.
+- Initial architecture: x86_64 / AMD64.
+- First desktop: **KDE Plasma 6**, built from a maintained Ubuntu LTS source image.
+- Future expansion: optional productivity, education and developer application bundles.
+- Languages: French-first initially, with reviewed translations over time.
+- AI: optional hybrid assistant with local and online engines; local AI depends on hardware.
+- Build and testing: reproducible ISO workflow; VirtualBox first, then physical hardware.
 
 ## Product principles
 
-1. **Accessible performance:** keep the Lite edition lean; do not promise smooth operation on every 2 GB PC until real hardware tests pass.
-2. **Offline usefulness:** provide selected documentation, educational resources and local file-sharing features that do not require Internet access.
-3. **Privacy by default:** no personal files sent to an AI service without explicit user action; connected AI can be disabled.
-4. **Recoverability:** investigate tested backup and recovery tools before developing custom recovery mechanisms.
-5. **Maintainability:** preserve upstream security updates and avoid unnecessary forks of core components.
-6. **Honest releases:** publish only features and hardware compatibility that have actually been tested.
+1. Accessible performance, measured on real devices rather than promised.
+2. Offline usefulness through selected documentation and learning resources.
+3. Privacy by default; no personal files sent to AI without explicit action.
+4. Recoverability through maintained tools and tested restore procedures.
+5. Maintainability through upstream security updates.
+6. Honest releases with documented test results.
 
 ## Planned differentiators
 
-- SETH-OS identity, welcome experience and curated settings.
-- Lightweight and full desktop editions sharing common SETH-OS components.
-- Software discovery and installation using maintained package technologies.
-- SETH AI with separate local and online providers, user-controlled permissions and clear status.
-- Offline resources, local-network sharing, diagnostics and recovery workflows.
-- French-first documentation and gradual, community-reviewed language expansion.
+- Original SETH-OS identity, welcome experience and Plasma configuration.
+- Curated software installation and system settings.
+- SETHIA assistant with optional local/online providers; the first model setup and safety specification are in progress.
+- Offline resources, local-network sharing, diagnostics and recovery.
+- French-first documentation and gradual language expansion.
 
-These are product goals, not claims that the features already exist. See [the feasibility assessment](docs/FEASIBILITY.md) and [roadmap](docs/ROADMAP.md).
-
-## Repository structure
-
-- `docs/` — architecture, feasibility, roadmap, build and release documentation
-- `branding/` — visual identity and desktop customization assets
-- `packages/` — package selection and default application list
-- `iso/` — ISO build notes, validation and release checklists
-- `.github/workflows/` — automated repository checks
-
-Legacy kernel-development folders are retained temporarily for history and do not define the distribution release plan.
+These are product goals, not claims that all features are implemented. See [architecture](docs/ARCHITECTURE.md), [feasibility](docs/FEASIBILITY.md) and [roadmap](docs/ROADMAP.md).
 
 ## Current status
 
-**Planning and foundation stage.** No SETH-OS ISO has been built or tested. No custom desktop application or AI integration is yet claimed as implemented.
+Development foundation and first KDE Plasma ISO workflow are being prepared. **No SETH-OS ISO has yet been built or tested.**
 
 ## First release scope
 
-The first milestone is a bootable and installable Lite prototype with a small, maintained application set. AI, offline library, recovery and the Standard edition will follow only after the base image passes its tests.
+The first milestone is a bootable and installable SETH-OS KDE Plasma prototype, built from a maintained Ubuntu LTS source image, with SETH-OS branding, a French welcome page and a curated additive package set. SETHIA remains optional and is not bundled with model weights; its first model/runtime setup is being prepared separately after the base image work.

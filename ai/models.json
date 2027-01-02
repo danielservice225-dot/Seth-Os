@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "assistant": "SETHIA",
+  "default_local_profile": "qwen3-1.7b-q4km",
+  "profiles": [
+    {
+      "id": "qwen3-1.7b-q4km",
+      "label": "Qwen3 1.7B Q4_K_M",
+      "role": "default",
+      "repository": "ggml-org/Qwen3-1.7B-GGUF",
+      "filename": "Qwen3-1.7B-Q4_K_M.gguf",
+      "download_url": "https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf",
+      "size_bytes": 1280000000,
+      "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF"
+    },
+    {
+      "id": "qwen3-0.6b",
+      "label": "Qwen3 0.6B (à valider)",
+      "role": "low-memory-experimental",
+      "status": "not-yet-validated",
+      "reason": "Ne pas télécharger tant que le dépôt GGUF, le fichier, la licence et le SHA-256 n'ont pas été vérifiés."
+    },
+    {
+      "id": "qwen3-4b",
+      "label": "Qwen3 4B (à valider)",
+      "role": "optional-high-capacity",
+      "status": "not-yet-validated",
+      "reason": "Ne pas télécharger tant que le dépôt GGUF, le fichier, la licence et le SHA-256 n'ont pas été vérifiés."
+    }
+  ],
+  "runtime": {
+    "name": "llama.cpp",
+    "server_binary": "llama-server",
+    "host": "127.0.0.1",
+    "port": 9931,
+    "context_tokens_default": 2048
+  },
+  "model_directory": "~/.local/share/sethia/models"
+}

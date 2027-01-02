@@ -1,0 +1,23 @@
+---
+componentName: seth-os
+productWelcome: seth-os-boot-splash.png
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 1040px,680px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: SETH-OS
+  shortProductName: SETH-OS
+  version: "1.0"
+  shortVersion: "1.0"
+  versionedName: "SETH-OS 1.0"
+  shortVersionedName: "SETH-OS 1.0"
+  bootloaderEntryName: SETH-OS
+style:
+  sidebarBackground: "#081629"
+  sidebarText: "#eaf4f8"
+  sidebarTextSelect: "#061522"
+  sidebarTextHighlight: "#19b7c9"

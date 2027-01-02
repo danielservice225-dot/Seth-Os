@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+fail(){ printf 'Branding audit failed: %s\\n' "$1" >&2; exit 1; }
+for f in branding/PHOTO-CREDITS.md branding/calamares/branding.desc branding/plymouth/seth-os.plymouth branding/plymouth/seth-os.script branding/sddm/theme.conf.user; do [[ -s "$root/$f" ]] || fail "required branding file missing: $f"; done
+grep -q "img.recraft.ai" "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper source URL missing."
+grep -q "validate-wallpaper.py" "$root/tools/customize-plasma-chroot.sh" || fail "4K JPEG validator is not called."
+grep -q "3840 2160" "$root/tools/customize-plasma-chroot.sh" || fail "4K minimum dimensions are not requested."
+python3 -m py_compile "$root/tools/validate-wallpaper.py"
+grep -q '^componentName: seth-os$' "$root/branding/calamares/branding.desc" || fail "Calamares component is not seth-os."
+grep -q '^productWelcome: seth-os-boot-splash.png$' "$root/branding/calamares/branding.desc" || fail "official splash is not configured in Calamares."
+grep -q '^background=seth-os-background.png$' "$root/branding/sddm/theme.conf.user" || fail "official PNG background is not configured in SDDM."
+grep -q '^Name=SETH-OS$' "$root/branding/plymouth/seth-os.plymouth" || fail "Plymouth display name is not SETH-OS."
+grep -q '^ModuleName=script$' "$root/branding/plymouth/seth-os.plymouth" || fail "Plymouth is not using the image script renderer."
+grep -q '^ScriptFile=/usr/share/plymouth/themes/seth-os/seth-os.script$' "$root/branding/plymouth/seth-os.plymouth" || fail "Plymouth script path is incorrect."
+grep -q 'Image("seth-os-splash.png")' "$root/branding/plymouth/seth-os.script" || fail "Plymouth script does not load the official splash."
+grep -q 'seth-os-boot-splash.png' "$root/tools/apply-calamares-branding.sh" || fail "Calamares splash is not installed under the configured name."
+grep -q 'seth-os-logo.svg' "$root/tools/apply-seth-os-visual-branding.sh" || fail "user-provided SVG is not the logo source."
+grep -q 'rsvg-convert' "$root/tools/apply-seth-os-visual-branding.sh" || fail "SVG logo export is not configured."
+grep -q 'seth-os-splash.webp' "$root/tools/apply-seth-os-visual-branding.sh" || fail "official splash is not installed."
+grep -q '3840x2160.jpg' "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper download is missing."
+! grep -Eiq 'Kubuntu|Ubuntu|slideshow:|productLogo:' "$root/branding/calamares/branding.desc" || fail "legacy installer branding remains."
+grep -q 'org.kde.image' "$root/tools/apply-branding-first-login.sh" || fail "Static 4K fallback wallpaper missing."
+grep -q 'VideoUrls' "$root/tools/apply-branding-first-login.sh" || fail "Animated video wallpaper is not configured."
+grep -q 'Installer SETH-OS' "$root/tools/apply-calamares-branding.sh" || fail "Installer menu label missing."
+grep -q 'plasma-apply-colorscheme SETH-OS' "$root/tools/apply-window-appearance.sh" || fail "SETH-OS color scheme is not applied."
+grep -q 'blurEnabled true' "$root/tools/apply-window-appearance.sh" || fail "Native KDE blur is not enabled."
+echo "PASS: official SVG logo source, separate splash, Plymouth, Calamares and SDDM."
