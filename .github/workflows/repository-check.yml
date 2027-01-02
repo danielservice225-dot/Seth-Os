@@ -73,31 +73,49 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import subprocess
+          from pathlib import Path
+
           layout = json.load(open("branding/plasma-layout-template/seth-os-dock/metadata.json", encoding="utf-8"))
           assert layout["KPackageStructure"] == "Plasma/LayoutTemplate"
           assert layout["X-Plasma-ContainmentCategories"] == "panel"
-          colors = open("branding/SETH-OS.colors", encoding="utf-8").read()
+
+          colors = Path("branding/SETH-OS.colors").read_text(encoding="utf-8")
           assert "[General]" in colors
-          calamares = open("branding/calamares/branding.desc", encoding="utf-8").read()
+
+          calamares = Path("branding/calamares/branding.desc").read_text(encoding="utf-8")
           assert "productName: SETH-OS" in calamares
           assert "productWelcome: seth-os-boot-splash.png" in calamares
           assert "slideshow:" not in calamares
-          plymouth = open("branding/plymouth/seth-os.plymouth", encoding="utf-8").read()
+
+          plymouth = Path("branding/plymouth/seth-os.plymouth").read_text(encoding="utf-8")
           assert "Name=SETH-OS" in plymouth
-          assert "ModuleName=script" in plymouth\n          assert "ScriptFile=/usr/share/plymouth/themes/seth-os/seth-os.script" in plymouth\n          assert "Image(\\"seth-os-splash.png\\")" in open("branding/plymouth/seth-os.script", encoding="utf-8").read()
-          assert "3840x2160.jpg" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
-          customize = open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
+          assert "ModuleName=script" in plymouth
+          assert "ScriptFile=/usr/share/plymouth/themes/seth-os/seth-os.script" in plymouth
+
+          plymouth_script = Path("branding/plymouth/seth-os.script").read_text(encoding="utf-8")
+          assert 'Image("seth-os-splash.png")' in plymouth_script
+
+          customize = Path("tools/customize-plasma-chroot.sh").read_text(encoding="utf-8")
+          assert "3840x2160.jpg" in customize
           assert "install-video-wallpaper.sh" in customize
-          assert "apply-seth-os-visual-branding.sh" in customize\n          assert customize.index("apply-seth-os-visual-branding.sh") < customize.index("apply-calamares-branding.sh") < customize.index("apply-plymouth-branding.sh")
-          from pathlib import Path
-          assets = (Path("branding/assets/seth-os-logo.svg"), Path("branding/assets/seth-os-splash.webp"))
+          assert "apply-seth-os-visual-branding.sh" in customize
+          assert customize.index("apply-seth-os-visual-branding.sh") < customize.index("apply-calamares-branding.sh") < customize.index("apply-plymouth-branding.sh")
+
+          assets = (
+              Path("branding/assets/seth-os-logo.svg"),
+              Path("branding/assets/seth-os-splash.webp"),
+          )
           for asset in assets:
               assert asset.is_file() and asset.stat().st_size > 0, f"Missing required branding asset: {asset}"
-          assert "SVG" in __import__("subprocess").check_output(["file", str(assets[0])], text=True)
-          assert "Web/P" in __import__("subprocess").check_output(["file", str(assets[1])], text=True)\n          assert "seth-os-boot-splash.png" in open("tools/apply-calamares-branding.sh", encoding="utf-8").read()\n          assert "seth-os-background.png" in open("branding/sddm/theme.conf.user", encoding="utf-8").read()
-          assert "VideoUrls" in open("tools/apply-branding-first-login.sh", encoding="utf-8").read()
-          assert "seth-os-savanna.mp4" in open("tools/install-video-wallpaper.sh", encoding="utf-8").read()
-          assert "validate-wallpaper.py" in open("tools/customize-plasma-chroot.sh", encoding="utf-8").read()
+
+          assert "SVG Scalable Vector Graphics image" in subprocess.check_output(["file", str(assets[0])], text=True)
+          assert "Web/P" in subprocess.check_output(["file", str(assets[1])], text=True)
+          assert "seth-os-boot-splash.png" in Path("tools/apply-calamares-branding.sh").read_text(encoding="utf-8")
+          assert "seth-os-background.png" in Path("branding/sddm/theme.conf.user").read_text(encoding="utf-8")
+          assert "VideoUrls" in Path("tools/apply-branding-first-login.sh").read_text(encoding="utf-8")
+          assert "seth-os-savanna.mp4" in Path("tools/install-video-wallpaper.sh").read_text(encoding="utf-8")
+          assert "validate-wallpaper.py" in customize
           print("SETH-OS branding metadata is valid; desktop uses native Breeze/Papirus components.")
           PY
 
