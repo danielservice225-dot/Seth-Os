@@ -124,6 +124,44 @@ Les fonctionnalités d'intelligence artificielle sont réservées à une version
 Le fond d’écran photoréaliste SETH-OS 4K est appliqué automatiquement à la première ouverture de session KDE.
 INFO
 
+
+# Apply SETH-OS identity to KDE's About Distribution module and remove Kubuntu-only Live welcome artifacts.
+install -d -m 0755 /etc/xdg
+cat > /etc/xdg/kcm-about-distrorc <<'ABOUT'
+[General]
+LogoPath=/usr/share/seth-os/branding/logo.png
+Name=SETH-OS
+UseOSReleaseVersion=false
+Version=1.0
+Website=https://github.com/danielservice225-dot/Seth-Os
+ABOUT
+
+# Preserve any non-Kubuntu XDG config directories while removing the Kubuntu vendor path.
+plasma_env="/etc/xdg/plasma-workspace/env/env.sh"
+if [[ -f "$plasma_env" ]]; then
+  cat > "$plasma_env" <<'PLASMAENV'
+## SETH-OS: keep standard XDG configuration paths without Kubuntu-specific branding.
+_xdg_dirs="${XDG_CONFIG_DIRS:-/etc/xdg}"
+_xdg_clean=""
+IFS=: read -r -a _xdg_parts <<< "$_xdg_dirs"
+for _xdg_part in "${_xdg_parts[@]}"; do
+  [[ -n "$_xdg_part" && "$_xdg_part" != *kubuntu-default-settings* ]] || continue
+  if [[ -z "$_xdg_clean" ]]; then _xdg_clean="$_xdg_part"; else _xdg_clean="$_xdg_clean:$_xdg_part"; fi
+done
+export XDG_CONFIG_DIRS="${_xdg_clean:-/etc/xdg}"
+unset _xdg_dirs _xdg_clean _xdg_parts _xdg_part
+PLASMAENV
+fi
+
+# Plasma Welcome auto-discovers QML pages; disable only Kubuntu's branded page.
+welcome_page="/usr/share/plasma/plasma-welcome/extra-pages/01-Kubuntu.qml"
+if [[ -f "$welcome_page" ]]; then
+  mv "$welcome_page" "$welcome_page.disabled"
+fi
+
+# Do not seed a Kubuntu homepage shortcut into new Live or installed user desktops.
+rm -f /etc/skel/Desktop/org.kubuntu.web.home.desktop
+
 # Change the human-readable identity, but preserve ID=ubuntu for package compatibility.
 OS_RELEASE="/usr/lib/os-release"
 if [[ -f "$OS_RELEASE" ]]; then
