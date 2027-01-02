@@ -66,6 +66,7 @@ install -d -m 0755 /usr/share/seth-os /usr/share/applications /usr/share/doc/set
 install -m 0644 "$ROOT_DIR/branding/sddm/theme.conf.user" /usr/share/sddm/themes/breeze/theme.conf.user
 # Install the official PNG artwork consistently across GRUB, SDDM and Calamares.
 bash "$ROOT_DIR/tools/apply-seth-os-visual-branding.sh"
+bash "$ROOT_DIR/tools/apply-sddm-branding.sh"
 bash "$ROOT_DIR/tools/apply-calamares-branding.sh"
 bash "$ROOT_DIR/tools/apply-plymouth-branding.sh"
 install -d -m 0755 /etc/xdg /etc/skel/.config
