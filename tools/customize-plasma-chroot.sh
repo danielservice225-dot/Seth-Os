@@ -22,30 +22,42 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends "${packages[@]}"
 
-# Install the four approved SETH-OS Recraft wallpapers; Kubuntu's default wallpaper
-# collection is not copied into the SETH-OS brand directory.
-WALLPAPER_DIR="/usr/share/wallpapers/SETH-OS/contents/images"
+# Prepare all four approved Recraft wallpapers in a staging directory first.
+# Existing wallpapers remain untouched unless every download, conversion and validation succeeds.
+WALLPAPER_ROOT="/usr/share/wallpapers"
+WALLPAPER_DIR="$WALLPAPER_ROOT/SETH-OS/contents/images"
 WALLPAPER="$WALLPAPER_DIR/3840x2160.jpg"
+WALLPAPER_STAGE="$(mktemp -d "$WALLPAPER_ROOT/.seth-os-wallpapers.XXXXXX")"
+cleanup_wallpaper_stage(){ rm -rf "$WALLPAPER_STAGE"; }
+trap cleanup_wallpaper_stage EXIT
+
 RECRAFT_WALLPAPERS=(
   "https://img.recraft.ai/c0-wIBgSGrUDr3qQchVQO3GBsVi-DN5zc3uSSDgUFD4/raw:1/plain/abs://prod/images/408b5448-16e6-41b3-b535-36eea9dadb71"
   "https://img.recraft.ai/Kuy9BWAxeJ9lUmBzKwyD3xCCm-4i7JKuKe5CJ2_IumM/raw:1/plain/abs://prod/images/d03f90c8-39d8-46df-9e1f-7e5b71f37203"
   "https://img.recraft.ai/gHPbFA49Y3iNAPmYE0A1lmThfwe0OnCXWRDCyQjSsOY/raw:1/plain/abs://prod/images/5af70893-8de9-4a72-9c7f-f822cf169971"
   "https://img.recraft.ai/YipGt4U4serKamDpkaD18jKlT3ojKai3t5dd9ybuRc8/raw:1/plain/abs://prod/images/e399ba98-2bb4-47c9-b9ae-23d2bdef53c5"
 )
-rm -f /usr/share/sddm/themes/breeze/seth-os-background.svg /usr/share/sddm/themes/breeze/seth-os-background.jpg
-rm -rf /usr/share/wallpapers/SETH-OS
-install -d -m 0755 "$WALLPAPER_DIR"
 for index in 0 1 2 3; do
-  source_file="$(mktemp --suffix=.image)"
-  output_file="$WALLPAPER_DIR/seth-os-$((index + 1)).jpg"
+  source_file="$WALLPAPER_STAGE/source-$((index + 1)).image"
+  output_file="$WALLPAPER_STAGE/seth-os-$((index + 1)).jpg"
   curl -fL --retry 3 --connect-timeout 20 "${RECRAFT_WALLPAPERS[$index]}" -o "$source_file"
   ffmpeg -hide_banner -loglevel error -y -i "$source_file" \
     -vf "scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160" \
     -frames:v 1 -q:v 2 "$output_file"
-  rm -f "$source_file"
   python3 "$ROOT_DIR/tools/validate-wallpaper.py" "$output_file" 3840 2160
 done
+
+# Commit the wallpaper set only after all four 4K JPEGs have passed validation.
+install -d -m 0755 "$WALLPAPER_ROOT"
+rm -rf "$WALLPAPER_ROOT/SETH-OS"
+install -d -m 0755 "$WALLPAPER_DIR"
+for index in 1 2 3 4; do
+  install -m 0644 "$WALLPAPER_STAGE/seth-os-$index.jpg" "$WALLPAPER_DIR/seth-os-$index.jpg"
+done
 cp "$WALLPAPER_DIR/seth-os-1.jpg" "$WALLPAPER"
+rm -f /usr/share/sddm/themes/breeze/seth-os-background.svg /usr/share/sddm/themes/breeze/seth-os-background.jpg
+cleanup_wallpaper_stage
+trap - EXIT
 
 # Build the native Plasma 6 video-wallpaper plugin and install the generated SETH-OS clip.
 bash "$ROOT_DIR/tools/install-video-wallpaper.sh"
