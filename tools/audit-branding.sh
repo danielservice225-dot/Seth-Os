@@ -17,7 +17,7 @@ grep -q 'Image("seth-os-splash.png")' "$root/branding/plymouth/seth-os.script" |
 grep -q 'seth-os-boot-splash.png' "$root/tools/apply-calamares-branding.sh" || fail "Calamares splash is not installed under the configured name."
 grep -q 'seth-os-logo.svg' "$root/tools/apply-seth-os-visual-branding.sh" || fail "user-provided SVG is not the logo source."
 grep -q 'rsvg-convert' "$root/tools/apply-seth-os-visual-branding.sh" || fail "SVG logo export is not configured."
-grep -q 'seth-os-splash.png' "$root/tools/apply-seth-os-visual-branding.sh" || fail "official splash is not installed."
+grep -q 'seth-os-splash.webp' "$root/tools/apply-seth-os-visual-branding.sh" || fail "official splash is not installed."
 grep -q '3840x2160.jpg' "$root/tools/customize-plasma-chroot.sh" || fail "4K wallpaper download is missing."
 ! grep -Eiq 'Kubuntu|Ubuntu|slideshow:|productLogo:' "$root/branding/calamares/branding.desc" || fail "legacy installer branding remains."
 grep -q 'org.kde.image' "$root/tools/apply-branding-first-login.sh" || fail "Static 4K fallback wallpaper missing."

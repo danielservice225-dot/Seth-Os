@@ -7,11 +7,11 @@ settings="/etc/calamares/settings.conf"
 target="/etc/calamares/branding/seth-os"
 [[ -s "$source_dir/branding/calamares/branding.desc" ]] || fail "missing SETH-OS branding descriptor."
 [[ -f "$settings" ]] || { echo "Calamares settings.conf not installed; skipping installer branding."; exit 0; }
-[[ -s "$source_dir/branding/assets/seth-os-splash.png" ]] || fail "missing official splash: branding/assets/seth-os-splash.png"
+[[ -s /usr/share/seth-os/branding/boot-splash.png ]] || fail "missing converted official splash: run apply-seth-os-visual-branding.sh first"
 [[ -s /usr/share/seth-os/branding/logo.png ]] || fail "official SVG logo has not been rendered by apply-seth-os-visual-branding.sh"
 install -d -m 0755 "$target"
 install -m 0644 "$source_dir/branding/calamares/branding.desc" "$target/branding.desc"
-install -m 0644 "$source_dir/branding/assets/seth-os-splash.png" "$target/seth-os-boot-splash.png"
+install -m 0644 /usr/share/seth-os/branding/boot-splash.png "$target/seth-os-boot-splash.png"
 install -m 0644 /usr/share/seth-os/branding/logo.png "$target/logo.png"
 if grep -Eq '^[[:space:]]*branding:' "$settings"; then
   sed -i -E 's/^[[:space:]]*branding:.*/branding: seth-os/' "$settings"
