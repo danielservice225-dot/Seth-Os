@@ -12,6 +12,7 @@ git
 gparted
 knighttime-dev
 libkf6i18n-dev
+libkf6kcmutils-dev
 libplasma-dev
 librsvg2-bin
 7zip
