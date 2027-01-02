@@ -159,8 +159,10 @@ if [[ -f "$welcome_page" ]]; then
   mv "$welcome_page" "$welcome_page.disabled"
 fi
 
-# Do not seed a Kubuntu homepage shortcut into new Live or installed user desktops.
+# Do not seed Kubuntu/KFocus-branded web shortcuts into new Live or installed user desktops.
+# Keep the underlying documentation package available; remove only its desktop shortcut.
 rm -f /etc/skel/Desktop/org.kubuntu.web.home.desktop
+rm -f /etc/skel/Desktop/org.kfocus.web.howtos.desktop
 
 # Change the human-readable identity, but preserve ID=ubuntu for package compatibility.
 OS_RELEASE="/usr/lib/os-release"
