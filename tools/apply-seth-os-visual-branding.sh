@@ -49,7 +49,14 @@ if [[ -f /etc/default/grub ]]; then
   else
     printf '\nGRUB_DISTRIBUTOR="SETH-OS"\n' >> /etc/default/grub
   fi
-  if command -v update-grub >/dev/null 2>&1; then update-grub; fi
+  # Cubic builds an image inside a chroot where grub-probe may not resolve
+  # the host block device. Keep the installed-system GRUB settings, but do
+  # not abort the whole branding stage if update-grub cannot run here.
+  if command -v update-grub >/dev/null 2>&1; then
+    if ! update-grub; then
+      printf 'WARNING: update-grub could not run in this Cubic chroot; GRUB settings are saved for image installation.\n' >&2
+    fi
+  fi
 fi
 
 # Retain native Breeze SDDM while using the exact SVG as the logo source.
