@@ -19,7 +19,34 @@ else
   printf '\nbranding: seth-os\n' >> "$settings"
 fi
 grep -Eq '^[[:space:]]*branding:[[:space:]]*seth-os[[:space:]]*$' "$settings" || fail "settings.conf did not select SETH-OS branding."
-grep -q '^productName: SETH-OS$' "$target/branding.desc" || fail "SETH-OS product name missing."
+grep -q '^  productName: SETH-OS
+grep -q '^productWelcome: seth-os-boot-splash.png$' "$target/branding.desc" || fail "official splash is not configured."
+! grep -Eiq 'Kubuntu|Ubuntu|slideshow:' "$target/branding.desc" || fail "legacy branding or slideshow remains."
+shopt -s nullglob
+for desktop_file in /usr/share/applications/*.desktop; do
+  if grep -Eq '^Exec=.*(calamares|ubiquity)' "$desktop_file" || grep -Eiq '^(Name|GenericName|Comment).*Kubuntu.*(Install|Installer)|^(Name|GenericName|Comment).*Install Kubuntu' "$desktop_file"; then
+    tmp="$(mktemp)"
+    awk '
+      /^\[Desktop Entry\]$/ {
+        print
+        print "Name=Installer SETH-OS"
+        print "Name[fr]=Installer SETH-OS"
+        print "GenericName=Installateur SETH-OS"
+        print "GenericName[fr]=Installateur SETH-OS"
+        print "Comment=Installer SETH-OS sur cet ordinateur"
+        print "Comment[fr]=Installer SETH-OS sur cet ordinateur"
+        in_entry=1
+        next
+      }
+      in_entry && /^(Name|GenericName|Comment)(\[[^]]+\])?=/ { next }
+      { print }
+    ' "$desktop_file" > "$tmp"
+    cat "$tmp" > "$desktop_file"
+    rm -f "$tmp"
+  fi
+done
+printf 'SETH-OS Calamares branding selected; official SVG-derived logo and separate splash installed.\n'
+ "$target/branding.desc" || fail "SETH-OS product name missing."
 grep -q '^productWelcome: seth-os-boot-splash.png$' "$target/branding.desc" || fail "official splash is not configured."
 ! grep -Eiq 'Kubuntu|Ubuntu|slideshow:' "$target/branding.desc" || fail "legacy branding or slideshow remains."
 shopt -s nullglob
