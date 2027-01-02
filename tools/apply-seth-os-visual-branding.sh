@@ -44,6 +44,11 @@ if [[ -f /etc/default/grub ]]; then
   else
     printf '\nGRUB_BACKGROUND="/boot/grub/seth-os-background.png"\n' >> /etc/default/grub
   fi
+  if grep -q '^GRUB_DISTRIBUTOR=' /etc/default/grub; then
+    sed -i 's|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR="SETH-OS"|' /etc/default/grub
+  else
+    printf '\nGRUB_DISTRIBUTOR="SETH-OS"\n' >> /etc/default/grub
+  fi
   if command -v update-grub >/dev/null 2>&1; then update-grub; fi
 fi
 
